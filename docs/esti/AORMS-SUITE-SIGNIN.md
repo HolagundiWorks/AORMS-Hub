@@ -1,4 +1,4 @@
-# AORMS suite sign-in — one login for the portal, AAD and AQC
+# AORMS suite sign-in — one login for the portal, AAD, AQC and AOS
 
 **Status (2026-10-11):** server side built and live-verified against a local dev server (migrations `0111`, `0112`, new routes). The desktop clients are not built yet except AQC's `Aorms.Connect` library; nothing in the Windows apps uses this yet.
 
@@ -8,8 +8,8 @@ This supersedes the "no per-app logins" rule in `CLAUDE.md` (see its reworded Ag
 
 ## One sign-in, one session per app
 
-* **Tokens are shared; sessions are not.** The access/refresh token is the user's AORMS (Supabase) sign-in. Each desktop app starts **its own session** with `POST /api/aqc/v1/session` `{ clientLabel, app }`, `app` = `"aqc"` (default) or `"aad"`.
-* **One active session per user per app (D8, refined).** A second sign-in of the *same* app replaces that app's session (the first sees `409 session_replaced`). AAD and AQC run side by side without affecting each other. Table `aqc_sessions` is keyed `(account_id, client_app)` (migration `0111`); `aqc_start_session(text)` still works and means `aqc`.
+* **Tokens are shared; sessions are not.** The access/refresh token is the user's AORMS (Supabase) sign-in. Each desktop app starts **its own session** with `POST /api/aqc/v1/session` `{ clientLabel, app }`, `app` = `"aqc"` (default), `"aad"` or `"aos"` (the offline office app, `HolagundiWorks/AOS-Architecture-Office-Suite`; added in migration `0113`).
+* **One active session per user per app (D8, refined).** A second sign-in of the *same* app replaces that app's session (the first sees `409 session_replaced`). AAD, AQC and AOS run side by side without affecting each other. Table `aqc_sessions` is keyed `(account_id, client_app)` (migration `0111`); `aqc_start_session(text)` still works and means `aqc`.
 * Every later call sends `Authorization: Bearer <accessToken>` and `x-aqc-session: <sessionId of that app>`.
 * The contract version stays `2026-10-aqc-1`: `app`, the `cad_bridge` kind and the new routes are additive. The `aqc` in route/table/header names is a historical name, not a statement that the endpoints are AQC-only; renaming is cosmetic and deferred.
 

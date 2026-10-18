@@ -18,7 +18,7 @@ async function describe(ctx: Exclude<Awaited<ReturnType<typeof authenticateAqc>>
   };
 }
 
-/** POST: sign in — starts the account's active session for this app (`aqc` default, or `aad`); a previous session of the SAME app is replaced. */
+/** POST: sign in — starts the account's active session for this app (`aqc` default, `aad` or `aos`); a previous session of the SAME app is replaced. */
 export async function POST(request: Request) {
   const ctx = await authenticateAqc(request, { requireSession: false });
   if (!isCtx(ctx)) return ctx;

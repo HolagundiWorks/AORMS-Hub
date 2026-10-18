@@ -38,8 +38,8 @@ export const AddVersionBody = z.object({
   summary: z.record(z.string(), z.unknown()).default({}),
   storageKey: z.string().max(300).nullish(),
 });
-/** Desktop clients that can hold a session (AQC take-off, AAD CAD). One active session per user per app. */
-export const AQC_APPS = ["aqc", "aad"] as const;
+/** Desktop clients that can hold a session (AQC take-off, AAD CAD, AOS office). One active session per user per app. */
+export const AQC_APPS = ["aqc", "aad", "aos"] as const;
 export const SessionBody = z.object({ clientLabel: z.string().max(120).optional(), app: z.enum(AQC_APPS).default("aqc") });
 
 export const ROW_BATCH = 500;

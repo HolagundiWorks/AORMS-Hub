@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 import { AddVersionBody, AQC_APPS, SessionBody, UploadInitBody } from "../lib/aqc/contract";
 import { checkAqcUpload } from "../lib/aqc/files";
 
-describe("suite sign-in contract (AAD + AQC)", () => {
-  it("defaults a session to the aqc app and accepts aad", () => {
+describe("suite sign-in contract (AAD + AQC + AOS)", () => {
+  it("defaults a session to the aqc app and accepts aad and aos", () => {
     expect(SessionBody.parse({}).app).toBe("aqc");
     expect(SessionBody.parse({ app: "aad", clientLabel: "AAD 0.5 · PC" }).app).toBe("aad");
-    expect(AQC_APPS).toEqual(["aqc", "aad"]);
+    expect(SessionBody.parse({ app: "aos", clientLabel: "AOS 0.1 · PC" }).app).toBe("aos");
+    expect(AQC_APPS).toEqual(["aqc", "aad", "aos"]);
   });
   it("refuses an unknown app", () => {
     expect(SessionBody.safeParse({ app: "other" }).success).toBe(false);
