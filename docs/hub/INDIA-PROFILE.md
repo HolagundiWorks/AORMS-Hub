@@ -16,7 +16,7 @@ in the UI, and never exposed as options.
 - **One firm only.** No multi-company, no multi-tenant, no tenant column.
 
   **Stale-doc correction (2026-09-20):** this was true for the old
-  `frontend`/`backend` stack. `web/` (the live product) became genuinely
+  `frontend`/`backend` stack. `web/` (AORMS-Hub; in development, not live) became genuinely
   multi-tenant on 2026-09-19 — RLS + a `firm_id` column on ~98 tables, with
   every policy checking `firm_id = current_firm_id()`. See
   ROADMAP.md's "real multi-tenancy" entry (§ History,

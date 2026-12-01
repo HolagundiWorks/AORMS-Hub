@@ -180,7 +180,7 @@ function Sheet({
   );
 }
 
-/** The real demo-studio screens the landing visuals zoom into (public/landing/screens — captures of the live product). */
+/** The real demo-studio screens the landing visuals zoom into (public/landing/screens — captures of the product). */
 const SCREENS = {
   project: { src: "/landing/screens/project.jpg", alt: "A project's overview in AORMS: phases, open tasks, decisions, fees, invoiced and contacts", title: "Project · Overview", href: "#live-demo", hrefLabel: "Explore the live demo →" },
   projects: { src: "/landing/screens/projects.jpg", alt: "The Projects gallery in AORMS with cover illustrations, filters and search", title: "Projects", href: "#live-demo", hrefLabel: "Explore the live demo →" },

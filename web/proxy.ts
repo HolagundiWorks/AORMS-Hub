@@ -19,9 +19,8 @@ import { ROOT_DOMAIN, PORTAL_HOME, isSharedPath, ownerOf, portalFromHost } from 
  * nothing else stops it.
  *
  * On the main domain, a path a portal owns (the old in-path URLs, e.g.
- * `aorms.in/identity`, already live in production before this date)
- * redirects to that portal's subdomain — keeps old bookmarks/indexed
- * links working.
+ * `aorms.in/identity`) redirects to that portal's subdomain, so
+ * in-path links keep working.
  *
  * Production only. A real browser (unlike curl, which can fake a Host
  * header while still connecting to 127.0.0.1) has to actually resolve
