@@ -55,7 +55,11 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   await app.register(swagger, {
     openapi: {
       openapi: "3.1.0",
-      info: { title: "Myna API", version: deps.version, description: "The company-owned Myna backend." },
+      info: {
+        title: "AORMS Server",
+        version: deps.version,
+        description: "The organisation-owned backend of the AORMS Suite.",
+      },
       servers: [{ url: deps.config.PUBLIC_API_URL }],
     },
     transform: jsonSchemaTransform,

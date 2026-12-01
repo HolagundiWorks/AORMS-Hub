@@ -45,7 +45,7 @@ type AccountEmbed = { id: string; full_name: string; public_id: string } | null;
  * to be Office-Hub-only (`webSupabase` → `profiles.platform_public_id`
  * → `accounts`) — in production `/studios/[studioId]` is only ever
  * served on `identity.aorms.in` (proxy.ts's subdomain routing), and the
- * Office Hub's session cookie is host-scoped to plain `aorms.in`, so it
+ * AORMS-Hub's session cookie is host-scoped to plain `aorms.in`, so it
  * is never sent there. `currentAccountId` — and therefore `isOwner` —
  * was always false for every visitor, including the real owner, which
  * silently hid Add a member, role changes, remove-member, transfer
@@ -132,14 +132,14 @@ export default async function StudioDetailPage({
   // the coarse Platform-side OWNER (studio creator, permanent)/MEMBER (no
   // promotion path) distinction — see getFirmRoleForStudio()'s own header
   // for why that's a genuinely different concept from a person's real
-  // Office Hub firm role. identity/page.tsx's Studios list already
-  // resolves and prefers the Office Hub firm role for exactly this kind
+  // AORMS-Hub firm role. identity/page.tsx's Studios list already
+  // resolves and prefers the AORMS-Hub firm role for exactly this kind
   // of read-only display (the B3 fix, 2026-09-20) — this page, a sibling
   // "same fact, different screen" display, was never updated to match,
-  // so the same account/studio could show e.g. "OWNER" (Office Hub role,
+  // so the same account/studio could show e.g. "OWNER" (AORMS-Hub role,
   // via ROLE_LABEL "Administrator") on /identity and "MEMBER" (raw
   // Platform role) here. Resolved the same way, per row, and falls back
-  // to the Platform role only when no Office Hub link resolves. Does NOT
+  // to the Platform role only when no AORMS-Hub link resolves. Does NOT
   // touch the OWNER-only editable path (`MembershipRoleSelect` below) —
   // that dropdown mutates the real `studio_memberships.role` column
   // directly and must keep showing/editing that actual value, not a
@@ -334,7 +334,7 @@ export default async function StudioDetailPage({
             </h2>
             <p className="cds--type-body-01" style={{ marginBottom: "1rem", color: "var(--cds-text-secondary)" }}>
               Third-party accounts linked to this Studio — connector credentials live here, on the identity
-              platform, not on the Office Hub deployment itself.
+              platform, not on the AORMS-Hub deployment itself.
             </p>
             <Tile>
               {sp.drive_connected === "true" && (

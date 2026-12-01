@@ -24,7 +24,7 @@ function formatInr(paise: number | null): string {
  * migration 0020's header comment for what's deferred). Every read relies on RLS to enforce project ownership and
  * the status/visibility filter the old backend applied — no app-level re-filtering needed.
  *
- * Layout (2026-10-07 redesign, same anatomy as the Office Hub's project page): header → KPI rail (left, sticky) →
+ * Layout (2026-10-07 redesign, same anatomy as the AORMS-Hub's project page): header → KPI rail (left, sticky) →
  * phase strip → cover image + facts → the record in four numbered groups (Your response · Money · Documents ·
  * Conversation) beside a side pane (what is waiting on you, the project's facts, the latest invoice). The cover is
  * the project's own image (signed URL, minted only after the RLS-scoped read), else the shared placeholder.

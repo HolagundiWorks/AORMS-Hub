@@ -83,17 +83,17 @@ export async function getCurrentPlatformAccount(): Promise<CurrentPlatformAccoun
 
 /**
  * Resolves the AORMS Platform account via the Platform's OWN session
- * (`sb-platform-auth-token`) — no AORMS Office Hub account or linked
+ * (`sb-platform-auth-token`) — no AORMS-Hub account or linked
  * identity required. This is the correct resolver for SysDeX (platform
  * admin) gating: an admin is platform staff, not necessarily a member of
- * any one Office Hub deployment (`aorms-web` is one tenant among many —
+ * any one AORMS-Hub deployment (`aorms-web` is one tenant among many —
  * see AORMS-PLATFORM-ARCHITECTURE.md's tenancy row), so requiring an
- * Office Hub link for admin access (what every admin gate did before
+ * AORMS-Hub link for admin access (what every admin gate did before
  * 2026-09-10, via getCurrentPlatformAccount above) was a real
  * inconsistency, not a deliberate design choice — fixed once a genuine
  * SysDeX admin-login story was needed. getCurrentPlatformAccount()
  * itself is untouched: it still exists specifically to let a person view
- * /identity read-only from their Office Hub session alone, a distinct
+ * /identity read-only from their AORMS-Hub session alone, a distinct
  * and still-valid use case.
  */
 export async function getCurrentPlatformSessionAccount(): Promise<CurrentPlatformAccount | null> {

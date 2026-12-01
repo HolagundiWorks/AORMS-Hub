@@ -22,7 +22,7 @@ export default function PlatformLoginPage() {
         <Stack gap={6}>
           <AuthHead
             title="Sign in to AORMS"
-            description="One account for Office Hub and the AORMS Platform — your Office Hub password works here too."
+            description="One account for AORMS-Hub and the AORMS Platform — your AORMS-Hub password works here too."
             result="Your office, open on today's work."
           />
           {/* Google sign-in (docs/esti/AORMS-V2-DEVELOPER-GUIDELINES.md §

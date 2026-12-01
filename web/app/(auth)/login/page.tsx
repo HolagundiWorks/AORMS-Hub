@@ -5,7 +5,7 @@ import { portalUrl } from "../../../lib/platform/subdomains";
  * Retired as its own sign-in page (2026-09-20, explicit user direction:
  * "confusion with login page aorms.in/login and identity.aorms.in, keep
  * one page[,] improve security"). identity.aorms.in/platform-login is
- * now the one unified login for both Office Hub and Platform credentials
+ * now the one unified login for both AORMS-Hub and Platform credentials
  * — see lib/actions/platform.ts's platformSignIn() for the two-way
  * bridge that makes either password work there. This route stays alive
  * (added to lib/platform/subdomains.ts's SHARED_PREFIXES, so it's not

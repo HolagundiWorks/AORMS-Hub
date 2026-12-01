@@ -9,7 +9,7 @@ Status: **Proposed** · Decision: [ADR-0005](../08-decisions/ADR-0005-identity-a
 | AORMS web + Android | Supabase Auth on `aorms-platform`; Studio membership; plan is the licence | RLS by `firm_id`, app roles, portal roles; desktop sessions per app |
 | MynaHub API + MynaHub Mobile | Better Auth 1.7 (self-managed): bootstrap owner, invitations, password, MFA, device sessions, revocation | 11 role templates, scoped custom roles and delegation, project assignments, RLS on project and business tables |
 | MynaHub desktop | Company file users and admin password (12+ chars), recovery code | In-file roles |
-| MynaWorks | None | None |
+| AORMS-Works | None | None |
 
 ## Proposed
 

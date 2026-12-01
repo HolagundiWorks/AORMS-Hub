@@ -31,9 +31,9 @@ type AccountEmbed = { id: string; full_name: string; public_id: string } | null;
  *
  * **2026-09-14 rewrite — Company/ConnectDeX identity split (platform
  * migration 0024):** the caller's own identity used to be resolved via the
- * Office Hub session → profiles.platform_public_id → `accounts` — that path
+ * AORMS-Hub session → profiles.platform_public_id → `accounts` — that path
  * can no longer resolve a Company member at all (Company identities live
- * in their own `company_accounts` table now, unrelated to any Office Hub
+ * in their own `company_accounts` table now, unrelated to any AORMS-Hub
  * link). Resolved directly from the AORMS Platform's own session instead
  * (same pattern as getCurrentPlatformSessionAccount(), just against
  * `company_accounts`). OWNER-only invite/role-change/remove controls only

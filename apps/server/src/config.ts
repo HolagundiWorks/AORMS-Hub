@@ -21,7 +21,7 @@ const schema = z.object({
     .string()
     .min(32, "must be at least 32 characters")
     .refine((v) => !/change_?me/i.test(v), "is still the placeholder from .env.example"),
-  /** Extra origins allowed to call the auth routes with cookies (for example the MynaHub web origin), comma separated. The API address is always trusted. */
+  /** Extra origins allowed to call the auth routes with cookies (for example the AORMS-Hub web origin), comma separated. The API address is always trusted. */
   TRUSTED_ORIGINS: z
     .string()
     .optional()

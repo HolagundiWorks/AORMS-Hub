@@ -10,7 +10,7 @@ AORMS splits them into three portals because the alternative — one undifferent
 
 ## Identity Portal — for architects and studios
 
-This is where a practice's own portable personal account lives: an `AORMS-U-` handle, usage hours, professional profile, and every studio you belong to. Create a studio here, or join one you already work with. A studio's own Office Hub — the actual client, project, and invoice data — is a separate login entirely; the Identity Portal is what carries your own professional identity across whichever studios you work with over a career, not any one studio's private records.
+This is where a practice's own portable personal account lives: an `AORMS-U-` handle, usage hours, professional profile, and every studio you belong to. Create a studio here, or join one you already work with. A studio's own AORMS-Hub — the actual client, project, and invoice data — is a separate login entirely; the Identity Portal is what carries your own professional identity across whichever studios you work with over a career, not any one studio's private records.
 
 ## ConnectDeX Portal — for material and interior suppliers
 

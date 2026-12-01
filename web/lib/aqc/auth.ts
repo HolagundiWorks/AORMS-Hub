@@ -1,5 +1,5 @@
 /**
- * Auth for /api/aqc/v1. The AQC desktop client signs in to the Office Hub (Supabase Auth) and sends the access token as a
+ * Auth for /api/aqc/v1. The AQC desktop client signs in to the AORMS-Hub (Supabase Auth) and sends the access token as a
  * bearer, exactly like the mobile app (lib/supabase/bearer.ts) — so every read and write runs as that user under RLS and
  * AQC never holds a service-role key. Order: token -> user -> firm -> entitlement (D4/D7) -> single active session (D8).
  */

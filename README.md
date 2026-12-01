@@ -88,4 +88,4 @@ AGPL-3.0-or-later, or a commercial licence from Human Centric Works (relicensed 
 ## Repository
 
 Standalone repo — source, issues, releases, and docs all live here:
-`https://github.com/HolagundiWorks/aorms`.
+`https://github.com/HolagundiWorks/AORMS-Hub`.

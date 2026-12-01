@@ -129,7 +129,7 @@ const IDENTITY_VERIFICATION_SECONDS_REQUIRED = IDENTITY_VERIFICATION_HOURS_REQUI
  * once the account has logged 100 usage-hours, buying a PERMANENT
  * verified identity — never renews, never re-charges. No seats/studio-
  * ownership check at all. Resolves the caller's platform account via
- * getCurrentPlatformAccount() (the Office Hub session ->
+ * getCurrentPlatformAccount() (the AORMS-Hub session ->
  * profiles.platform_public_id -> platform accounts two-step, same one
  * /identity and /licences already use for their own read-only display)
  * rather than requiring a separate Platform sign-in the way

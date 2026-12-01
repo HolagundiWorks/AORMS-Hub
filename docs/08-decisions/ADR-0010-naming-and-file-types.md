@@ -4,7 +4,7 @@ Status: **Accepted 2026-12-01** (owner approved the plan with its recommendation
 
 ## Context
 
-Products have carried many names (O-Studio, OSAS, Kivo, Myna*, AQC, AAD, ACLAYS, Falcon, Tren…). File types: `.osas` (company file),
+Products have carried many names (O-Studio, OSAS, Kivo, Myna*, AQC, AAD, AORMS-Works, Falcon, Tren…). File types: `.osas` (company file),
 `.acly` (project file, renamed from `.osp` on 2026-11-30).
 
 ## Decision

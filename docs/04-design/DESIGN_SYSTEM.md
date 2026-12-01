@@ -16,7 +16,7 @@ flowchart TB
 
 ## Audit summary (before any replacement)
 
-| Topic | Web (AORMS) | Windows (MynaUI) | Android (ArchiMan) | Consolidated direction |
+| Topic | Web (AORMS) | Windows (MynaUI) | Android (AORMS-Mobile) | Consolidated direction |
 |---|---|---|---|---|
 | Base system | IBM Carbon | WinUI Fluent with O.Ui styles | Material 3 with Carbon colours | Carbon semantics; native controls |
 | Colour | Ink, rule, orange activity, Carbon white | Neutral palettes + four accents | Carbon colours | Ink/orange rule everywhere |

@@ -67,7 +67,7 @@ export async function platformSignUp(
  * own separate page. Tries the Platform password first (the common
  * case), then falls back to an Office-Hub-only password (the
  * `bridgeOfficeHubToIdentity()` reverse bridge above) — symmetric to how
- * the old `aorms.in/login` already fell back from Office Hub to Platform
+ * the old `aorms.in/login` already fell back from AORMS-Hub to Platform
  * (auth.ts's `bridgeIdentityToOfficeHub()`). Whichever password matches,
  * the OTHER system's session is established too when there's a plausible
  * reason to (an existing or newly-bridged account), so one sign-in here
@@ -113,22 +113,22 @@ export async function platformSignIn(
 
     if (account) {
       platformPublicId = account.public_id;
-      // Best-effort bridge into Office Hub too, so navigating there later
+      // Best-effort bridge into AORMS-Hub too, so navigating there later
       // doesn't need a second sign-in. Not fatal to this sign-in if it
-      // fails: Platform access is real either way, Office Hub is a bonus,
+      // fails: Platform access is real either way, AORMS-Hub is a bonus,
       // not a requirement.
       const bridged = await bridgeIdentityToOfficeHub(email, account);
       if (!("error" in bridged)) webUserId = bridged.webUserId;
     }
     // else: a real Platform session (Company Account or platform-staff-
-    // only), but not a Studio/Identity account — no Office Hub bridge
+    // only), but not a Studio/Identity account — no AORMS-Hub bridge
     // attempted, same "deliberately separate" reasoning
     // bridgeIdentityToOfficeHub's own other caller already documents.
     // Falls through to destination resolution below with webUserId still
     // null, landing on this portal's own home.
   } else {
     // Platform password didn't match. Try it as an Office-Hub-only
-    // password instead, so an existing Office Hub account that never
+    // password instead, so an existing AORMS-Hub account that never
     // created a personal AORMS Identity still works on this one unified
     // login page.
     const webSupabase = await createWebClient();
@@ -145,15 +145,15 @@ export async function platformSignIn(
     platformPublicId = bridged.platformPublicId;
   }
 
-  // Destination resolution — prefers a specific Office Hub firm when
+  // Destination resolution — prefers a specific AORMS-Hub firm when
   // there's exactly one unambiguous one (the more useful destination for
   // day-to-day work), the studio picker when there's real ambiguity, and
   // falls back to the current portal's own home otherwise. Deliberately
-  // does NOT sign the caller out and error just because Office Hub has no
+  // does NOT sign the caller out and error just because AORMS-Hub has no
   // firm for them, unlike auth.ts's signInWithIdentity() (kept for
   // backward compat, see its own header) — that page's whole purpose was
-  // reaching Office Hub specifically, so "no firm" was a real dead end
-  // there. Here, Platform access with zero Office Hub relevance is a
+  // reaching AORMS-Hub specifically, so "no firm" was a real dead end
+  // there. Here, Platform access with zero AORMS-Hub relevance is a
   // completely normal, valid outcome, not an error.
   // Purge the client Router Cache before landing anywhere post-sign-in —
   // every exit path below redirects, so one call here covers all of them.
@@ -186,7 +186,7 @@ export async function platformSignIn(
  * Google sign-in (docs/esti/AORMS-V2-DEVELOPER-GUIDELINES.md § 5) —
  * against aorms-platform's own Supabase Auth, not aorms-web's: the spec's
  * flow lands in "AORMS User" then "Create / Join Practice," which is the
- * Platform's job (Studio membership), not a single Office Hub deployment's.
+ * Platform's job (Studio membership), not a single AORMS-Hub deployment's.
  * Reuses the existing PKCE callback (app/(platform)/platform-auth-
  * callback/route.ts) unchanged — it already does a generic `code` exchange
  * for any Supabase Auth flow (built for magic links/password reset, but
@@ -219,7 +219,7 @@ export async function platformSignOut(): Promise<void> {
   const webSupabase = await createWebClient();
 
   // B1 fix (2026-09-20 QA) — the unified login (platformSignIn() above,
-  // and auth.ts's bridgeIdentityToOfficeHub()) can establish an Office Hub
+  // and auth.ts's bridgeIdentityToOfficeHub()) can establish an AORMS-Hub
   // (aorms-web) session alongside this Platform one from a single sign-in.
   // Clearing only the Platform cookie here left that second session fully
   // valid: identity/page.tsx's own "Office-Hub-link" fallback (see its
@@ -238,7 +238,7 @@ export async function platformSignOut(): Promise<void> {
   // abort this whole action before the OTHER project's signOut() call
   // ever ran and before redirect(). Both are now independent.
   await signOutSafely(() => supabase.auth.signOut(), "Platform");
-  await signOutSafely(() => webSupabase.auth.signOut(), "Office Hub");
+  await signOutSafely(() => webSupabase.auth.signOut(), "AORMS-Hub");
   await clearSessionStart();
 
   // Purge the client Router Cache so a page reached right after this

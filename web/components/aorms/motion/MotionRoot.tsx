@@ -10,7 +10,7 @@
  *
  * Scoped to the landing page only (wraps `app/page.tsx`'s content), not
  * the root layout — this guideline document is about the marketing
- * "webpage," not the authenticated Office Hub app, and there's no reason
+ * "webpage," not the authenticated AORMS-Hub app, and there's no reason
  * to touch the app shell to introduce it.
  */
 import { MotionConfig } from "motion/react";

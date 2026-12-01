@@ -24,7 +24,7 @@ const PROJECT_SECTIONS: PortalSection[] = [
 ];
 
 /**
- * Client Portal shell — the Office Hub's structure (header with the firm's name and user menu, icon rail with
+ * Client Portal shell — the AORMS-Hub's structure (header with the firm's name and user menu, icon rail with
  * numbered sheets, Instructions switch, corner figure, title block) in `PortalShell`, scoped to a client: it lists
  * "Your projects" and, inside a project, that project's sections. Guards on `role === "CLIENT"`; any other
  * signed-in role bounces to its own home (staff -> `/dashboard`, an as-yet-portal-less external role -> `/login`,

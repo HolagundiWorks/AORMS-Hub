@@ -5,7 +5,7 @@ Status: **Accepted 2026-12-01** (owner approved the plan with its recommendation
 ## Context
 
 Identity today: Supabase Auth (AORMS web, AORMS Android), Better Auth (MynaHub API, MynaHub Mobile), the `.osas` file's own users
-(MynaHub desktop), none (MynaWorks).
+(MynaHub desktop), none (AORMS-Works).
 
 ## Decision
 

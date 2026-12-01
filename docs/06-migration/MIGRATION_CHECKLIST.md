@@ -5,7 +5,7 @@ Status: **Proposed** · Use per organisation and per release. Nothing here has b
 ## Before any change (Phase 0–1, this plan)
 
 - [x] Audit all accessible repositories (2026-12-01)
-- [x] Copy the only missing tag of MynaOps (`aorms-bridge-d2`) into MynaWorks (2026-12-01)
+- [x] Copy the only missing tag of MynaOps (`aorms-bridge-d2`) into AORMS-Works (2026-12-01)
 - [ ] Owner answers Q-1 … Q-13 ([08-decisions](../08-decisions/README.md))
 - [ ] Owner approves ADR-0001 … ADR-0012
 - [ ] Owner archives MynaCAD and MynaOPS (stated 2026-12-01); MynaHub and others only after their code is moved

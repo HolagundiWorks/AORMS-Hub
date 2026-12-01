@@ -114,7 +114,7 @@ existed before this cutover — `web/`'s own routes/modules are documented
 in its own files and in [ROADMAP.md](docs/esti/ROADMAP.md),
 not duplicated here.
 
-**`web/` is two separate systems, not one** — the AORMS Office Hub
+**`web/` is two separate systems, not one** — AORMS-Hub (formerly the AORMS Office Hub)
 (`app/(app)/*`, the product) and the AORMS Platform (`app/(platform)/*`,
 a separate Supabase project — portable identity, Studios/Companies,
 licensing, and, as of 2026-09-09, a platform-staff admin back office).
@@ -235,9 +235,10 @@ VPS: [`docs/esti/VPS-INSTALL.md`](docs/esti/VPS-INSTALL.md) ·
 | Name | Role |
 | --- | --- |
 | **AORMS** | Office management system brand + cloud spine |
-| **AORMS Office Hub** | Web-only SPA; clients, projects, proposals, invoices, team, finances, KB |
+| **AORMS-Hub** (formerly "AORMS Office Hub"; renamed 2026-12-01) | Web app (`web/`); clients, projects, proposals, invoices, team, finances, KB |
 | **ESTI** | Built-in AI agent for office automation + insights |
-| **`esti` / `aorms`** | Hub monorepo codename — never use `esti` in marketing copy |
+| **`AORMS-Hub`** | This repository (formerly `AORMS`); `esti` is the old internal codename — never use `esti` in marketing copy |
+| **AORMS-Works · AORMS-Mobile · AORMS-UI · AORMS-AI · AORMS-Form** | The other suite repositories and products — see [`docs/README.md`](docs/README.md) § Repository names |
 
 **Removed (legacy, no longer referenced):**
 - ❌ `EOMS` constant — removed 2026-09 from `product-nomenclature.ts` along

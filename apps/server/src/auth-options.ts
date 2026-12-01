@@ -14,7 +14,7 @@ const DAY = 60 * 60 * 24;
  */
 export function buildAuthOptions(db: DrizzleDb, config: Config): BetterAuthOptions {
   return {
-    appName: "Myna",
+    appName: "AORMS",
     baseURL: config.PUBLIC_API_URL,
     basePath: AUTH_BASE_PATH,
     secret: config.BETTER_AUTH_SECRET,
@@ -55,7 +55,7 @@ export function buildAuthOptions(db: DrizzleDb, config: Config): BetterAuthOptio
     plugins: [
       // Mobile and other non-cookie clients send the session as Authorization: Bearer (the token comes back in the set-auth-token header).
       bearer(),
-      twoFactor({ issuer: "Myna" }),
+      twoFactor({ issuer: "AORMS" }),
     ],
   };
 }

@@ -4,8 +4,8 @@ Status: **Accepted 2026-12-01** (owner approved the plan with its recommendation
 
 ## Context
 
-The suite's parts carry proprietary (AORMS), AGPL-3.0 or commercial (MynaHub, MynaOps), MIT (MynaCAD, MynaUI, ArchiMan, hcwCAD-KIT),
-Apache-2.0 (osas-ai) and a Blender-derived tree (Myna3D, GPL). The brief asks to preserve the open-source philosophy.
+The suite's parts carry proprietary (AORMS), AGPL-3.0 or commercial (MynaHub, MynaOps), MIT (MynaCAD, MynaUI, AORMS-Mobile, TOQ-CAD-KIT),
+Apache-2.0 (AORMS-AI) and a Blender-derived tree (Myna3D, GPL). The brief asks to preserve the open-source philosophy.
 
 ## Decision
 

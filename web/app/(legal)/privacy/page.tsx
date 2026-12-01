@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
         <Section title="1. Who this policy covers">
           <p>
             This policy applies to {HUMAN_CENTRIC_WORKS.legalName}&apos;s AORMS office-management platform, including the AORMS
-            Office Hub, the AORMS Platform (Identity, Studio, and ConnectDeX Partners accounts), and the ESTI AI agent. It covers
+            AORMS-Hub, the AORMS Platform (Identity, Studio, and ConnectDeX Partners accounts), and the ESTI AI agent. It covers
             data collected from architecture practices (&ldquo;Studios&rdquo;), their staff, their clients using a client portal,
             and material/interior suppliers using ConnectDeX Partners.
           </p>
@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
         </Section>
 
         <Section title="3. How we use it">
-          <p>To provide the service you signed up for — running the office hub, generating documents, and processing payments.</p>
+          <p>To provide the service you signed up for — running the AORMS-Hub, generating documents, and processing payments.</p>
           <p>
             To power ESTI, AORMS&apos; built-in AI agent. ESTI answers only from your own Studio&apos;s data, using a
             self-hosted AI model — your data is never sent to a third-party AI provider and never used to train a public model.

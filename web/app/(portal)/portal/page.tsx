@@ -16,7 +16,7 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 /**
- * Client Portal home — the Office Hub's Projects page, scoped to the client: three figures, then the same
+ * Client Portal home — the AORMS-Hub's Projects page, scoped to the client: three figures, then the same
  * image gallery (the name shows over the image on hover or focus; nothing printed under it). RLS limits every
  * query to this client's own projects.
  */

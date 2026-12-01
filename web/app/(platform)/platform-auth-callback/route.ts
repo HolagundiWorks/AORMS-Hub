@@ -1,7 +1,7 @@
 /**
  * AORMS Platform's own PKCE callback — the platform-side counterpart to
  * `app/auth/callback/route.ts`, which only ever exchanges a code against
- * the Office Hub's (`aorms-web`) Supabase project. The Platform
+ * the AORMS-Hub's (`aorms-web`) Supabase project. The Platform
  * (`aorms-platform`) is a genuinely separate Auth project with its own
  * session cookie (`sb-platform-auth-token`, see lib/platform/server.ts),
  * so it needs its own callback — there was none at all before this
@@ -9,7 +9,7 @@
  * reset password links not working"; see lib/actions/
  * platform-password-reset.ts's own header comment for the full account).
  *
- * Same fixed-SITE_URL discipline as the Office Hub callback's own fix
+ * Same fixed-SITE_URL discipline as the AORMS-Hub callback's own fix
  * earlier this day — never derive the redirect origin from
  * `request.url` (reflects Hostinger's internal port, not the public
  * address; that exact bug is what broke every email link in the first
@@ -17,21 +17,21 @@
  * this path so it resolves identically regardless of which portal
  * subdomain the click happens to land on.
  *
- * **Office Hub bridge (2026-09-20)** — this callback serves two genuinely
+ * **AORMS-Hub bridge (2026-09-20)** — this callback serves two genuinely
  * different flows through the same `code` exchange, and they need
  * different handling after it: a password-reset completion
  * (`lib/actions/admin-accounts.ts`'s `adminTriggerPasswordReset` sets
  * `next=/platform-reset-password` explicitly) must land on the set-new-
  * password form untouched, exactly as before — bridging mid-reset would
  * be premature (no new password set yet) and pointless (the recovery
- * flow doesn't need an Office Hub session at all). "Continue with
+ * flow doesn't need an AORMS-Hub session at all). "Continue with
  * Google" (`platformSignIn` — no `next` param, defaults to `/identity`)
  * is the other, and was the actual gap: it only ever established a
- * Platform session, never the Office Hub bridge `platformSignIn()`'s own
+ * Platform session, never the AORMS-Hub bridge `platformSignIn()`'s own
  * password path already gets via `bridgeIdentityToOfficeHub()`. Fixed by
  * running that same best-effort bridge + destination resolution here,
  * gated on `next` not being the reset path — everything about the bridge
- * itself (PENDING-role downgrade for a new Office Hub profile, no
+ * itself (PENDING-role downgrade for a new AORMS-Hub profile, no
  * privilege escalation, non-fatal on failure) is unchanged, reused as-is
  * from `lib/actions/auth.ts`/`lib/actions/platform.ts`'s own
  * `platformSignIn()`, not reimplemented.
@@ -51,7 +51,7 @@ const RESET_PASSWORD_PATH = "/platform-reset-password";
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const { searchParams } = new URL(request.url);
   const code = searchParams.get("code");
-  // 2026-09-14 — same open-redirect guard as the Office Hub callback.
+  // 2026-09-14 — same open-redirect guard as the AORMS-Hub callback.
   const next = safeNextPath(searchParams.get("next"), "/identity");
 
   if (code) {
@@ -63,7 +63,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         return NextResponse.redirect(`${SITE_URL}${next}`);
       }
 
-      // Best-effort bridge into Office Hub, mirroring platformSignIn()'s
+      // Best-effort bridge into AORMS-Hub, mirroring platformSignIn()'s
       // password path — a Company Account or platform-staff-only login
       // has no `accounts` row at all, in which case this is a no-op and
       // the caller lands on `next` (Identity's own home) exactly as

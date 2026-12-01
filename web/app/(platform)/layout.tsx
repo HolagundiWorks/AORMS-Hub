@@ -1,6 +1,6 @@
 /**
  * AORMS Platform — a genuinely separate portal from the firm app's own
- * Office Hub (AppShell): no SideNav, no Office Hub nav entry links here at
+ * AORMS-Hub (AppShell): no SideNav, no AORMS-Hub nav entry links here at
  * all (per explicit request — this portal is reached only by its own
  * direct URL). Covers login/signup and every one of the three branded
  * portals (Identity, ConnectDeX, SysDeX — see
@@ -23,12 +23,12 @@ export default function PlatformLayout({ children }: { children: React.ReactNode
     <InstructionsScope>
     <div style={{ minHeight: "100vh" }}>
       {children}
-      {/* Same small, non-interactive AORMS mark Office Hub's own shell
+      {/* Same small, non-interactive AORMS mark AORMS-Hub's own shell
           uses (2026-09-14 branding consistency pass) — rendered once
           here rather than per-portal-header, so it's identical across
           every platform surface including /platform-login/-signup. */}
       <BrandWatermark />
-      {/* Floating sheet footer (portal name / sheet / date), same as the Office Hub — portal parity, 2026-10-01. */}
+      {/* Floating sheet footer (portal name / sheet / date), same as the AORMS-Hub — portal parity, 2026-10-01. */}
       <TitleBlock companyName="" />
     </div>
     </InstructionsScope>

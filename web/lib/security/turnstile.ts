@@ -5,7 +5,7 @@
  * config: `platformSignIn()` (lib/actions/platform.ts) tries the
  * Platform project's `signInWithPassword` first, and — only if that
  * fails — falls back to a *second* `signInWithPassword` against the
- * Office Hub (`aorms-web`) project within the same request. Turnstile
+ * AORMS-Hub (`aorms-web`) project within the same request. Turnstile
  * tokens are single-use at Cloudflare's own siteverify; Supabase's
  * native captcha check would consume the token on the first call and
  * reject the fallback's reuse of the same token with `captcha_failed`

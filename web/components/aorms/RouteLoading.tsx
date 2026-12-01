@@ -4,7 +4,7 @@ import { Column, Grid, SkeletonPlaceholder, SkeletonText } from "@carbon/react";
  * Shared route-level loading UI (Next.js `loading.tsx` convention) —
  * reused across every route group that has its own layout shell (the
  * Client/Collaborator/Contractor Portals, the AORMS Platform), the same
- * way `(app)/loading.tsx` already covers the office hub. Shown while a
+ * way `(app)/loading.tsx` already covers the AORMS-Hub. Shown while a
  * Server Component page is fetching its data, so navigating between pages
  * shows a Carbon skeleton instead of a blank content pane. No client
  * directive needed — unlike `RouteNotFound`/`RouteError`, nothing here is

@@ -56,7 +56,7 @@ function matchesPrefix(pathname: string, prefixes: string[]): boolean {
 }
 
 /** Which portal (if any) owns this path. Null if it belongs to none of
- * the three (e.g. an Office Hub or marketing route). */
+ * the three (e.g. an AORMS-Hub or marketing route). */
 export function ownerOf(pathname: string): PortalKey | null {
   for (const key of Object.keys(PORTAL_OWNED_PREFIXES) as PortalKey[]) {
     if (matchesPrefix(pathname, PORTAL_OWNED_PREFIXES[key])) return key;

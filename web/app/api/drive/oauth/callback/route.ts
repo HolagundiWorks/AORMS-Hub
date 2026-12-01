@@ -5,7 +5,7 @@ import { createClient as createPlatformClient } from "../../../../../lib/platfor
 
 /**
  * Google Drive OAuth callback (docs/esti/AORMS-V2-DEVELOPER-GUIDELINES.md
- * § 6). Relocated 2026-09-20 from the Office Hub session to the AORMS
+ * § 6). Relocated 2026-09-20 from the AORMS-Hub session to the AORMS
  * Platform session (connector config is studio_id-keyed now, see
  * platform/supabase/migrations/0039_drive_connector.sql) — the browser
  * carries the platform session cookie since the flow only ever starts

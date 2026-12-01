@@ -12,10 +12,10 @@ import { ROOT_DOMAIN, PORTAL_HOME, isSharedPath, ownerOf, portalFromHost } from 
  * On a portal subdomain (identity/connectdex/sysdex.aorms.in), only that
  * portal's own paths and the shared login/signup/support paths are ever
  * served — everything else either belongs to a different portal (bounce
- * there) or belongs to neither (an Office Hub or marketing route; bounce
+ * there) or belongs to neither (an AORMS-Hub or marketing route; bounce
  * back to the main domain, which is the only host that actually serves
  * those). Without this, `identity.aorms.in/dashboard` would silently
- * serve the Office Hub's dashboard — same build, same route tree,
+ * serve the AORMS-Hub's dashboard — same build, same route tree,
  * nothing else stops it.
  *
  * On the main domain, a path a portal owns (the old in-path URLs, e.g.

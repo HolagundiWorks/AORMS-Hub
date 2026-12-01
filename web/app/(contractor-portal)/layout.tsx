@@ -35,7 +35,7 @@ const SECTION_GROUPS: PortalSectionGroup[] = [
 ];
 
 /**
- * Contractor Portal shell — `PortalShell` (the Office Hub's structure: firm header, user menu, icon rail with numbered
+ * Contractor Portal shell — `PortalShell` (the AORMS-Hub's structure: firm header, user menu, icon rail with numbered
  * sheets, Instructions switch, corner figure, title block) scoped to a contractor: "Your tenders" and, inside a tender,
  * its sections. Guards on `role === "CONTRACTOR"`; any other signed-in role bounces to its own home.
  */

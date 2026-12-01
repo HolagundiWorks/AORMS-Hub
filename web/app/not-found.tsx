@@ -9,7 +9,7 @@ import NextLink from "next/link";
  * one). Deliberately standalone, not built on `RouteNotFound`/`PageHeader`:
  * root `layout.tsx` has no header/nav of its own for this to render inside
  * (each route group builds its own shell), and this page doesn't know
- * which "world" — marketing site, office hub, or a portal — the broken URL
+ * which "world" — marketing site, AORMS-Hub, or a portal — the broken URL
  * was even trying to reach, so it can't assume any of their branding or
  * auth state. Plain Carbon-token colors, no component library dependency.
  */

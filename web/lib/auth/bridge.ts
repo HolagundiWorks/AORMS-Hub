@@ -1,5 +1,5 @@
 /**
- * Session-minting helpers for the Office Hub <-> Platform bridge.
+ * Session-minting helpers for the AORMS-Hub <-> Platform bridge.
  *
  * Moved out of lib/actions/auth.ts on 2026-10-02 (security audit): that file is
  * `"use server"`, so EVERY export of it is a Server Action — a network-callable
@@ -17,7 +17,7 @@ import { roleHome } from "./role-home";
 /**
  * Multi-tenancy (migration 0055) — a single AORMS Identity account can
  * belong to more than one Studio (`platform.studio_memberships`), and one
- * Office Hub profile can in turn hold `profile_firm_memberships` in more
+ * AORMS-Hub profile can in turn hold `profile_firm_memberships` in more
  * than one firm (switchable "active firm" — see 0055's own header). Both
  * signIn() and signInWithIdentity() call this after establishing a real
  * session to decide: straight to the profile's usual home (the common
@@ -64,13 +64,13 @@ export async function resolveSignInDestination(
 
 /**
  * 2026-09-14 — "why is aorms.in/login not connected to Identity" (explicit
- * user report). Office Hub (`aorms-web`) and the AORMS Platform
+ * user report). AORMS-Hub (`aorms-web`) and the AORMS Platform
  * (`aorms-platform`) are genuinely separate Supabase Auth systems — a
  * person's Identity password was never checked here at all before this.
  * User's own explicit direction, after being shown the concrete
  * consequence and confirming anyway: an AORMS Identity sign-in should be
- * able to reach Office Hub even with **no prior link and no existing
- * Office Hub account** ("auto-provision... for any linked/new Identity
+ * able to reach AORMS-Hub even with **no prior link and no existing
+ * AORMS-Hub account** ("auto-provision... for any linked/new Identity
  * account").
  *
  * **The part that makes this safe rather than a walk-up privilege-
@@ -79,7 +79,7 @@ export async function resolveSignInDestination(
  * `auth.users` row is created (`handle_new_user()`'s trigger inserts the
  * profile automatically). A naive "create the user, you're in" flow would
  * silently hand ANY internet stranger with a free Identity account real
- * staff access to this firm's private Office Hub data. Found and fixed
+ * staff access to this firm's private AORMS-Hub data. Found and fixed
  * *before* writing this function, not after: the profile a brand-new
  * sign-in gets is immediately downgraded to `'PENDING'` (platform
  * migration `web/supabase/migrations/0049_pending_role_for_identity_
@@ -164,7 +164,7 @@ export async function signOutSafely(signOut: () => Promise<{ error: { message: s
  * with genuine internal access — the moment a new `auth.users` row is
  * created (`handle_new_user()`'s trigger). A naive "create the user,
  * you're in" flow would silently hand ANY Identity account holder real
- * staff access to a firm's private Office Hub data. The profile a
+ * staff access to a firm's private AORMS-Hub data. The profile a
  * brand-new bridge gets is immediately downgraded to `'PENDING'`
  * (migration `0049_pending_role_for_identity_signin.sql`) — `roleHome()`
  * treats it as "no portal" the same as any role outside its explicit
@@ -233,7 +233,7 @@ export async function bridgeIdentityToOfficeHub(
   }
 
   if (!isNewUser) {
-    // Existing Office Hub account, same email as this Identity login —
+    // Existing AORMS-Hub account, same email as this Identity login —
     // auto-link the two (they just proved ownership of the Identity
     // account by signing in with its password), but only ever fill a
     // blank link, never overwrite one already pointing somewhere else.
@@ -307,7 +307,7 @@ export type PlatformBridgeResult =
  * self-serve grant path — confirmed against the live schema before
  * writing this) — so "a matching Identity account now exists" can never
  * mean "elevated Platform access was granted," the same invariant the
- * forward bridge relies on for Office Hub roles.
+ * forward bridge relies on for AORMS-Hub roles.
  */
 export async function bridgeOfficeHubToIdentity(email: string, webUserId: string): Promise<PlatformBridgeResult> {
   const webService = createServiceRoleClient();
@@ -347,7 +347,7 @@ export async function bridgeOfficeHubToIdentity(email: string, webUserId: string
     if (createErr) {
       if (createErr.code === "email_exists") {
         // A Platform account already exists for this email, and it's NOT
-        // the one linked to this Office Hub profile (the lookup above
+        // the one linked to this AORMS-Hub profile (the lookup above
         // would have found it otherwise) — a genuinely different,
         // foreign account. A clear, actionable message, not a generic
         // "invalid credentials" one, since this person does have real
@@ -377,7 +377,7 @@ export async function bridgeOfficeHubToIdentity(email: string, webUserId: string
   }
 
   if (isNewAccount) {
-    // Link the Office Hub profile to this brand-new Identity, but only
+    // Link the AORMS-Hub profile to this brand-new Identity, but only
     // ever fill a blank link — same "never overwrite" carefulness the
     // forward bridge uses.
     await webService.from("profiles").update({ platform_public_id: account.public_id }).eq("id", webUserId).is("platform_public_id", null);
@@ -387,7 +387,7 @@ export async function bridgeOfficeHubToIdentity(email: string, webUserId: string
     // call write_audit) because this one writes to web/'s own profiles
     // table, same reasoning linkPlatformIdentity() above already
     // documents, and because a brand-new Identity account materializing
-    // from an Office Hub login is exactly the kind of cross-system event
+    // from an AORMS-Hub login is exactly the kind of cross-system event
     // worth a traceable record, not silent.
     const webSupabase = await createClient();
     await webSupabase.rpc("write_audit", {

@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 /**
  * Every export of a "use server" file is a network-callable Server Action. Session-minting
  * and other internal helpers must live in plain modules (2026-10-02 security audit: the
- * Office Hub <-> Platform bridge functions were exported from "use server" files).
+ * AORMS-Hub <-> Platform bridge functions were exported from "use server" files).
  */
 const FORBIDDEN_IN_USE_SERVER = ["bridgeIdentityToOfficeHub", "bridgeOfficeHubToIdentity", "resolveSignInDestination", "signOutSafely"];
 const dir = join(__dirname, "..", "lib", "actions");

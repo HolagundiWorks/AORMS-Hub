@@ -1,4 +1,4 @@
-# Myna API
+# AORMS Server
 
 > **AORMS Server (2026-12-01).** This is MynaHub's company API, moved here with its history as the shared backend of the AORMS Suite
 > (ADR-0003, `../../docs/02-architecture/SYSTEM_ARCHITECTURE.md`). Package `@aorms/server`; the wire identifier `service: "myna-api"`

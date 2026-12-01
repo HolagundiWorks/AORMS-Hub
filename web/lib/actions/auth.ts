@@ -31,7 +31,7 @@ export async function signIn(_prev: AuthActionState, formData: FormData): Promis
     // 2026-09-14 — the password didn't match any aorms-web account. Before
     // giving up, try it as an AORMS Identity (Platform) password instead —
     // see signInWithIdentity()'s own header comment for the full design
-    // and why this is safe. Every existing Office Hub account is
+    // and why this is safe. Every existing AORMS-Hub account is
     // completely unaffected: this branch only ever runs after the normal
     // aorms-web check above has already failed.
     return await signInWithIdentity(email, password);
@@ -72,7 +72,7 @@ export async function signIn(_prev: AuthActionState, formData: FormData): Promis
     // sign-out half-done either. Only one client involved on this branch,
     // but it's the same auth-js throw-vs-{error} gap signOutSafely's own
     // header documents.
-    await signOutSafely(() => supabase.auth.signOut(), "Office Hub");
+    await signOutSafely(() => supabase.auth.signOut(), "AORMS-Hub");
     return { error: "This account's portal isn't available yet — contact your firm for access." };
   }
 
@@ -92,7 +92,7 @@ export async function signIn(_prev: AuthActionState, formData: FormData): Promis
 async function signInWithIdentity(email: string, password: string): Promise<AuthActionState> {
   // Verify the password against the Platform — this also signs the
   // browser into the Platform's own session as a side effect (the same
-  // email+password now works across Office Hub AND every Platform
+  // email+password now works across AORMS-Hub AND every Platform
   // portal), matching "one personal, portable account" being the
   // Platform's own stated design, not an accidental side channel.
   const platform = await createPlatformClient();
@@ -113,10 +113,10 @@ async function signInWithIdentity(email: string, password: string): Promise<Auth
   if (!platformAccount) {
     // A real Platform session (Company Account or platform-staff-only —
     // see the 2026-09-14 Company/ConnectDeX identity split) but not a
-    // Studio/Identity account. Neither has any Office Hub relationship —
+    // Studio/Identity account. Neither has any AORMS-Hub relationship —
     // a Company Account in particular is a deliberately separate login by
     // this same day's own design.
-    return { error: "This AORMS Identity account can't sign into Office Hub — it isn't a Studio/Identity account." };
+    return { error: "This AORMS Identity account can't sign into AORMS-Hub — it isn't a Studio/Identity account." };
   }
 
   const bridged = await bridgeIdentityToOfficeHub(email, platformAccount);
@@ -144,9 +144,9 @@ async function signInWithIdentity(email: string, password: string): Promise<Auth
     // out but isn't" gap platformSignOut()/signOut() were fixed for. Uses
     // signOutSafely() (see its own header) so one client throwing can't
     // skip the other.
-    await signOutSafely(() => supabase.auth.signOut(), "Office Hub");
+    await signOutSafely(() => supabase.auth.signOut(), "AORMS-Hub");
     await signOutSafely(() => platform.auth.signOut(), "Platform");
-    return { error: "Signed in with your AORMS Identity — this account's Office Hub portal isn't available yet — contact your firm for access." };
+    return { error: "Signed in with your AORMS Identity — this account's AORMS-Hub portal isn't available yet — contact your firm for access." };
   }
 
   await stampSessionStart();
@@ -165,7 +165,7 @@ export async function signOut(): Promise<void> {
   // header comment for the exact mechanism (auth-js's admin.signOut()
   // rethrows non-AuthError failures instead of returning {error}). Both
   // calls are now independent: one failing can never skip the other.
-  await signOutSafely(() => supabase.auth.signOut(), "Office Hub");
+  await signOutSafely(() => supabase.auth.signOut(), "AORMS-Hub");
   await signOutSafely(() => platformSupabase.auth.signOut(), "Platform");
   await clearSessionStart();
 

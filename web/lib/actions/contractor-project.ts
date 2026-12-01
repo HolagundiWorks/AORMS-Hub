@@ -73,7 +73,7 @@ export async function raiseContractorSubmission(_prev: ContractorProjectActionSt
   });
   if (error) return { error: toSafeErrorMessage(error) };
 
-  await notifyStudio(profile.firm_id ?? null, `[AORMS] Contractor ${kind.replaceAll("_", " ").toLowerCase()}: ${subject}`, `${subject}\n\n${body}\n\nOpen Contractor Tickets in the Office Hub to respond.`);
+  await notifyStudio(profile.firm_id ?? null, `[AORMS] Contractor ${kind.replaceAll("_", " ").toLowerCase()}: ${subject}`, `${subject}\n\n${body}\n\nOpen Contractor Tickets in the AORMS-Hub to respond.`);
 
   revalidatePath(`/contractor-portal/projects/${projectId}`);
   return { ok: kind === "MEETING_REQUEST" ? "Meeting request sent." : kind === "PROGRESS_UPDATE" ? "Progress update sent for the studio to apply." : "Sent to the studio." };
@@ -153,7 +153,7 @@ export async function submitRaBill(_prev: ContractorProjectActionState, formData
     if (upload && billId && prof?.contractor_id) {
       await createServiceRoleClient().from("pmc_ra_bills").update({ attachment_key: upload.storageKey, attachment_name: upload.fileName }).eq("id", billId as string).eq("submitted_by_contractor_id", prof.contractor_id);
     }
-    await notifyStudio(prof?.firm_id ?? null, `[AORMS] Contractor running bill ${billNo} submitted`, `A running bill (${billNo}) was submitted for site check. Open Site → RA Bills in the Office Hub.`);
+    await notifyStudio(prof?.firm_id ?? null, `[AORMS] Contractor running bill ${billNo} submitted`, `A running bill (${billNo}) was submitted for site check. Open Site → RA Bills in the AORMS-Hub.`);
     revalidatePath(`/contractor-portal/projects/${projectId}`);
     return { ok: "Bill submitted to the studio for site check." };
   }

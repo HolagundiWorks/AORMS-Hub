@@ -19,7 +19,7 @@ export type PortalSectionGroup = { prefix: string; title: string; sections: Port
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Client Portal shell (2026-10-07) — the Office Hub's structure, scoped to a client: the firm's name leads the
+ * Client Portal shell (2026-10-07) — the AORMS-Hub's structure, scoped to a client: the firm's name leads the
  * header, the same user menu (greeting, role, sign out) sits at its right, a left icon rail expands on hover with
  * numbered sheets, an Instructions switch closes the rail, and the title block and AORMS mark frame the page
  * (no corner plan drawing here — a portal shows the project's own image instead). The rail lists "Your projects" and — once a project is open — that project's sections

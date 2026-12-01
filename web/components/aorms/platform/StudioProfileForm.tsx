@@ -28,7 +28,7 @@ export type StudioProfile = {
 
 /**
  * The owner-editable form for a studio's regulatory/contact profile —
- * this is the actual source of truth now; the Office Hub's Firm Settings
+ * this is the actual source of truth now; the AORMS-Hub's Firm Settings
  * page only shows a read-only copy pointing here (see FirmSettingsForm.tsx).
  * Same field set/shape as that form deliberately (same data, new home).
  *

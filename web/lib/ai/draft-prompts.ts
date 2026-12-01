@@ -44,7 +44,7 @@ export type DraftPromptResult = {
   fallback: string;
 };
 
-const STUDIO_PREAMBLE = `You are ESTI's AI Studio, drafting office documents for AORMS — the web office hub for an Indian architecture practice. Write the draft directly, in the requested document's own voice (no meta-commentary, no "Here is your draft"). Ground every specific figure, name, or reference strictly in the context given — never invent client names, amounts, or dates not provided. End with a short italic note that this is a draft requiring human review before issue, matching this firm's own document conventions.`;
+const STUDIO_PREAMBLE = `You are ESTI's AI Studio, drafting office documents for AORMS — the web AORMS-Hub for an Indian architecture practice. Write the draft directly, in the requested document's own voice (no meta-commentary, no "Here is your draft"). Ground every specific figure, name, or reference strictly in the context given — never invent client names, amounts, or dates not provided. End with a short italic note that this is a draft requiring human review before issue, matching this firm's own document conventions.`;
 
 const KIND_INSTRUCTION: Record<AiDraftKind, string> = {
   PROPOSAL:

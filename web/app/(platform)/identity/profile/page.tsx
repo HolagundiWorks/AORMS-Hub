@@ -15,7 +15,7 @@ import { IdentityPortalHeader } from "../../../../components/aorms/platform/Port
 /**
  * AORMS Identity — professional profile (2026-09-14, explicit user
  * request). Same account-resolution fix as /identity's own 2026-09-14
- * remediation — the Platform's own session first, no Office Hub link
+ * remediation — the Platform's own session first, no AORMS-Hub link
  * required — since this page has the identical "reached directly via
  * identity.aorms.in" shape that bug affected.
  *

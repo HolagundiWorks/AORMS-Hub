@@ -12,7 +12,7 @@ import { SysDexPortalHeader } from "../../../../components/aorms/platform/Portal
  * 0020_ai_model_connectors.sql. Generic "connect any model over an API"
  * registry plus per-Studio/individual entitlements — see that
  * migration's own header comment for why this lives here rather than in
- * the per-studio Office Hub admin.
+ * the per-studio AORMS-Hub admin.
  */
 function maskApiKey(key: string | null): string | null {
   if (!key) return null;

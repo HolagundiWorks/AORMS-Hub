@@ -22,8 +22,8 @@ flowchart LR
 | Database | Neon project or any PostgreSQL 16+; migrations applied by a separate owner role; the runtime role is limited (MynaHub BYON tooling) | MynaHub `cloud/` setup/check/apply |
 | Object storage | Any S3-compatible service | MynaHub private attachments |
 | Model endpoint | llama.cpp server or Ollama container; optional GPU | ESTI uses Ollama |
-| AORMS-Works | Signed Windows installer (Inno Setup), per-user | MynaWorks `installer/` |
-| AORMS-Mobile | Signed APK/AAB; Play Store and direct download | ArchiMan `docs/store` |
+| AORMS-Works | Signed Windows installer (Inno Setup), per-user | AORMS-Works `installer/` |
+| AORMS-Mobile | Signed APK/AAB; Play Store and direct download | AORMS-Mobile `docs/store` |
 
 Setup path for an organisation: `npm run setup` in `apps/server` (MynaHub's BYON setup, implemented: `setup -- apply` / `check`) creates the database roles, applies migrations, checks
 grants, bootstraps the owner account (one-time token), and prints the URLs to give staff. HCW-managed hosting (Q-10) runs the same steps.

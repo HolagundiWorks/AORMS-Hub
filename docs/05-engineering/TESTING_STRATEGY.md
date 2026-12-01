@@ -9,9 +9,9 @@ Status: **Proposed** · Existing test suites are kept and extended
 | AORMS `web/` | vitest (17 files, 168 tests), tsc, eslint | 2026-12-01: 168/168 pass |
 | MynaHub API | vitest 191 tests, lint, types | Reported by MynaHub; not run here |
 | MynaHub engine | `cargo test` in `src-tauri`, `office-core` | Not run here |
-| ArchiMan | 210 Android unit tests | Reported; not run here |
-| MynaWorks / AORMS-Works | Rust engine (1,543), Office.Shared (301 + 11 Windows-only), logic (17, incl. reference estimate), CadImport (110), native `bbs_tests` | 2026-11-30/12-01 on Linux |
-| osas-ai | pytest (unit, CPU vertical slice) | Not run here |
+| AORMS-Mobile | 210 Android unit tests | Reported; not run here |
+| AORMS-Works / AORMS-Works | Rust engine (1,543), Office.Shared (301 + 11 Windows-only), logic (17, incl. reference estimate), CadImport (110), native `bbs_tests` | 2026-11-30/12-01 on Linux |
+| AORMS-AI | pytest (unit, CPU vertical slice) | Not run here |
 
 ## Levels
 
@@ -24,7 +24,7 @@ Status: **Proposed** · Existing test suites are kept and extended
 | End-to-end | Scripted journeys: create project in Hub → seed in Works → publish estimate → see in Hub → release to client portal → view on Mobile | Before release (Phase 8) |
 | UI | Web: Playwright; Windows: UI Automation scripts (MynaOps `tests/e2e`); Android: Compose UI tests | Before release |
 | Security | Permission matrix tests, portal leakage tests, AI prompt-injection tests against tool layers | Phase 8, then nightly |
-| Reference data | Small-house estimate baseline (MynaWorks), demo company (MynaHub), demo data seed (AORMS) | With the suites above |
+| Reference data | Small-house estimate baseline (AORMS-Works), demo company (MynaHub), demo data seed (AORMS) | With the suites above |
 
 Rule: a bug fix lands with a test that fails without it (MynaCAD practice). Tests that need Windows or a device are listed in a checklist
-until automated (MynaWorks `docs/WINDOWS-CHECKLIST.md`).
+until automated (AORMS-Works `docs/WINDOWS-CHECKLIST.md`).

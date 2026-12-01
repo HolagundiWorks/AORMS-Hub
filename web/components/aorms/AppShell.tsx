@@ -49,7 +49,7 @@ import { INSTRUCTIONS_COOKIE } from "../../lib/shell/preferences";
 
 /**
  * Top-level items (always visible, no group) — 2026-09-14 remediation
- * (attached IA brief §3-4): Pulse is now the office hub's home (merged
+ * (attached IA brief §3-4): Pulse is now the AORMS-Hub's home (merged
  * with the old Dashboard — see app/(app)/pulse/page.tsx's own header
  * comment), so "Dashboard" is gone as a separate nav item entirely, not
  * just renamed. Leads and Tasks stay top-level — real, working pillars

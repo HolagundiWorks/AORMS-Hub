@@ -10,7 +10,7 @@ import { buildAuthUrl, DRIVE_OAUTH_NONCE_COOKIE, encodeState } from "../drive/oa
  * Starts the Google Drive connection flow (docs/esti/AORMS-V2-DEVELOPER-
  * GUIDELINES.md § 6) — a deliberate second step after sign-in, never
  * bundled into Google identity sign-in itself. Runs in the AORMS Platform
- * context (relocated 2026-09-20 from the Office Hub, firm_id-keyed, per
+ * context (relocated 2026-09-20 from the AORMS-Hub, firm_id-keyed, per
  * explicit correction: connector config belongs on the identity platform,
  * studio_id-keyed) — called from a `/studios/[studioId]` form, so
  * `studioId` is already known and trusted the same way every other

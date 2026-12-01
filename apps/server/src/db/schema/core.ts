@@ -3,7 +3,7 @@ import { check, index, pgSchema, text, timestamp, unique, uuid } from "drizzle-o
 
 export const core = pgSchema("core");
 
-/** One company's Myna deployment is one organisation (guidelines section 7.3). Every company-owned row below carries its organisation id. */
+/** One company's AORMS Server deployment is one organisation (guidelines section 7.3). Every company-owned row below carries its organisation id. */
 export const organizations = core.table("organizations", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull(),

@@ -17,10 +17,10 @@ type StudioEmbed = { id: string; name: string; public_id: string } | null;
  * showed the *limit*, worded so it read as live usage, identically for
  * every FREE studio regardless of that studio's real data. Real per-studio
  * usage: team members from this studio's own ACTIVE memberships (Platform
- * project), and active projects/clients/contractors from the Office Hub
+ * project), and active projects/clients/contractors from the AORMS-Hub
  * firm this studio is linked to (`firms.platform_studio_public_id` —
  * unique 1:1, migration 0053's own constraint) via a service-role read
- * (this browser tab has no Office Hub session for that firm to scope RLS
+ * (this browser tab has no AORMS-Hub session for that firm to scope RLS
  * off of). "Active projects" reuses the exact same definition already
  * used to enforce this cap (lib/actions/projects.ts:
  * `not("status", "in", "(ARCHIVED,COMPLETED)")`) rather than inventing a

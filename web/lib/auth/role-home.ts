@@ -1,6 +1,6 @@
 /**
  * Where a signed-in profile lands, by role. Staff roles (the same set
- * `is_office_staff()` covers on the DB side) go to the office hub; CLIENT,
+ * `is_office_staff()` covers on the DB side) go to the AORMS-Hub; CLIENT,
  * CONSULTANT, and CONTRACTOR go to their respective portals. SITE_SUPERVISOR
  * doesn't have a portal built yet — routing it anywhere real would be
  * either a dead end (staff dashboard, RLS-blocked to near-empty) or a false
@@ -19,7 +19,7 @@ const STAFF_ROLES = new Set([
 ]);
 
 export function roleHome(role: string | null | undefined): string | null {
-  // 2026-09-14 remediation — Pulse is now the office hub's home (merged
+  // 2026-09-14 remediation — Pulse is now the AORMS-Hub's home (merged
   // with the old /dashboard, see app/(app)/pulse/page.tsx's own header
   // comment); /dashboard itself is kept as a redirect, not removed.
   if (role && STAFF_ROLES.has(role)) return "/pulse";

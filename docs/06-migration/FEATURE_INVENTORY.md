@@ -46,24 +46,24 @@ name; each mapping is confirmed function by function in the Phase 4 parity work.
 | Take-off recording into the project file | MynaCAD `takeoffrec` | code; tests run | Retain |
 | Estimate, quantities, purchase orders, rate books, CPWD DSR | MynaOps | code; tests run (logic 17, CadImport 110) | Retain |
 | BBS / steel (C++ engine) | MynaOps `bbs_engine` | code; `bbs_tests` 0 failures | Retain |
-| One-window Drafting page, one save, Save as, conflicts, staleness marker | MynaWorks `ACLAYS/` | code; Linux tests run; **Windows not run** | Retain → rename |
+| One-window Drafting page, one save, Save as, conflicts, staleness marker | AORMS-Works `AORMS-Works/` | code; Linux tests run; **Windows not run** | Retain → rename |
 | Smart blocks (RCC details) shown in estimation pages | MynaCAD + MynaOps | code | Retain |
 | AI assistant | MynaCAD `agent`/`llm`, MynaOps `Office.Ai` | code (disconnected) | Refactor to AORMS-AI |
-| MCP server for external agents | MynaCAD `mcp` | code | Merge into AORMS-AI tools (not in the ACLAYS engine copy yet) |
+| MCP server for external agents | MynaCAD `mcp` | code | Merge into AORMS-AI tools (not in the AORMS-Works engine copy yet) |
 | Sign-in, pull, publish to the Hub | AORMS server side only (`/api/aqc/v1`) | code (server) | New in Works |
 
 ## Site and mobile → AORMS-Mobile
 
-| Feature | ArchiMan | AORMS android | Evidence | Action |
+| Feature | AORMS-Mobile | AORMS android | Evidence | Action |
 |---|---|---|---|---|
-| Live company sign-in, MFA, permissions | yes | Supabase sign-in | code | Retain ArchiMan |
-| Dashboard, projects | yes | today, projects | code | Retain ArchiMan |
-| Tasks (Kanban), live tasks | yes | tasks | code | Retain ArchiMan |
+| Live company sign-in, MFA, permissions | yes | Supabase sign-in | code | Retain AORMS-Mobile |
+| Dashboard, projects | yes | today, projects | code | Retain AORMS-Mobile |
+| Tasks (Kanban), live tasks | yes | tasks | code | Retain AORMS-Mobile |
 | Site visits, issues, Siteman, live site records | yes | site reports | code | Retain; add offline capture |
 | Documents, private files, isolated previews | yes | documents | code | Retain |
 | Measurements, measurement book | yes (local) | — | code | Retain; link to Works (Phase 6) |
 | Fees, proposals, invoices, running bills (local) | yes (local Room) | — | code | Move to server data |
-| Approvals | — | yes | code | Port into ArchiMan |
+| Approvals | — | yes | code | Port into AORMS-Mobile |
 | Leads | — | yes | code | Port |
 | Local Wi-Fi portal | yes | — | code | Investigate (overlaps web portals) |
 | Calculators (architect's, Āyādi) | separate apps | — | code | Investigate (Q-9) |

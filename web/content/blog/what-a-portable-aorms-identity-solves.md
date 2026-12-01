@@ -10,7 +10,7 @@ AORMS Identity exists because an architect's career doesn't reset every time the
 
 ## One handle, not one login per employer
 
-An AORMS Identity is a portable personal account — an `AORMS-U-` handle that belongs to you, not to any one studio. Link it once, and you carry the same identity into every practice you work at, present or future. A studio's Office Hub login gets you into that studio's clients, projects, and files. Your AORMS Identity is separate from all of that — it's yours, independent of who currently employs you.
+An AORMS Identity is a portable personal account — an `AORMS-U-` handle that belongs to you, not to any one studio. Link it once, and you carry the same identity into every practice you work at, present or future. A studio's AORMS-Hub login gets you into that studio's clients, projects, and files. Your AORMS Identity is separate from all of that — it's yours, independent of who currently employs you.
 
 This isn't a hypothetical convenience. Architects change firms, go independent, come back into practice, consult across multiple studios simultaneously. A portable identity means none of that requires starting over.
 

@@ -5,7 +5,7 @@ import { portalFromHost } from "../lib/platform/subdomains";
 /**
  * Next.js metadata-route convention — generates /robots.txt (2026-09-09
  * hosting-prep audit — neither robots.txt nor this existed before). Blocks
- * every authenticated surface (office hub, all three external portals, the
+ * every authenticated surface (AORMS-Hub, all three external portals, the
  * platform identity app) and leaves the public marketing pages (`/`,
  * `/blog` if/when it ships here) crawlable.
  *

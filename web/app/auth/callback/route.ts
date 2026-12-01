@@ -45,7 +45,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
       // Same absolute-session-cap stamp signIn()/platformSignIn() set on
-      // every other path that establishes a real Office Hub session — see
+      // every other path that establishes a real AORMS-Hub session — see
       // session-cap.ts's header. This is a genuine third entry point
       // (password-reset/invite-accept links), easy to miss and exactly
       // the kind of gap that would otherwise force-logout a user one

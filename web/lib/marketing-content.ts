@@ -472,7 +472,7 @@ export const FAQ = [
   {
     question: "Is there a desktop app?",
     answer:
-      "AORMS itself is web-only — one sign-in into one office hub, no installer to maintain. Estimation and costing are done in AQC, a separate free and open-source Windows application; the AQC bridge (in build, for Studio and above) connects it to your AORMS projects using your AORMS login.",
+      "AORMS itself is web-only — one sign-in into one AORMS-Hub, no installer to maintain. Estimation and costing are done in AQC, a separate free and open-source Windows application; the AQC bridge (in build, for Studio and above) connects it to your AORMS projects using your AORMS login.",
   },
   {
     question: "Does AORMS do estimates and costing?",

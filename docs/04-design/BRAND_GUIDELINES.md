@@ -14,7 +14,7 @@ figures, identifiers in a monospaced face.
 |---|---|---|
 | **AORMS Suite** | The ecosystem | "AORMS suite" in titles, "Aorms" |
 | **AORMS-Hub** | The web ERP | "AORMS Hub", "Hub app", "Office Hub" (old web name) in new text |
-| **AORMS-Works** | The Windows production app | "ACLAYS", "MynaCAD", "MynaOps" in user text |
+| **AORMS-Works** | The Windows production app | "AORMS-Works", "MynaCAD", "MynaOps" in user text |
 | **AORMS-Mobile** | The Android app | "MynaHub Mobile", "Myno Mobile" |
 | **AORMS-UI** | The design system | "MynaUI", "O.Ui" in user text (the code namespace may stay until renamed) |
 | **AORMS-AI** | The intelligence layer | "Myna AI", "ESTI" for the suite layer (whether "ESTI" stays as the name of the Hub assistant is Q-13) |
@@ -38,7 +38,7 @@ The orange never carries text, links or buttons (3.29:1 with white text fails WC
 
 ## Type
 
-IBM Plex Sans for interface text, IBM Plex Mono for identifiers, codes, references and numeric columns (AORMS web, ArchiMan). MynaUI's
+IBM Plex Sans for interface text, IBM Plex Mono for identifiers, codes, references and numeric columns (AORMS web, AORMS-Mobile). MynaUI's
 display faces (Apfel Grotezk, Mazius Display) are reviewed in Phase 2: kept only for the wordmark if the owner prefers; otherwise retired.
 
 ## Marks

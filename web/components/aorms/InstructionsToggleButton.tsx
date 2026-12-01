@@ -5,7 +5,7 @@ import { Information } from "@carbon/icons-react";
 import { INSTRUCTIONS_COOKIE } from "../../lib/shell/preferences";
 
 /**
- * Portal-header counterpart of the Office Hub's side-panel "Instructions"
+ * Portal-header counterpart of the AORMS-Hub's side-panel "Instructions"
  * entry. Updates the nearest `[data-instructions]` scope (InstructionsScope)
  * and the shared cookie. A plain icon button styled as a Carbon header action
  * (`cds--header__action`) so it sits correctly in any Carbon `Header`.

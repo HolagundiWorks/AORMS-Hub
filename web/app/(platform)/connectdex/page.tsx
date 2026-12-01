@@ -23,7 +23,7 @@ type CompanyEmbed = { id: string; name: string; public_id: string } | null;
  * Company membership now lives on its own `company_accounts` identity
  * (AORMS-CU-), resolved from the AORMS Platform's OWN session directly
  * (createPlatformClient, same as getCurrentPlatformSessionAccount() does
- * for Studio/staff — see lib/platform/account.ts), with no Office Hub link
+ * for Studio/staff — see lib/platform/account.ts), with no AORMS-Hub link
  * involved at all. A Company identity is only ever minted via an admin's
  * ConnectDeX invite (adminInviteConnectDexApplication), never self-signup,
  * so an AORMS Identity/Studio account and a Company account are always two

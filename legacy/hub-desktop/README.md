@@ -2,6 +2,9 @@
 
 > **Frozen (2026-12-01).** MynaHub's Windows desktop app, imported with its history into the AORMS repository. No new features: its
 > office features are ported to AORMS-Hub (web) on AORMS Server, then it is retired (ADR-0011). Its company API moved to `apps/server`.
+> **Names kept on purpose.** This app keeps the names MynaHub, MynaOps and MynaCAD in its code, screens and tests: it is frozen, it is not
+> released again under a suite name, and its app catalogue labels programs actually installed on users' PCs under those names (MynaOps is
+> `O-CoreOp.exe`, MynaCAD is `ODraft.WinUi.exe`). Their successors are AORMS-Hub and AORMS-Works ([docs/README.md](../../docs/README.md)).
 
 MynaHub is the office and company application in the Myna family. MynaHub and its Android companion, **MynaHub Mobile**, use the Ember identity. MynaHub has no AI or launcher. Existing identifiers such as O-Studio, OSAS, Adms and the AOSENC1 file marker remain for compatibility.
 

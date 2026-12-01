@@ -5,7 +5,7 @@
  *
  * `cookieOptions.domain` (2026-09-20, production only) — added when the
  * unified login (identity.aorms.in/platform-login, lib/actions/
- * platform.ts's platformSignIn()) started establishing an Office Hub
+ * platform.ts's platformSignIn()) started establishing an AORMS-Hub
  * session from a *different* subdomain than the one that reads it back.
  * A cookie with no `domain` set is host-only — a session minted while the
  * browser is physically on identity.aorms.in would never be sent back to

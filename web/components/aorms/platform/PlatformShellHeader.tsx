@@ -19,7 +19,7 @@ export type PlatformNavItem = { href: string; label: string; superAdminOnly?: bo
  * portal supplies only what's genuinely its own (name, tagline, home,
  * nav links); the identity-block anatomy (leading name+tagline,
  * trailing greeting+avatar+sign-out) is identical across all three,
- * matching Office Hub's own header conventions
+ * matching AORMS-Hub's own header conventions
  * (lib/shell/identity.ts's greeting/initials helpers are the exact same
  * ones AppShell.tsx/HeaderUserMenu.tsx use) without forcing an identical
  * SideNav these portals' much smaller link counts don't need — see the
@@ -52,7 +52,7 @@ export async function PlatformShellHeader({
           (found live: "IBM Identity Portal"). No prefix at all here
           (not "AORMS" either — found live it doubled to "AORMS AORMS
           Identity Portal" for the one portal whose own name already
-          said AORMS): matching Office Hub's own header, AORMS itself
+          said AORMS): matching AORMS-Hub's own header, AORMS itself
           lives only in BrandWatermark.tsx, never spelled out in a
           portal's own header text. */}
       <HeaderName href={homeHref} prefix="">

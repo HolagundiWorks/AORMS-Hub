@@ -48,10 +48,26 @@ flowchart TB
 - **Status words.** *Implemented* means the code exists in a repository today and was read; *verified* adds that its tests were run (the
   audit says which); *proposed* means planned in this document and not built. A feature named only in older documentation is not counted as
   implemented ([FEATURE_INVENTORY](06-migration/FEATURE_INVENTORY.md) marks each one).
-- **Official names:** AORMS Suite, AORMS-Hub, AORMS-Works, AORMS-Mobile, AORMS-UI, AORMS-AI, and AORMS Server for the shared backend
+- **Official names:** AORMS Suite, AORMS-Hub, AORMS-Works, AORMS-Mobile, AORMS-UI, AORMS-AI, AORMS-Form, and AORMS Server for the shared backend
   ([BRAND_GUIDELINES](04-design/BRAND_GUIDELINES.md), naming).
-- **Location.** This plan lives in the `HolagundiWorks/AORMS` repository, branch `claude/aorms-suite-master-plan`, as a provisional home
+- **Location.** This plan lives in the `HolagundiWorks/AORMS-Hub` repository, branch `claude/aorms-suite-master-plan`, as a provisional home
   (ADR-0001); its final home follows the approved repository strategy.
+
+## Repository names (owner renames, 2026-12-01)
+
+| Repository | Formerly | Holds |
+|---|---|---|
+| `HolagundiWorks/AORMS-Hub` | `AORMS` | AORMS-Hub (web, `web/`), AORMS Server (`apps/server`), this plan |
+| `HolagundiWorks/AORMS-Works` | `MynaWorks` | AORMS-Works (`AORMS-Works/`), with MynaCAD and MynaOps kept as its engine and reference source |
+| `HolagundiWorks/AORMS-UI` | `MynaUI` | AORMS-UI: every design token (`design-tokens/`) and the WinUI library `O.Ui` |
+| `HolagundiWorks/AORMS-Mobile` | `ArchiMan` | AORMS-Mobile (Android) |
+| `HolagundiWorks/AORMS-AI` | `osas-ai` | AORMS-AI: model training, evaluation, export |
+| `HolagundiWorks/AORMS-Form` | `o-form` | Myna3D (a Blender 5.2.3 copy), brought into the suite by the owner's rename; its licence must become Blender's GPL (Q-7) |
+| `HolagundiWorks/TOQ-CAD-KIT` | `hcwCAD-KIT` | CAD kit, outside the suite |
+| `HolagundiWorks/PDF2MD` | `hcw-markdown-tool` | PDF to Markdown tool, outside the suite |
+
+MynaHub, MynaCAD and MynaOPS keep their names until the owner archives them. Stored identifiers of shipped apps (install folders, registry
+keys, Android `applicationId`, the wire value `service: "myna-api"`, `.osas`) keep their old names ([REBRANDING_PLAN](06-migration/REBRANDING_PLAN.md)).
 
 ## Work done before this brief (for transparency)
 
@@ -59,5 +75,5 @@ Two branches already exist from the day before this brief; neither is merged, an
 
 | Repository · branch | What it holds | Proposed handling |
 |---|---|---|
-| `MynaWorks` · `claude/busy-wozniak-0vxchg` | MynaCAD and MynaOps combined into one Windows app (then named ACLAYS) in `ACLAYS/`, with its own engine copy, installer and tests; MynaOps restored as a separate product | The basis of AORMS-Works ([AORMS_WORKS](03-products/AORMS_WORKS.md)); keep for review |
-| `AORMS` · `claude/busy-wozniak-0vxchg` | MynaHub imported under `hub/`, an earlier short suite plan, a sessions migration file (not applied) and two name constants | Superseded by this plan; **delete or keep on the owner's word** (Q-12) |
+| `AORMS-Works` · `claude/busy-wozniak-0vxchg` | MynaCAD and MynaOps combined into one Windows app (then named ACLAYS, now AORMS-Works) in `AORMS-Works/`, with its own engine copy, installer and tests; MynaOps restored as a separate product | The basis of AORMS-Works ([AORMS_WORKS](03-products/AORMS_WORKS.md)); keep for review |
+| `AORMS-Hub` · `claude/busy-wozniak-0vxchg` | MynaHub imported under `hub/`, an earlier short suite plan, a sessions migration file (not applied) and two name constants | Superseded by this plan; **delete or keep on the owner's word** (Q-12) |

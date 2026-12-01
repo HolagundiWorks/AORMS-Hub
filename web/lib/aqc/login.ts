@@ -1,5 +1,5 @@
 /**
- * Token sign-in for the AQC desktop client. The Office Hub signs people in two ways (lib/actions/auth.ts): a direct hub
+ * Token sign-in for the AQC desktop client. The AORMS-Hub signs people in two ways (lib/actions/auth.ts): a direct hub
  * password, or an AORMS Identity (Platform) password that the server bridges into a hub session. A desktop app can only
  * do the first by itself, so this does both on its behalf and returns the hub tokens (no cookies).
  *

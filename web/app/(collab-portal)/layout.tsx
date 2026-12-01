@@ -21,7 +21,7 @@ const PROJECT_SECTIONS: PortalSection[] = [
 ];
 
 /**
- * Collaborator Portal shell — `PortalShell` (the Office Hub's structure: firm header, user menu, icon rail with numbered
+ * Collaborator Portal shell — `PortalShell` (the AORMS-Hub's structure: firm header, user menu, icon rail with numbered
  * sheets, Instructions switch, corner figure, title block) scoped to a consultant: "Your engagements" and, inside a
  * project, that project's sections. Guards on `role === "CONSULTANT"`; any other signed-in role bounces to its own home.
  */

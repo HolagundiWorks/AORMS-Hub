@@ -33,7 +33,7 @@ export async function switchToFirm(_prev: StudioAccessActionState, formData: For
 /**
  * Claim a Platform Studio that doesn't have a `profile_firm_memberships`
  * row for this profile yet — provisions a brand-new firm if the Studio
- * has never reached Office Hub before, or joins (as PENDING) the firm a
+ * has never reached AORMS-Hub before, or joins (as PENDING) the firm a
  * teammate already provisioned for it.
  */
 export async function joinOrProvisionStudio(_prev: StudioAccessActionState, formData: FormData): Promise<StudioAccessActionState> {

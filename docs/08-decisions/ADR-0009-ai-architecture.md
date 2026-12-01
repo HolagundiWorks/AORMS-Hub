@@ -18,7 +18,7 @@ call and auditing it.
   (`pgvector`, proposed; needs evaluation).
 - Hub: lightweight models; Works: larger local model plus engine-backed tools (drawing interpretation, quantities); Mobile: calls the
   Hub's AI endpoints, no local model.
-- `osas-ai` becomes AORMS-AI's training and evaluation repository.
+- `AORMS-AI` becomes AORMS-AI's training and evaluation repository.
 
 ## Alternatives considered
 

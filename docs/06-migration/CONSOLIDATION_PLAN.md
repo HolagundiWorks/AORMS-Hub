@@ -10,9 +10,9 @@ flowchart LR
         M1[MynaHub desktop<br/>.osas]
         M2[MynaHub API<br/>Neon, Better Auth]
         M3[MynaHub Mobile]
-        W1[MynaWorks ACLAYS]
+        W1[MynaWorks<br/>MynaCAD + MynaOps]
         U1[MynaUI]
-        I1[osas-ai, Office.Ai,<br/>agent/llm, office-agent, ESTI]
+        I1[AORMS-AI, Office.Ai,<br/>agent/llm, office-agent, ESTI]
     end
     subgraph Suite
         S[AORMS Server]
@@ -39,10 +39,10 @@ flowchart LR
 
 | Stream | Steps | Exit criterion |
 |---|---|---|
-| **Server** | 1. MynaHub API becomes `apps/server` in `aorms` (history kept). 2. Port the AORMS schema module by module (projects and parties first, finance last) with RLS tests. 3. Move the desktop exchange (`/api/aqc/v1`) to `/v1/works`. 4. Add notifications and the AI gateway | Every Hub page reads and writes through the server |
+| **Server** | 1. MynaHub API becomes `apps/server` in `AORMS-Hub` (history kept). 2. Port the AORMS schema module by module (projects and parties first, finance last) with RLS tests. 3. Move the desktop exchange (`/api/aqc/v1`) to `/v1/works`. 4. Add notifications and the AI gateway | Every Hub page reads and writes through the server |
 | **Hub web** | 1. Introduce a typed server client in `web/`. 2. Switch pages per module from Supabase to the server (feature flags per module). 3. Portals last, with leakage tests. 4. Remove the Supabase client | No Supabase dependency left in `web/` |
 | **Desktop hub retirement** | 1. Map every desktop feature (FEATURE_INVENTORY). 2. Port missing ones. 3. Build the `.osas` importer. 4. Parallel run with one practice. 5. Withdraw | Parity signed off; a real company file imported |
-| **Works** | 1. Windows verification of the MynaWorks branch. 2. Rename to AORMS-Works. 3. Sign-in, pull, publish. 4. AI tools through AORMS-AI | A Hub project round-trips through Works |
+| **Works** | 1. Windows verification of the AORMS-Works branch. 2. Rename to AORMS-Works. 3. Sign-in, pull, publish. 4. AI tools through AORMS-AI | A Hub project round-trips through Works |
 | **Mobile** | 1. Rename. 2. Point to AORMS Server. 3. Port approvals and leads from AORMS android. 4. Move local modules to the server. 5. Offline capture | AORMS android retired |
 | **UI** | 1. Token source from the audit values. 2. Generators. 3. Adopt in web, Works, Mobile | All three apps use generated tokens |
 | **AI** | 1. Runtime contract. 2. Hub gateway (from ESTI). 3. Works local runtime + tools. 4. Training repo renamed | One runtime contract in all apps |

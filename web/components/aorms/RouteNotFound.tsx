@@ -9,7 +9,7 @@ import { PageHeader } from "./PageHeader";
  * Shared route-level 404 body (Next.js `not-found.tsx` convention) — reused
  * across every route group that has its own layout shell (the Client/
  * Collaborator/Contractor Portals, the AORMS Platform), the same way
- * `(app)/not-found.tsx` already covers the office hub. Renders *inside*
+ * `(app)/not-found.tsx` already covers the AORMS-Hub. Renders *inside*
  * that group's own layout (its own `notFound()` call from a page, or an
  * unmatched URL under that segment, both keep the enclosing layout/header
  * mounted — only this file's own export substitutes for the page content),

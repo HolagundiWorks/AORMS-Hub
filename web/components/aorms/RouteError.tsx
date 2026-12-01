@@ -7,7 +7,7 @@ import { Button, Column, Grid, InlineNotification } from "@carbon/react";
  * Shared route-level error boundary body (Next.js `error.tsx` convention)
  * — reused across every route group that has its own layout shell (the
  * Client/Collaborator/Contractor Portals, the AORMS Platform, the auth
- * pages), the same way `(app)/error.tsx` already covers the office hub.
+ * pages), the same way `(app)/error.tsx` already covers the AORMS-Hub.
  * Catches an unhandled exception in a Server or Client Component render
  * (not a Supabase query error handled inline, which every page already
  * surfaces as its own `<InlineNotification>`) and shows a recoverable

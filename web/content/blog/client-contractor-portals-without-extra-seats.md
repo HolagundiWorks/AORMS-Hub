@@ -12,7 +12,7 @@ A Client Portal login sees exactly their own project — approved drawings, issu
 
 ## A login, not a seat
 
-None of these are staff accounts. They don't count against a studio's own paid seats, and they don't get anywhere near the firm's own Office Hub — client-facing, consultant-facing, and contractor-facing access are each their own login, provisioned by the firm, scoped to exactly what that person needs to see. A firm isn't paying for "one more user" every time it wants a client to check their own project status without a phone call.
+None of these are staff accounts. They don't count against a studio's own paid seats, and they don't get anywhere near the firm's own AORMS-Hub — client-facing, consultant-facing, and contractor-facing access are each their own login, provisioned by the firm, scoped to exactly what that person needs to see. A firm isn't paying for "one more user" every time it wants a client to check their own project status without a phone call.
 
 ## Sealed until it should be
 
@@ -22,4 +22,4 @@ The contractor tender flow is worth calling out specifically: a bid a contractor
 
 Before something like this, "keep the client updated" usually means a PDF attached to an email, sent whenever someone remembers to send it, already stale by the time it's opened. A portal login means the client, consultant, or contractor is looking at the same live record the firm's own staff are — not a snapshot someone exported last week.
 
-*Managing external stakeholders on a project? Client, consultant, and contractor portal access all provision from inside your own AORMS Office Hub.*
+*Managing external stakeholders on a project? Client, consultant, and contractor portal access all provision from inside your own AORMS-Hub.*

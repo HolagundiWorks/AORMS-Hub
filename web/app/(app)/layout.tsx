@@ -52,7 +52,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   ]);
   // Also show the entry for a single-membership, Identity-linked profile —
   // found live (2026-09-19): a profile whose Platform account owns a
-  // second Studio it hasn't set up in Office Hub yet has only ONE
+  // second Studio it hasn't set up in AORMS-Hub yet has only ONE
   // profile_firm_memberships row so far, but still needs a way back to
   // /select-studio's "available to set up" list — there was previously no
   // route there at all short of re-typing the URL. Cheap to check (a

@@ -11,7 +11,7 @@ application. It is built from three existing implementations, which are audited 
 |---|---|---|
 | Windows (WinUI 3) | MynaUI `O.Ui`: neutral palettes light/dark, high contrast, four accents (Ember `#B83E16`, Midnight `#102C80`, Grove `#166040`, Dusk `#5630A0`), text styles, navigation, marks, fonts Apfel Grotezk and Mazius Display, generated theme variants (`tools/make-variants.mjs`) | Accents only for fills and marks; white text on accents; high-contrast theme |
 | Web | AORMS `web/` (`docs/esti/AORMS-WEB-BRANDING-GUIDE.md`, tokens in `web/app/globals.scss`): IBM Carbon white theme, `--aorms-ink #161616`, `--aorms-rule #c6c6c6`, `--aorms-orange #FF4F18` for activity only, IBM Plex Sans and Mono, square corners, flat elevation, ink primary buttons, Carbon blue focus rings. (The older HCW-UI-Kit/MUI language with Urbanist is superseded for `web/`.) | "Black/white = structure, orange = activity"; light theme only today |
-| Android | ArchiMan: Material 3 with IBM Carbon colours, IBM Plex Sans, Carbon icons, light/dark | Carbon look on mobile |
+| Android | AORMS-Mobile: Material 3 with IBM Carbon colours, IBM Plex Sans, Carbon icons, light/dark | Carbon look on mobile |
 
 ## Proposed shape
 

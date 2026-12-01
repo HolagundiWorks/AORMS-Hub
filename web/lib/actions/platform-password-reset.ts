@@ -5,7 +5,7 @@
  * reset flow (`adminTriggerPasswordReset`, lib/actions/admin-accounts.ts).
  *
  * **2026-09-14, found missing entirely while investigating "activation
- * link and reset password links not working"**: the Office Hub
+ * link and reset password links not working"**: the AORMS-Hub
  * (`aorms-web`) has had a real PKCE-callback + set-password flow since an
  * earlier same-day remediation (`app/auth/callback/route.ts`,
  * `lib/actions/password-reset.ts`, `app/(auth)/reset-password/page.tsx`)
@@ -16,7 +16,7 @@
  * emailed code for a session or set a new password — the reset email
  * sent, the link opened the sign-in form, and the recipient's password
  * never actually changed. Built the platform-side counterpart, byte-for-
- * byte mirroring the Office Hub's own pattern with the platform's own
+ * byte mirroring the AORMS-Hub's own pattern with the platform's own
  * client/cookie substituted in: `app/platform-auth-callback/route.ts`
  * (code exchange) → this action (the actual `updateUser({password})`
  * call) → `app/(platform)/platform-reset-password/page.tsx` (the form).
@@ -45,7 +45,7 @@ export async function updatePlatformPassword(
   // If there's no active platform session at this point, the recovery
   // link was already used, expired, or never went through
   // /platform-auth-callback successfully — same "surface it plainly"
-  // reasoning as the Office Hub's own updatePassword().
+  // reasoning as the AORMS-Hub's own updatePassword().
   const {
     data: { user },
   } = await supabase.auth.getUser();

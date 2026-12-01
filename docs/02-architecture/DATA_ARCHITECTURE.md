@@ -8,8 +8,8 @@ Status: **Proposed** · Decisions: [ADR-0002](../08-decisions/ADR-0002-product-b
 |---|---|---|---|
 | Organisation database | PostgreSQL 16+ (Neon by default, or the organisation's own), Drizzle migrations | All organisation and project management data, published Works versions, audit, AI indexes | MynaHub API schemas `auth`, `core`, `studio`, `access`, `audit` (16 migrations); AORMS `aorms-web` (123 tables, Supabase) |
 | Object storage | S3-compatible, private, chosen by the organisation | Documents, drawings issued, photos, published Works files | MynaHub API private attachments; AORMS Supabase Storage |
-| Works project file | `.acly` (SQLite, WAL, transactional writes, revisions) | Drawing, take-off, estimate, BBS, configuration, project record | Implemented (MynaWorks) |
-| Mobile | Memory only for company data; encrypted credential | Nothing persistent beyond the credential | Implemented for live modules (ArchiMan); legacy Room modules to migrate |
+| Works project file | `.acly` (SQLite, WAL, transactional writes, revisions) | Drawing, take-off, estimate, BBS, configuration, project record | Implemented (AORMS-Works) |
+| Mobile | Memory only for company data; encrypted credential | Nothing persistent beyond the credential | Implemented for live modules (AORMS-Mobile); legacy Room modules to migrate |
 | Legacy company file | `.osas` (SQLite, optional encryption `AOSENC1`) | MynaHub desktop records | Imported into the database, then retired (ADR-0011) |
 
 ## Ownership of the major entities

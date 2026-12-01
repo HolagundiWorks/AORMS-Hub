@@ -7,7 +7,7 @@ describe("portal routing table", () => {
     expect(ownerOf("/admin/accounts")).toBe("sysdex");
     expect(ownerOf("/connectdex")).toBe("connectdex");
   });
-  it("leaves Office Hub / marketing paths unowned", () => {
+  it("leaves AORMS-Hub / marketing paths unowned", () => {
     expect(ownerOf("/pulse")).toBeNull();
     expect(ownerOf("/")).toBeNull();
   });

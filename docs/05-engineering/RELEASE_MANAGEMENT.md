@@ -15,4 +15,4 @@ update and keeps local work (Works keeps working offline regardless).
 
 Release checklist (per product): tests green incl. platform-only suites; migration dry-run on a copy of a real database; upgrade from the
 previous version; signed artefacts; release notes saying what changed, what was verified, known limitations; rollback package kept.
-Signing material is held only in CI secrets (none exist yet; MynaWorks CI is blocked by GitHub billing, confirmed 2026-12-01).
+Signing material is held only in CI secrets (none exist yet; AORMS-Works CI is blocked by GitHub billing, confirmed 2026-12-01).

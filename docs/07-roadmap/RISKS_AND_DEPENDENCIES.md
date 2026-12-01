@@ -12,7 +12,7 @@ Status: **Proposed** · Reviewed at each milestone
 | R4 | AORMS-Works never built on Windows; WinUI/XAML errors only appear there | Medium | Medium | Phase 5a first; Windows CI once GitHub billing is fixed |
 | R5 | CI unavailable (GitHub "recent account payments have failed or your spending limit needs to be increased") | Certain today | Medium | Owner fixes billing; meanwhile manual runs with recorded results |
 | R6 | Two Android apps with different auth during transition | Medium | Medium | Mobile moves to the server early (Phase 6 can start after M3) |
-| R7 | AI quality or hardware limits for local models | Medium | Medium | Features behind switches; evaluation set in `aorms-ai`; cloud only by organisation choice |
+| R7 | AI quality or hardware limits for local models | Medium | Medium | Features behind switches; evaluation set in `AORMS-AI`; cloud only by organisation choice |
 | R8 | Loss of working features during consolidation | Medium | High | Feature inventory as the parity checklist; nothing retired before parity (principle 12) |
 | R9 | Single maintainer bandwidth across five stacks (TS, Rust, C#, C++, Kotlin, Python) | High | High | Sequence strictly; freeze features in apps being consolidated |
 | R10 | Stale documents mislead (AORMS has many "stale-doc corrections") | High | Medium | This plan is canonical; older docs marked historical when touched |

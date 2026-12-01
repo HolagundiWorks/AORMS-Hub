@@ -1,6 +1,6 @@
 # Developer guidelines
 
-Status: **Proposed** · Applies to every AORMS repository once approved
+Status: **Proposed** · Applies to every AORMS-Hub repository once approved
 
 ## Working rules (carried over from the existing repositories, where they already hold)
 
@@ -23,12 +23,12 @@ changes (`packages/contracts`) need a review from each consuming app's owner.
 
 | Change | Repository (after ADR-0006) |
 |---|---|
-| API, server rule, migration | `aorms` · `apps/server` |
-| Web page or portal | `aorms` · `apps/hub-web` |
-| Token or component specification | `aorms-ui` · `design-tokens/` (tokens), `docs/04-design` here (specifications) |
-| Drafting, take-off, estimate, BBS | `aorms-works` |
-| Mobile screen | `aorms-mobile` |
-| Model training, evaluation | `aorms-ai` |
+| API, server rule, migration | `AORMS-Hub` · `apps/server` |
+| Web page or portal | `AORMS-Hub` · `apps/hub-web` |
+| Token or component specification | `AORMS-UI` · `design-tokens/` (tokens), `docs/04-design` here (specifications) |
+| Drafting, take-off, estimate, BBS | `AORMS-Works` |
+| Mobile screen | `AORMS-Mobile` |
+| Model training, evaluation | `AORMS-AI` |
 
 ## Agents (AI coding assistants)
 

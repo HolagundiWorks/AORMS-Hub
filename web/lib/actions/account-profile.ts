@@ -263,7 +263,7 @@ export async function setPublicProfile(formData: FormData): Promise<void> {
  * this (join date, leave date, role) the moment someone joins/leaves a
  * Studio elsewhere in the app. Nothing here is manually entered.
  *
- * B3 fix (2026-09-20 QA) — `role` now prefers the linked Office Hub firm
+ * B3 fix (2026-09-20 QA) — `role` now prefers the linked AORMS-Hub firm
  * role (getFirmRoleForStudio(), see its own header comment) over the raw
  * Platform `studio_memberships.role`, same reasoning and fallback as
  * app/(platform)/identity/page.tsx's Studios list: the Platform column is

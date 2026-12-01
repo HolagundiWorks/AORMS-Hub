@@ -33,7 +33,7 @@ type StudioEmbed = { id: string; name: string; public_id: string } | null;
  * usage hours, Basic/Pro level) and every Studio membership, sourced from
  * the separate AORMS Platform Supabase project (see lib/platform/*). Lives
  * under the (platform) route group — its own portal, genuinely separate
- * from the Office Hub: no AppShell/SideNav, not linked from the Office
+ * from the AORMS-Hub: no AppShell/SideNav, not linked from the Office
  * Hub's nav at all, reached only by its own direct URL (moved here from
  * (app)/identity/ on explicit request — see the AORMS Identity/Licence
  * portal split plan).
@@ -55,7 +55,7 @@ type StudioEmbed = { id: string; name: string; public_id: string } | null;
  * join" report SysDeX and ConnectDeX had already been fixed for on
  * 2026-09-10/14).** Worse than just "less convenient than it should be":
  * in production, `/identity` always resolves to `identity.aorms.in`
- * (proxy.ts's own subdomain redirect), and the Office Hub's own session
+ * (proxy.ts's own subdomain redirect), and the AORMS-Hub's own session
  * cookie is host-scoped to plain `aorms.in` (lib/supabase/server.ts sets
  * no explicit cookie domain, unlike the Platform's own
  * `.aorms.in`-scoped one) — so that cookie is **never sent** to the
@@ -67,7 +67,7 @@ type StudioEmbed = { id: string; name: string; public_id: string } | null;
  *
  * Fixed by resolving the Platform's OWN session first (same pattern
  * `getCurrentPlatformSessionAccount()` already uses for SysDeX/
- * ConnectDeX) — works on any subdomain, no Office Hub relationship
+ * ConnectDeX) — works on any subdomain, no AORMS-Hub relationship
  * required. The Office-Hub-link path is kept as a genuine fallback (it
  * still works in local dev, where there's no subdomain split at all —
  * see proxy.ts's own "production only" gate), not removed, but it no
@@ -158,7 +158,7 @@ export default async function IdentityPage() {
   }
 
   if (!account) {
-    // Neither a direct Platform session nor an Office Hub link resolved
+    // Neither a direct Platform session nor an AORMS-Hub link resolved
     // an account — offer a one-click link with the handle pre-filled if
     // this browser tab happens to have an active AORMS Platform session
     // (the local-dev case), plus a plain sign-in/sign-up CTA either way.
@@ -224,10 +224,10 @@ export default async function IdentityPage() {
 
   // B3 fix — the "role" shown per studio used to be the Platform-side
   // studio_memberships.role alone (see getFirmRoleForStudio()'s own header
-  // for why that's a different, coarser concept than the Office Hub firm
+  // for why that's a different, coarser concept than the AORMS-Hub firm
   // role /users shows). Resolve the real firm role per studio and prefer
-  // it; fall back to the Platform role only when no Office Hub link
-  // resolves (e.g. this Studio was never onboarded to Office Hub).
+  // it; fall back to the Platform role only when no AORMS-Hub link
+  // resolves (e.g. this Studio was never onboarded to AORMS-Hub).
   const roleByStudioId = new Map(
     await Promise.all(
       (memberships ?? []).map(async (m) => {
@@ -318,7 +318,7 @@ export default async function IdentityPage() {
               // existing studio or create one to use the AORMS
               // portal") — a real gate, not a quiet aside at the bottom
               // of the page: everything Studio-related this account
-              // could otherwise do (the AORMS Office Hub deployment
+              // could otherwise do (the AORMS-Hub deployment
               // itself, once a studio actually gates that — see this
               // work's own commit for the scoping decision on that
               // larger, separate piece) depends on belonging to one, so
@@ -371,11 +371,11 @@ export default async function IdentityPage() {
                               <div>
                                 {/* QA finding (2026-09-21): this Tag showed the
                                     raw `profile_firm_memberships.role` enum
-                                    value ("OWNER") while the Office Hub header
+                                    value ("OWNER") while the AORMS-Hub header
                                     shows the same value through ROLE_LABEL
                                     ("Administrator") — same underlying B3 role
                                     resolution above, just missing the human-
-                                    readable mapping Office Hub already applies
+                                    readable mapping AORMS-Hub already applies
                                     (lib/auth/rank.ts). Falls back to the raw
                                     value only for a role this table doesn't
                                     know (shouldn't happen — ROLE_LABEL is

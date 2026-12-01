@@ -43,7 +43,7 @@ export function JoinStudioTile({ publicId, name }: { publicId: string; name: str
           <div>
             <p className="cds--type-heading-compact-01">{name}</p>
             <p className="cds--type-helper-text-01" style={{ color: "var(--cds-text-secondary)" }}>
-              Set up Office Hub for this studio
+              Set up AORMS-Hub for this studio
             </p>
           </div>
           <Button kind="tertiary" type="submit" renderIcon={ArrowRight} disabled={pending}>
