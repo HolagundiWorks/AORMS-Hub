@@ -13,11 +13,11 @@ figures, identifiers in a monospaced face.
 | Official name | Use | Never |
 |---|---|---|
 | **AORMS Suite** | The ecosystem | "AORMS suite" in titles, "Aorms" |
-| **AORMS-Hub** | The web ERP | "AORMS Hub", "Hub app", "Office Hub" (old web name) in new text |
-| **AORMS-Works** | The Windows production app | "AORMS-Works", "MynaCAD", "MynaOps" in user text |
-| **AORMS-Mobile** | The Android app | "MynaHub Mobile", "Myno Mobile" |
-| **AORMS-UI** | The design system | "MynaUI", "O.Ui" in user text (the code namespace may stay until renamed) |
-| **AORMS-AI** | The intelligence layer | "Myna AI", "ESTI" for the suite layer (whether "ESTI" stays as the name of the Hub assistant is Q-13) |
+| **AORMS-Hub** | The web ERP | "AORMS Hub", "Hub app", "AORMS-Hub" (old web name) in new text |
+| **AORMS-Works** | The Windows production app | "AORMS-Works", "AORMS-Works", "AORMS-Works" in user text |
+| **AORMS-Mobile** | The Android app | "AORMS-Mobile", "AORMS-Mobile" |
+| **AORMS-UI** | The design system | "AORMS-UI", "O.Ui" in user text (the code namespace may stay until renamed) |
+| **AORMS-AI** | The intelligence layer | "AORMS-AI", "ESTI" for the suite layer (whether "ESTI" stays as the name of the Hub assistant is Q-13) |
 | **AORMS Server** | The organisation's backend | "Supabase", "Neon" in user text (they are implementation details) |
 
 Expansion, used once per document or page where helpful: *AORMS — Architecture Operations & Resource Management System.*
@@ -34,17 +34,17 @@ Capitalisation: `AORMS` always in capitals; product suffix with a capital initia
 | Surfaces, text, status | Carbon white theme (light), Carbon Gray 100 theme (dark, proposed) | Carbon |
 | Focus | Carbon focus blue | AORMS web guide (accessibility) |
 
-The orange never carries text, links or buttons (3.29:1 with white text fails WCAG AA). MynaUI's per-app accents are retired (Q-6).
+The orange never carries text, links or buttons (3.29:1 with white text fails WCAG AA). AORMS-UI's per-app accents are retired (Q-6).
 
 ## Type
 
-IBM Plex Sans for interface text, IBM Plex Mono for identifiers, codes, references and numeric columns (AORMS web, AORMS-Mobile). MynaUI's
+IBM Plex Sans for interface text, IBM Plex Mono for identifiers, codes, references and numeric columns (AORMS web, AORMS-Mobile). AORMS-UI's
 display faces (Apfel Grotezk, Mazius Display) are reviewed in Phase 2: kept only for the wordmark if the owner prefers; otherwise retired.
 
 ## Marks
 
 The AORMS wordmark used on aorms.in is the suite mark. Product marks (Hub, Works, Mobile) are drawn in Phase 2 from the same wordmark;
-MynaUI's marks and `tools/Brand` generator are the reference for the drawing process, not for the shapes.
+AORMS-UI's marks and `tools/Brand` generator are the reference for the drawing process, not for the shapes.
 
 ## Where the brand appears
 

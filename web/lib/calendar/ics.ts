@@ -42,7 +42,7 @@ export function buildIcsFeed(events: IcsEvent[], calName: string): string {
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Holagundi Consulting Works//ESTI AORMS Workload//EN",
+    "PRODID:-//Human Centric Works//AORMS-Hub Workload//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${escapeIcsText(calName)}`,

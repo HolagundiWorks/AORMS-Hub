@@ -8,7 +8,7 @@
  *
  * Reused by both the dashboard page itself and `lib/actions/daily-
  * brief.ts` (the ESTI phraser reads the exact same data it renders, not
- * a separate summary — see docs/esti/DASHBOARD-AND-ESTI-PHRASER.md).
+ * a separate summary — see a removed design note (Git history)).
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 

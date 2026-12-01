@@ -5,7 +5,7 @@ Status: **Accepted 2026-12-01** (owner approved the plan with its recommendation
 ## Context
 
 Organisation-owned deployment means one organisation per installation; HCW-hosted instances need isolation too. AORMS already scopes
-every tenant table by `firm_id`; the MynaHub API has `organizations` and project-scoped RLS.
+every tenant table by `firm_id`; the AORMS Server has `organizations` and project-scoped RLS.
 
 ## Decision
 

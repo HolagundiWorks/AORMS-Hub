@@ -1,44 +1,25 @@
 # AORMS Server
 
-> **AORMS Server (2026-12-01).** This is MynaHub's company API, moved here with its history as the shared backend of the AORMS Suite
-> (ADR-0003, `../../docs/02-architecture/SYSTEM_ARCHITECTURE.md`). Package `@aorms/server`; the wire identifier `service: "myna-api"`
-> stays until AORMS-Mobile (MynaHub Mobile) is updated in Phase 6. The text below is MynaHub's; paths `apps/api` now read `apps/server`.
+The organisation-owned backend of the AORMS Suite (ADR-0003 in [`../../docs/08-decisions/`](../../docs/08-decisions/README.md)): authentication
+(Better Auth), organisations, role templates and project scopes, live projects, tasks, clients, site records and attachments, in front of the
+organisation's own PostgreSQL (Neon). AORMS-Mobile talks to it today; AORMS-Hub and AORMS-Works move onto it module by module
+([roadmap](../../docs/07-roadmap/IMPLEMENTATION_ROADMAP.md)). Clients never reach the database directly.
 
-The company-owned backend of the Myna platform (see `docs/hub-platform-plan.md`). It sits in front of the company's own Neon PostgreSQL; MynaHub and MynaHub Mobile talk to it, never to the database. HolagundiWorks runs no part of it.
+## What is built
 
-**Status: authentication, project authorization, live Mobile projects/tasks and online project/task edits built.**
-Authentication, bootstrap/invitations, sessions and administrator MFA are joined
-by custom role management, system templates, scoped project reads and project
-assignments, with transaction-local project RLS. Authorized online edits add
-expected-version checks and immutable retry receipts. See
-[project-authorization.md](../../docs/project-authorization.md) for the endpoint
-matrix, role scopes and verification, and [project edits](../../docs/project-edits.md).
-Project creation and confirmed deletion are implemented with version checks,
-immutable receipts and tombstones. See [project lifecycle](../../docs/project-lifecycle.md).
-Metadata-table RLS, other live entity APIs, desktop
-integration and files remain pending; this is not full Phase 3 completion.
+- Sign-in, bootstrap of the first organisation and its Owner, invitations, sessions and administrator two-factor.
+- Custom roles, eleven system role templates, project assignments and transaction-local row-level security on project data.
+- Online edits of projects, tasks, clients and site records with expected-version checks, idempotent retry receipts and tombstones.
+- Private project attachments.
+- Mobile discovery: `GET /v1/mobile/connection` returns API version 1, the minimum app version, the Better Auth base path and the
+  capabilities; the public contract is [`contracts/mobile-connection-v1.json`](contracts/mobile-connection-v1.json), checked by its test.
+  Mobile reads live projects from `GET /v1/mobile/projects/live`.
+
+The `setup` command creates a local configuration with a random signing secret (`init`), validates the two database roles and the migration
+history without writing (`check`), or applies the shipped migrations and grants readiness access (`apply`). It does not provision cloud
+resources.
 
 ## Run it
-
-For a new company-owned Neon deployment, follow [the BYON setup guide](../../docs/byo-neon.md).
-The `setup` CLI creates a local configuration with a random signing secret (`init`),
-validates the two database roles and migration history without writes (`check`),
-or applies shipped migrations and grants read-only readiness access (`apply`).
-It does not provision cloud resources or switch the desktop/legacy business-sync transports to this API.
-
-Mobile account integration discovers `/v1/mobile/connection` before sending
-credentials. It returns API version 1, minimum app version code 8, the actual
-Better Auth base path and implemented capabilities (identity, invitations,
-sessions, two-factor, project reads and online edits). The public contract artifact is
-`contracts/mobile-connection-v1.json`; its test must match the shipped metadata.
-The Android client consumes this contract. Project reads are assignment-scoped;
-Mobile subscribes to `GET /v1/mobile/projects/live` for automatic authorized
-project updates and selected-project task pages. Task creation/editing requires
-tasks.write and current project access, with idempotent retry and version-conflict
-review. See [task mutations](../../docs/task-mutations.md) and
-[live projects](../../docs/mobile-live-projects.md). Mobile
-backup/restore and offline company storage are removed by the owner's decision.
-Other business APIs and desktop integration remain pending.
 
 Needs Node 22 or newer and a PostgreSQL database (Neon).
 
@@ -57,7 +38,7 @@ These commands expect variables injected by the host. For a local `.env`, use
 | Variable                                | Needed                | Meaning                                                                |
 | --------------------------------------- | --------------------- | ---------------------------------------------------------------------- |
 | `PUBLIC_API_URL`                        | yes                   | The address clients use. Must be `https://` when `NODE_ENV=production` |
-| `DATABASE_URL`                          | yes                   | Runtime connection, role `myna_runtime`                                |
+| `DATABASE_URL`                          | yes                   | Runtime connection, role `aorms_runtime`                               |
 | `DIRECT_DATABASE_URL`                   | for `npm run migrate` | Schema owner connection; keep it out of the server's environment       |
 | `PORT`, `HOST`, `LOG_LEVEL`, `NODE_ENV` | no                    | Defaults 3000, 0.0.0.0, info, production                               |
 
@@ -68,7 +49,7 @@ The server refuses to start on a missing or invalid value and names the variable
 Create the runtime role **before** migrating, so the migration can grant it data access (it only runs the grants if the role exists):
 
 ```sql
-CREATE ROLE myna_runtime LOGIN PASSWORD '<a long random password>';
+CREATE ROLE aorms_runtime LOGIN PASSWORD '<a long random password>';
 ```
 
 The runtime role can read and write data tables, can only insert and read `audit.events`, and owns nothing. Create it before migrating so all shipped grants apply. If it already exists without those grants, review both `drizzle/0001_guards.sql` and `drizzle/0004_phase2_guards.sql` with the schema owner. `npm run setup -- apply` additionally grants `USAGE` on `drizzle` and `SELECT` on its migration journal, which `/health/ready` needs. It never grants writes to that journal.
@@ -93,11 +74,11 @@ This creates the organisation, eleven system role templates and the Owner, and c
 
 ### Limits of this phase (read before relying on it)
 
-- **No email is sent.** The invitation token is shown to the administrator, who must pass it on. Email delivery and email verification arrive with the setup wizard (Phase 7); until then possession of the token is the only proof of identity.
+- **No email is sent.** The invitation token is shown to the administrator, who must pass it on. Email delivery and email verification are not built yet; until then possession of the token is the only proof of identity.
 - **Rate limits** are configured and a live oversized sign-in batch was refused with 429. Full rate-limit/proxy behavior remains unverified; the store is in memory, so each container counts separately.
 - **One company per deployment**; every request resolves the single organisation.
 - Roles can be assigned at invitation and through the protected role-management endpoints; owner management screens are still pending.
-- Automated tests use PGlite. Manual checks also passed setup/migrations, authentication, scoped project reads and runtime RLS on the real Neon demo branch; see the authorization guide. The CI workflow and Docker deployment have not run here.
+- Automated tests use PGlite. Manual checks also passed setup/migrations, authentication, scoped project reads and runtime RLS on the real Neon demo branch; The Docker deployment has not been run.
 
 ## Checks
 
@@ -105,14 +86,14 @@ This creates the organisation, eleven system role templates and the Owner, and c
 npm run format && npm run lint && npm run typecheck && npm test
 ```
 
-`npm test` applies the real SQL migrations to PostgreSQL compiled to WebAssembly (PGlite) and tests the API with injected requests. CI additionally migrates a real Postgres with the built CLI and starts the server (`.github/workflows/api.yml`).
+`npm test` applies the real SQL migrations to PostgreSQL compiled to WebAssembly (PGlite) and tests the API with injected requests. CI
+(`.github/workflows/server.yml`) runs the same checks.
 
 ## Changing the schema
 
-Edit `src/db/schema/*.ts`, run `npm run db:generate`, review the SQL in `drizzle/`, and add a test. Migrations are additive; never edit an applied one. Hand-written SQL goes in a `--custom` migration (`npx drizzle-kit generate --custom --name=...`).
-
-Company site records now support scoped live instruction/inspection/snag pages, online creation/editing and confirmed deletion. See [site records](../../docs/site-records.md). Private project attachments are implemented and demo verified; production rollout remains pending. See [attachments](../../docs/project-attachments.md).
+Edit `src/db/schema/*.ts`, run `npm run db:generate`, review the SQL in `drizzle/`, and add a test. Hand-written SQL goes in a `--custom`
+migration (`npx drizzle-kit generate --custom --name=...`). Migrations already applied to a database are not run again.
 
 ## Neon Functions hosting
 
-The Fetch entry and `npm run build:function` prepare this API for Neon Functions. Publication is deferred at the owner's request; see [deployment preparation](../../docs/neon-functions.md) for branch binding, private environment generation and remaining production checks.
+The Fetch entry (`src/function.ts`) and `npm run build:function` prepare the server for Neon Functions; publication is not done yet.

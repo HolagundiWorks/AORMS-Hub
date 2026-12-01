@@ -4,7 +4,7 @@ import type { AIProvider, AIProviderResult } from "../provider";
 /**
  * Wraps the existing lib/ai/ollama.ts calls behind AIProvider — same
  * self-hosted Ollama container in production / native local Ollama in
- * dev this repo has always used (docs/esti/ROADMAP.md's "Local dev
+ * dev this repo has always used (a removed design note (Git history)'s "Local dev
  * Ollama runs natively" entry), just no longer called ad hoc from three
  * separate Server Actions.
  */

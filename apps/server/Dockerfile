@@ -1,4 +1,4 @@
-# Myna API container. Multi-stage, minimal runtime, non-root, health check, no secrets baked in (all configuration comes from the environment).
+# AORMS Server container. Multi-stage, minimal runtime, non-root, health check, no secrets baked in (all configuration comes from the environment).
 # Build from the apps/server folder:  docker build -t aorms-server:0.1.0 .
 FROM node:22-bookworm-slim AS build
 WORKDIR /app

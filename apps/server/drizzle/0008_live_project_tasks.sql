@@ -28,8 +28,8 @@ CREATE POLICY task_read ON studio.project_tasks FOR SELECT USING (
   AND studio.project_allowed(project_id,'projects.read'));
 --> statement-breakpoint
 DO $$ BEGIN
-  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='myna_runtime') THEN
-    REVOKE ALL ON studio.project_tasks FROM myna_runtime;
-    GRANT SELECT ON studio.project_tasks TO myna_runtime;
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='aorms_runtime') THEN
+    REVOKE ALL ON studio.project_tasks FROM aorms_runtime;
+    GRANT SELECT ON studio.project_tasks TO aorms_runtime;
   END IF;
 END $$;

@@ -4,7 +4,7 @@
  * all (per explicit request — this portal is reached only by its own
  * direct URL). Covers login/signup and every one of the three branded
  * portals (Identity, ConnectDeX, SysDeX — see
- * docs/esti/AORMS-PLATFORM-ARCHITECTURE.md § Three portals).
+ * docs/hub/PLATFORM-ARCHITECTURE.md § Three portals).
  *
  * No shared header here (2026-09-10) — each page renders its own portal
  * header (`components/aorms/platform/PortalHeaders.tsx`), since the three

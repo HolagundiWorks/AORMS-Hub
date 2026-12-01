@@ -5,7 +5,7 @@
  * — replaces the earlier free-text "Ask ESTI" question box. ESTI is now
  * a grounded phraser, not a general chatbot: no question to type, it
  * opens straight to a brief built from the studio's own real data (see
- * lib/actions/daily-brief.ts and docs/esti/DASHBOARD-AND-ESTI-PHRASER.md).
+ * lib/actions/daily-brief.ts and a removed design note (Git history)).
  * The old free-text `askEsti` Server Action (lib/actions/ai.ts) is left
  * in place, just no longer surfaced here. Pure stock Carbon (Popover/
  * Button/InlineLoading) — no custom-UI exception.

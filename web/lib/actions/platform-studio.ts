@@ -2,7 +2,7 @@
 
 /**
  * AORMS Platform — Studio (architecture firm) actions: create/join/invite/leave, seats, ownership, subdomain, profile, board members, contacts (split from platform.ts, 2026-10-06).
- * Original design notes: see the history of lib/actions/platform.ts and docs/esti/AORMS-IDENTITY.md.
+ * Original design notes: see the history of lib/actions/platform.ts and docs/hub/IDENTITY.md.
  */
 
 import { revalidatePath } from "next/cache";
@@ -38,7 +38,7 @@ export async function createStudio(
 
 /**
  * Self-serve join by AORMS-S- handle, landing straight at ACTIVE — no
- * INVITED/owner-approval step in this pass (docs/esti/AORMS-IDENTITY.md's
+ * INVITED/owner-approval step in this pass (docs/hub/IDENTITY.md's
  * domain-match-vs-pending-approval nuance is a deliberate simplification
  * left for later, matching how web/lib/actions/users.ts already flags the
  * "invite a new staff member" gap as a known follow-up rather than a bug).
@@ -53,7 +53,7 @@ export async function createStudio(
  */
 /**
  * 2026-09-14 — real pricing restructure (platform migration 0033, see
- * docs/esti/ROADMAP.md's dated entry). Per-tier team-member caps,
+ * a removed design note (Git history)'s dated entry). Per-tier team-member caps,
  * replacing the old flat "3 on TRIAL, unlimited otherwise" shape now
  * that Studio/Professional have their own real member caps too — the
  * same numbers `PLAN_SEAT_ALLOTMENT` (platform-payments.ts) already uses
@@ -362,7 +362,7 @@ const SUBDOMAIN_RESERVED_WORDS = new Set(["identity", "connectdex", "sysdex", "w
  * `<slug>.aorms.in` actually resolve anywhere — that needs wildcard DNS
  * plus a dynamic Host-header->studio lookup in proxy.ts/subdomains.ts
  * (today's PortalKey union is a fixed 3-value set, not a per-studio
- * lookup), disclosed as a follow-up in docs/esti/ROADMAP.md, not built
+ * lookup), disclosed as a follow-up in a removed design note (Git history), not built
  * here.
  */
 export async function setStudioSubdomain(studioId: string, slug: string): Promise<{ error?: string }> {

@@ -113,9 +113,9 @@ CREATE TRIGGER task_action_receipt_immutable BEFORE UPDATE OR DELETE ON studio.t
 --> statement-breakpoint
 CREATE TRIGGER task_action_receipt_no_truncate BEFORE TRUNCATE ON studio.task_action_receipts FOR EACH STATEMENT EXECUTE FUNCTION studio.edit_receipt_immutable();
 --> statement-breakpoint
-DO $$ BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='myna_runtime') THEN
- REVOKE ALL ON studio.task_assignments,studio.task_action_receipts FROM myna_runtime;
- GRANT SELECT ON studio.task_assignments TO myna_runtime;
- GRANT SELECT,INSERT ON studio.task_action_receipts TO myna_runtime;
- GRANT EXECUTE ON FUNCTION studio.task_member_eligible(uuid,uuid),studio.task_assignees(uuid),studio.task_action_allowed(uuid,uuid,text),studio.mutate_task_action(uuid,uuid,text,integer,uuid[]) TO myna_runtime;
+DO $$ BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='aorms_runtime') THEN
+ REVOKE ALL ON studio.task_assignments,studio.task_action_receipts FROM aorms_runtime;
+ GRANT SELECT ON studio.task_assignments TO aorms_runtime;
+ GRANT SELECT,INSERT ON studio.task_action_receipts TO aorms_runtime;
+ GRANT EXECUTE ON FUNCTION studio.task_member_eligible(uuid,uuid),studio.task_assignees(uuid),studio.task_action_allowed(uuid,uuid,text),studio.mutate_task_action(uuid,uuid,text,integer,uuid[]) TO aorms_runtime;
 END IF; END $$;

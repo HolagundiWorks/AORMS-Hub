@@ -87,7 +87,7 @@ type LineDraft = { description: string; unit: string; previousQty: string; thisQ
 const EMPTY_LINE: LineDraft = { description: "", unit: "", previousQty: "0", thisQty: "", rate: "" };
 const rupees = (paise: number) => (paise / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-/** Running bill from measurement lines (previous / this-bill qty × rate) with AQC's statutory deductions and a live net-payable statement. */
+/** Running bill from measurement lines (previous / this-bill qty × rate) with AORMS-Works' statutory deductions and a live net-payable statement. */
 export function ContractorRaBillForm({ projectId, packageId, nextBillNo }: { projectId: string; packageId: string; nextBillNo: string }) {
   const [state, action, pending] = useActionState(submitRaBill, null);
   const [lines, setLines] = useState<LineDraft[]>([{ ...EMPTY_LINE }]);

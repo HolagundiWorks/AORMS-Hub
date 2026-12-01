@@ -31,7 +31,7 @@ const CERTIFICATE_KIND_LABEL: Record<string, string> = {
  *
  * "Save as PDF" via the browser's own print dialog (ResumePrintButton)
  * doubles as CV export — no server-side PDF rendering needed for this
- * pass, unlike the office-hub side's WeasyPrint pipeline.
+ * pass, unlike the AORMS-Hub side's WeasyPrint pipeline.
  */
 export default async function IdentityResumePage() {
   const platformSupabase = await createPlatformClient();

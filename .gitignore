@@ -1,82 +1,28 @@
-htdocs/conf/conf.php
-htdocs/conf/conf.php.old
-/documents/
-containers/.env
-*.log
-*.tmp
-Thumbs.db
-.DS_Store
-
-# --- greenfield AORMS monorepo ---
-# dependencies
+# dependencies and builds
 node_modules/
-.pnpm-store/
-
-# builds
-dist/
 .next/
 next-env.d.ts
-# Vendored kit packages ship a committed built dist/ — keep them tracked.
-!vendor/*/dist/
-!vendor/*/dist/**
+dist/
 build/
 *.tsbuildinfo
+coverage/
 
-# env / secrets
+# environment and secrets (never commit)
 .env
 .env.*
 !.env.example
-# signing keys / certificates — must never be committed
 *.pem
 *.key
 *.p12
 *.pfx
 .keys/
-!deploy/.env.production.example
 
-# python
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-.ruff_cache/
-
-# data / volumes
-data/
-dump.rdb
-*.rdb
-# ...but backend/src/data holds committed generated SOURCE (CPWD rate-book seed),
-# not runtime volumes — keep it tracked so Docker builds have it.
-!backend/src/data/
-# ...same for the native Android app's com.aorms.mobile.data package (Kotlin
-# source — Supabase client/models/repository), not a runtime volume either.
-!android/app/src/main/java/com/aorms/mobile/data/
-.idea/
+# tools and OS
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
 .vscode/
-.claude/
-
-# VPS installer staging (legacy)
-deploy/.installers/
-
-# Locally-staged download binaries (if any)
-frontend/public/downloads/
-
-# Desktop installer build outputs (unsigned overnight artifacts)
-desktop/artifacts/
-desktop/src-tauri/target/
-
-# Editor / agent metadata
+.idea/
 .cursor/
-
-# Test / coverage artifacts
-coverage/
-.nyc_output/
-test-results/
-playwright-report/
-blob-report/
-playwright/.cache/
-
-# Build caches
-.turbo/
-.cache/
-pnpm-debug.log*
+.claude/settings.local.json

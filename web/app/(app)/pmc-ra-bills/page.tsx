@@ -47,7 +47,7 @@ export default async function PmcRaBillsPage() {
       <Column sm={4} md={8} lg={16}>
         <PageHeader
           title="Running Account Bills"
-          description="Contractor RA bills for AProc work packages — distinct from the Estimation module's own running_bills. CERTIFIED additionally requires cost:approve (database trigger)."
+          description="Contractor RA bills for delivery work packages — distinct from the Estimation module's own running_bills. CERTIFIED additionally requires cost:approve (database trigger)."
           actions={<ContextPanelTrigger size="sm">New RA bill</ContextPanelTrigger>}
         />
 
@@ -61,7 +61,7 @@ export default async function PmcRaBillsPage() {
         >
           <KpiTile label="Total bills" value={rows.length} icon={Receipt} />
           <KpiTile label="Total gross" value={formatInr(totalGrossPaise)} icon={CurrencyRupee} />
-          <RailBrief>Contractor RA bills for AProc work packages — distinct from the Estimation module's own running_bills. CERTIFIED additionally requires cost:approve (database trigger).</RailBrief>
+          <RailBrief>Contractor RA bills for delivery work packages — distinct from the Estimation module's own running_bills. CERTIFIED additionally requires cost:approve (database trigger).</RailBrief>
 </div>
 
         {error ? (

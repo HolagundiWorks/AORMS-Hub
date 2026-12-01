@@ -1,8 +1,8 @@
 # AORMS — ICP one-pager
 
 **Human Centric Works (HCW)** · **Updated:** 2026-09-04
-(pure architectural consultancy pivot — see [MARKET-FIT.md](../esti/MARKET-FIT.md) § header)  
-Canonical detail: [MARKET-FIT.md](../esti/MARKET-FIT.md)
+(pure architectural consultancy pivot — see MARKET-FIT.md § header)  
+Canonical detail: MARKET-FIT.md
 
 ---
 
@@ -32,7 +32,7 @@ portals.
 | India money | Paise, COA fees, GST/TDS, FY April |
 | Site supervision (architect-side) | Drawings, transmittals, snags, instructions, progress |
 | Built-in AI | **ESTI** — answers only from the firm's own validated repositories |
-| One unified office hub | Web-only SPA, single sign-on, no per-app logins |
+| One unified AORMS-Hub | Web-only SPA, single sign-on, no per-app logins |
 | External proof | Client / consultant / contractor / site portals |
 | Switching cost | Web-only, one login, no installers · one Standard licence |
 
@@ -42,7 +42,7 @@ portals.
 
 | Asset | Path |
 |---|---|
-| Demo script (15 min) | [DEMO-SCRIPT.md](DEMO-SCRIPT.md) |
+| Demo script (15 min) | DEMO-SCRIPT.md |
 | Practice SOP | [SOP.md](SOP.md) |
 | Client onboarding | [CLIENT-ONBOARDING.md](CLIENT-ONBOARDING.md) |
 | Pricing law | PLANS-AND-TIERS.md (missing — not written or removed, unconfirmed) |

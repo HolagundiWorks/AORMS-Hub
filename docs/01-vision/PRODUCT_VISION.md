@@ -7,8 +7,8 @@ Status: **Proposed** · Part of the [AORMS Suite master plan](../README.md)
 An architecture practice today runs on separate tools: CAD for drawings, spreadsheets for quantities and estimates, an office or accounting
 package for fees and invoices, chat and email for the site, and folders for documents. The same project is typed in several times; a
 revised drawing does not reach the estimate; the site's progress does not reach the bill. The practice's own software followed the same
-pattern: AORMS (web office), MynaHub (desktop office), MynaHub Mobile, MynaCAD, MynaOps, plus separate AI and design-system efforts
-([EXISTING_SYSTEM_AUDIT](../06-migration/EXISTING_SYSTEM_AUDIT.md)).
+pattern: AORMS (web office), the desktop hub (desktop office), AORMS-Mobile, AORMS-Works, plus separate AI and design-system efforts
+([LEGACY-NAMES](../LEGACY-NAMES.md)).
 
 ## The vision
 

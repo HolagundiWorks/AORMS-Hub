@@ -22,7 +22,7 @@ const config = () =>
     PUBLIC_API_URL: "https://api.company.example",
     DATABASE_URL: "postgresql://unused/unused",
     BETTER_AUTH_SECRET: "test-storage-secret-test-storage-secret",
-    ATTACHMENTS_BUCKET: "mynahub-attachments",
+    ATTACHMENTS_BUCKET: "aorms-attachments",
     AWS_ENDPOINT_URL_S3: "https://br-preview.storage.c-1.ap-southeast-1.aws.neon.tech",
     AWS_REGION: "ap-southeast-1",
     AWS_ACCESS_KEY_ID: "fixture-key",
@@ -77,7 +77,7 @@ describe("private bounded object storage", () => {
       PUBLIC_API_URL: "https://api.company.example",
       DATABASE_URL: "postgresql://unused/unused",
       BETTER_AUTH_SECRET: "test-storage-secret-test-storage-secret",
-      ATTACHMENTS_BUCKET: "mynahub-attachments",
+      ATTACHMENTS_BUCKET: "aorms-attachments",
       AWS_SECRET_ACCESS_KEY: "private-fixture-value",
     };
     try {

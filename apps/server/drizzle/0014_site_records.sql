@@ -111,9 +111,9 @@ CREATE TRIGGER site_receipt_immutable BEFORE UPDATE OR DELETE ON studio.site_mut
 --> statement-breakpoint
 CREATE TRIGGER site_receipt_no_truncate BEFORE TRUNCATE ON studio.site_mutation_receipts FOR EACH STATEMENT EXECUTE FUNCTION studio.edit_receipt_immutable();
 --> statement-breakpoint
-DO $$ BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='myna_runtime') THEN
- REVOKE ALL ON studio.site_records,studio.site_mutation_receipts FROM myna_runtime;
- GRANT SELECT ON studio.site_records TO myna_runtime;
- GRANT SELECT,INSERT ON studio.site_mutation_receipts TO myna_runtime;
- GRANT EXECUTE ON FUNCTION studio.site_action_allowed(uuid,uuid,text),studio.mutate_site_record(uuid,uuid,text,integer,jsonb) TO myna_runtime;
+DO $$ BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='aorms_runtime') THEN
+ REVOKE ALL ON studio.site_records,studio.site_mutation_receipts FROM aorms_runtime;
+ GRANT SELECT ON studio.site_records TO aorms_runtime;
+ GRANT SELECT,INSERT ON studio.site_mutation_receipts TO aorms_runtime;
+ GRANT EXECUTE ON FUNCTION studio.site_action_allowed(uuid,uuid,text),studio.mutate_site_record(uuid,uuid,text,integer,jsonb) TO aorms_runtime;
 END IF; END $$;

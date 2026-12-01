@@ -1,6 +1,6 @@
 /**
- * Client for the Phase 6 enqueue boundary (docs/esti/
- * NEXTJS-MIGRATION-PHASE6-AUDIT.md § RESOLVED, "What's still open").
+ * Client for the Phase 6 enqueue boundary (a removed design note
+ * (Git history) § RESOLVED, "What's still open").
  *
  * `web/` deploys to Hostinger; the Python worker + Redis stay on the
  * existing VPS. This calls the small authenticated `gateway/` service in

@@ -1,8 +1,8 @@
 /**
- * AORMS Next.js config. See docs/esti/NEXTJS-SUPABASE-MIGRATION.md.
+ * AORMS Next.js config. See a removed design note (Git history).
  *
  * Plain .mjs, not .ts (2026-09-09 — was next.config.ts until this date; see
- * docs/esti/WEB-DEPLOY-HOSTINGER.md's Build & start section for the full
+ * docs/hub/DEPLOY-HOSTINGER.md's Build & start section for the full
  * incident). Next.js has to transform a TypeScript config file through SWC
  * before it can load it, and Hostinger's build host's glibc is too old for
  * @next/swc's native binary (`GLIBC_2.29' not found`) — its musl fallback
@@ -138,14 +138,14 @@ const nextConfig = {
   // 2026-09-14 — Content-Security-Policy added, in Report-Only mode first.
   // The 2026-09-09 comment above (kept for history, no longer current)
   // deferred a CSP entirely: this app renders six distinct route groups
-  // (office hub, three external portals, the platform identity app,
+  // (AORMS-Hub, three external portals, the platform identity app,
   // marketing) with dynamic Supabase Storage asset URLs and Server-Action
   // form submissions throughout, and a hand-authored CSP wrong in any one
   // of those surfaces fails silently (a blocked resource, not a build
   // error) — shipping one untested is worse than shipping none.
   //
   // 2026-09-20 — flipped to enforcing. Report-Only ran live across landing,
-  // pricing, an authenticated Office Hub sign-in through Pulse/Clients/
+  // pricing, an authenticated AORMS-Hub sign-in through Pulse/Clients/
   // Firm Settings, and the Platform identity page with zero unexpected
   // violations, after two real gaps it surfaced were folded into the
   // policy above: Razorpay's own risk-detection bundle
@@ -168,7 +168,7 @@ const nextConfig = {
           // (e.g. a signed token in a path) to third-party link targets.
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           // Hostinger Managed App Hosting terminates TLS in front of the
-          // Node app (docs/esti/NEXTJS-SUPABASE-MIGRATION.md § Hosting) —
+          // Node app (a removed design note (Git history) § Hosting) —
           // safe to force HTTPS for a year including subdomains once live.
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
           // Lock off browser features this app never uses.

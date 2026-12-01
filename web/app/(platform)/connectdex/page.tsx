@@ -14,7 +14,7 @@ type CompanyEmbed = { id: string; name: string; public_id: string } | null;
  * My ConnectDeX Companies — the ConnectDeX Portal's own landing page
  * (2026-09-10), split out of app/(platform)/identity/page.tsx's old
  * "Companies" section once Identity became Studio-only (see
- * docs/esti/AORMS-PLATFORM-ARCHITECTURE.md § Three portals).
+ * docs/hub/PLATFORM-ARCHITECTURE.md § Three portals).
  *
  * **2026-09-14 rewrite — Company/ConnectDeX identity split (platform
  * migration 0024):** this page used to resolve the caller via the Office

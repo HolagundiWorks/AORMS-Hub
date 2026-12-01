@@ -4,8 +4,8 @@ Status: **Accepted 2026-12-01** (owner approved the plan with its recommendation
 
 ## Context
 
-Four AI runtimes exist (Ollama/llama3.2 for ESTI; OLMo 3 7B via llama-server for MynaOps/MynaCAD; Qwen3-1.7B in-process in MynaCAD;
-the OLMo fine-tuning pipeline). Two governed tool layers exist (MynaCAD `agent`, MynaHub `office-agent`), both validating every proposed
+Four AI runtimes exist (Ollama/llama3.2 for ESTI; OLMo 3 7B via llama-server for AORMS-Works/AORMS-Works; Qwen3-1.7B in-process in AORMS-Works;
+the OLMo fine-tuning pipeline). Two governed tool layers exist (AORMS-Works `agent`, the desktop hub `office-agent`), both validating every proposed
 call and auditing it.
 
 ## Decision

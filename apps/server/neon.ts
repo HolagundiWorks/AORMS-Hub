@@ -9,7 +9,7 @@ const required = (name: string) => {
 const env = Object.fromEntries(
   [
     "PUBLIC_API_URL",
-    "MYNA_RUNTIME_DATABASE_URL",
+    "AORMS_RUNTIME_DATABASE_URL",
     "BETTER_AUTH_SECRET",
     "ATTACHMENTS_BUCKET",
     "AWS_ENDPOINT_URL_S3",
@@ -21,8 +21,8 @@ const env = Object.fromEntries(
 
 export default defineConfig({
   functions: {
-    mynahub: {
-      name: "MynaHub company API",
+    aormsServer: {
+      name: "AORMS Server",
       source: "dist-function/index.mjs",
       bundler: "none",
       env: { ...env, NODE_ENV: "production", LOG_LEVEL: "warn", REQUIRE_ADMIN_MFA: "true" },

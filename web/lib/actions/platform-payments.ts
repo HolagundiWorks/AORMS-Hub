@@ -8,7 +8,7 @@
  * (licence override, pricing). Same house style as platform.ts: errors
  * returned as {error}, revalidatePath right before a successful return.
  *
- * See docs/esti/ROADMAP-CLOUD.md's dated entry for the full design —
+ * See a removed design note (Git history)'s dated entry for the full design —
  * short version: licences.plan/seats/expires_at can no longer be
  * self-served by a studio owner (platform/supabase/migrations/
  * 0011_licence_payment_gate.sql dropped that RLS policy) — every change
@@ -37,7 +37,7 @@ export type CreateOrderResult =
   | { orderId: string; amountPaise: number; currency: string; keyId: string };
 
 /** 2026-09-14 — real pricing restructure (platform migration 0033, see
- * docs/esti/ROADMAP.md's dated entry): Studio/Professional are flat
+ * a removed design note (Git history)'s dated entry): Studio/Professional are flat
  * annual fees, self-serve via Razorpay Checkout; Enterprise moves to a
  * "Talk to AORMS" contact flow (a support-ticket submission, see
  * UpgradeLicenceButton.tsx) — no self-serve checkout amount, no

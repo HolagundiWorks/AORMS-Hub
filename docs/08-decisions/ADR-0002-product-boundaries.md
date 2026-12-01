@@ -5,7 +5,7 @@ Status: **Accepted 2026-12-01** (owner approved the plan with its recommendation
 ## Context
 
 The audit found two office systems, two Android apps, two CAD/estimate apps and four AI runtimes covering overlapping ground
-([EXISTING_SYSTEM_AUDIT](../06-migration/EXISTING_SYSTEM_AUDIT.md) §3).
+([LEGACY-NAMES](../LEGACY-NAMES.md) §3).
 
 ## Decision
 

@@ -1,12 +1,11 @@
 # HOLAGUNDI Architects — Practice Documents
 
 Firm-specific templates and workflows for Holagundi Consulting Works. These
-complement the product docs in [`docs/esti/`](../esti/README.md).
+complement the product docs in [`docs/`](../README.md).
 
 | Document | Use |
 | --- | --- |
 | [ICP-ONE-PAGER.md](ICP-ONE-PAGER.md) | Buyer ICP + wedge line for sales / partners |
-| [DEMO-SCRIPT.md](DEMO-SCRIPT.md) | 15-minute Studio + Consultancy demo path |
 | [SOP.md](SOP.md) | Deep-dive Standard Operating Procedures for the full practice lifecycle — enquiry to final account, mapped to AORMS modules |
 | [CLIENT-ONBOARDING.md](CLIENT-ONBOARDING.md) | How to onboard a new client and collect briefing inputs before design starts |
 | [PROJECT-BRIEFING.md](PROJECT-BRIEFING.md) | Pre-design questionnaire, room templates, and how to compile the project design brief in AORMS |
@@ -15,8 +14,8 @@ complement the product docs in [`docs/esti/`](../esti/README.md).
 
 > The in-browser Estimation OS this section used to point to was retired
 > 2026-07-09; there is no design-stage estimate module live today.
-> (The doc this note used to cite, `docs/esti/UNIFIED-ARCHITECTURE-V4.md`,
+> (The doc this note used to cite, a removed design note (Git history),
 > does not exist anywhere in the repo — see the
-> [Phase 10 migration audit](../esti/NEXTJS-MIGRATION-PHASE10-AUDIT.md) for
+> Phase 10 migration audit for
 > the same broken pointer found independently from the `esti_projectoffice`
 > schema's own header comment.)

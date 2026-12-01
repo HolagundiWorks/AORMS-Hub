@@ -3,8 +3,8 @@
  * Provisions a tenant database for one Studio — the per-firm counterpart
  * to the shared aorms-web project's own migration history. Applies every
  * file in web/supabase/migrations/, in order, to a NEW target Supabase
- * project (the only mode implemented so far — see docs/esti/
- * DATABASE-PER-TENANT-ARCHITECTURE.md § Provisioning for why a
+ * project (the only mode implemented so far — see a removed design note
+ * (Git history) § Provisioning for why a
  * self-hosted-Postgres target needs a different code path, not yet
  * written), then registers the result in aorms-platform's
  * `tenant_databases` table (migration 0034).

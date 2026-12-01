@@ -119,7 +119,7 @@ export async function submitRaBill(_prev: ContractorProjectActionState, formData
 
   if (!projectId || !packageId) return { error: "Missing package." };
 
-  // Measurement-line bill (AQC RunningBill): lines + statutory terms; the database recomputes every amount.
+  // Measurement-line bill (AORMS-Works RunningBill): lines + statutory terms; the database recomputes every amount.
   if (linesRaw) {
     let lines: unknown;
     let terms: unknown;

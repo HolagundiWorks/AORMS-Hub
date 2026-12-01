@@ -83,7 +83,7 @@ export async function generateFeasibilityReport(projectId: string): Promise<{ er
   return {};
 }
 
-/** Phase 6 enqueue boundary (docs/esti/NEXTJS-MIGRATION-PHASE6-AUDIT.md). */
+/** Phase 6 enqueue boundary (a removed design note (Git history)). */
 export async function generateFeasibilityReportPdf(
   reportId: string,
   projectId: string,

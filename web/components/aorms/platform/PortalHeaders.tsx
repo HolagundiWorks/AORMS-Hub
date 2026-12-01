@@ -3,8 +3,8 @@ import { PlatformShellHeader } from "./PlatformShellHeader";
 /**
  * The three AORMS Platform portal headers (2026-09-10; rebuilt on the
  * shared `PlatformShellHeader` 2026-09-14 — see
- * docs/esti/AORMS-WEB-BRANDING-GUIDE.md § 4) — see
- * docs/esti/AORMS-PLATFORM-ARCHITECTURE.md § Three portals for the
+ * docs/hub/BRANDING-GUIDE.md § 4) — see
+ * docs/hub/PLATFORM-ARCHITECTURE.md § Three portals for the
  * naming/audience rationale. Each page renders exactly one of these,
  * right above its own `PageHeader` — not a layout-level thing, since the
  * three portals have genuinely distinct nav, not just a different title.

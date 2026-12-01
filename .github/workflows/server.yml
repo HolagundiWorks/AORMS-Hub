@@ -19,7 +19,7 @@ jobs:
         image: postgres:17
         env:
           POSTGRES_PASSWORD: ci-only-password
-          POSTGRES_DB: myna
+          POSTGRES_DB: aorms
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
@@ -47,13 +47,13 @@ jobs:
         env:
           NODE_ENV: development
           PUBLIC_API_URL: http://127.0.0.1:3000
-          DATABASE_URL: postgresql://myna_runtime:ci-runtime-only-password@127.0.0.1:5432/myna
-          DIRECT_DATABASE_URL: postgresql://postgres:ci-only-password@127.0.0.1:5432/myna
+          DATABASE_URL: postgresql://aorms_runtime:ci-runtime-only-password@127.0.0.1:5432/aorms
+          DIRECT_DATABASE_URL: postgresql://postgres:ci-only-password@127.0.0.1:5432/aorms
           HOST: 127.0.0.1
           BETTER_AUTH_SECRET: ci-only-secret-ci-only-secret-ci-only-0000
           LOG_LEVEL: warn
         run: |
-          psql "$DIRECT_DATABASE_URL" -v ON_ERROR_STOP=1 -c "CREATE ROLE myna_runtime LOGIN PASSWORD 'ci-runtime-only-password'"
+          psql "$DIRECT_DATABASE_URL" -v ON_ERROR_STOP=1 -c "CREATE ROLE aorms_runtime LOGIN PASSWORD 'ci-runtime-only-password'"
           npm run setup -- apply
           npm run setup -- apply   # repeat must preserve the schema and account state
           npm run setup -- check

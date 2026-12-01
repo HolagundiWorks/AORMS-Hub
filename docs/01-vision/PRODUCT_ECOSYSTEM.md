@@ -6,12 +6,12 @@ Status: **Proposed** · Part of the [AORMS Suite master plan](../README.md) · D
 
 | Product | Primary responsibility | Platform | Built from (audit) |
 |---|---|---|---|
-| **AORMS-Hub** | Manage the practice and its projects; external portals | Web | AORMS `web/` (pages, portals) + MynaHub (company API, office features) |
-| **AORMS-Works** | Produce drawings, quantities and estimates | Windows desktop | MynaCAD + MynaOps, already combined on the AORMS-Works branch (`AORMS-Works/`) |
-| **AORMS-Mobile** | Connect the office and the construction site | Android | MynaHub Mobile (`AORMS-Mobile`); AORMS `android/` merged in |
-| **AORMS-UI** | Unify the user experience | Shared foundation | MynaUI (`O.Ui`), AORMS web tokens and Carbon theme, Mobile's Compose theme |
-| **AORMS-AI** | Enable intelligence and automation | Shared foundation | Myna AI (`AORMS-AI`), MynaOps `Office.Ai`, MynaCAD `agent`/`llm`/`mcp`, MynaHub `office-agent`, AORMS ESTI |
-| **AORMS Server** | Shared API, database, auth, storage and sync | Organisation-owned service | MynaHub company API (now `apps/server`, including its `setup` command) |
+| **AORMS-Hub** | Manage the practice and its projects; external portals | Web | AORMS `web/` (pages, portals) + the desktop hub (company API, office features) |
+| **AORMS-Works** | Produce drawings, quantities and estimates | Windows desktop | AORMS-Works + AORMS-Works, already combined on the AORMS-Works branch (`AORMS-Works/`) |
+| **AORMS-Mobile** | Connect the office and the construction site | Android | AORMS-Mobile; AORMS `android/` merged in |
+| **AORMS-UI** | Unify the user experience | Shared foundation | AORMS-UI (`O.Ui`), AORMS web tokens and Carbon theme, Mobile's Compose theme |
+| **AORMS-AI** | Enable intelligence and automation | Shared foundation | AORMS-AI (`AORMS-AI`), AORMS-Works `Office.Ai`, AORMS-Works `agent`/`llm`/`mcp`, the desktop hub `office-agent`, AORMS ESTI |
+| **AORMS Server** | Shared API, database, auth, storage and sync | Organisation-owned service | AORMS Server (now `apps/server`, including its `setup` command) |
 
 ```mermaid
 flowchart TB
@@ -46,4 +46,4 @@ flowchart TB
 | Portals ← Hub | Released documents, estimates, bills | Staff release per version; portal roles see only their projects |
 | AI ↔ apps | Proposals for tool calls; retrieval results | Each app's own tools, checked and audited ([AORMS_AI](../03-products/AORMS_AI.md)) |
 
-AORMS-Form (Myna3D, a Blender copy) joined the suite by the owner's repository rename on 2026-12-01, with its licence to become GPL (Q-7); its product role is not yet planned. Products not in the suite (audit §1): TOQ-CAD-KIT; the language, devotional, school and device projects are unrelated.
+AORMS-Form (AORMS-Form, a Blender copy) joined the suite by the owner's repository rename on 2026-12-01, with its licence to become GPL (Q-7); its product role is not yet planned. Products not in the suite (audit §1): TOQ-CAD-KIT; the language, devotional, school and device projects are unrelated.

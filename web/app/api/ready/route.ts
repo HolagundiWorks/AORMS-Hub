@@ -27,13 +27,13 @@ async function probe(url: string | undefined, key: string | undefined): Promise<
 }
 
 export async function GET() {
-  const [officeHub, platform] = await Promise.all([
+  const [hub, platform] = await Promise.all([
     probe(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
     probe(process.env.NEXT_PUBLIC_PLATFORM_SUPABASE_URL, process.env.NEXT_PUBLIC_PLATFORM_SUPABASE_ANON_KEY),
   ]);
-  const ready = officeHub === "ok" && platform !== "down";
+  const ready = hub === "ok" && platform !== "down";
   return NextResponse.json(
-    { status: ready ? "ready" : "degraded", checks: { officeHub, platform }, timestamp: new Date().toISOString() },
+    { status: ready ? "ready" : "degraded", checks: { hub, platform }, timestamp: new Date().toISOString() },
     { status: ready ? 200 : 503 },
   );
 }

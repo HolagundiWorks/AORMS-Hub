@@ -2,7 +2,7 @@
 
 /**
  * SysDeX account-level admin overrides — SUPER_ADMIN only (split from platform.ts, 2026-10-06).
- * Original design notes: see the history of lib/actions/platform.ts and docs/esti/AORMS-IDENTITY.md.
+ * Original design notes: see the history of lib/actions/platform.ts and docs/hub/IDENTITY.md.
  */
 
 import { revalidatePath } from "next/cache";
@@ -66,7 +66,7 @@ export async function adminSetAccountLevel(accountId: string, level: "BASIC" | "
 /**
  * Grants or revokes platform-staff admin status. Writes to
  * `platform_staff` now (2026-09-14, Identity/Admin separation phase 1 —
- * platform migration 0022, see docs/esti/SYSDEX-PORTAL-AUDIT-2026-09-14
+ * platform migration 0022, see a removed design note (Git history)
  * .md § 5), NOT the legacy `accounts.is_admin`/`admin_role` columns —
  * this is the one write path that needed to move first, since it's the
  * only place admin status is ever *granted*, not just read.

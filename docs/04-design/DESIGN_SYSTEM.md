@@ -16,7 +16,7 @@ flowchart TB
 
 ## Audit summary (before any replacement)
 
-| Topic | Web (AORMS) | Windows (MynaUI) | Android (AORMS-Mobile) | Consolidated direction |
+| Topic | Web (AORMS) | Windows (AORMS-UI) | Android (AORMS-Mobile) | Consolidated direction |
 |---|---|---|---|---|
 | Base system | IBM Carbon | WinUI Fluent with O.Ui styles | Material 3 with Carbon colours | Carbon semantics; native controls |
 | Colour | Ink, rule, orange activity, Carbon white | Neutral palettes + four accents | Carbon colours | Ink/orange rule everywhere |
@@ -46,4 +46,4 @@ do), offline (Works and Mobile: what works without a connection), conflict (both
 ## Accessibility
 
 WCAG 2.2 AA on every platform: contrast, focus visible, keyboard paths, screen-reader names, target sizes (48 dp on Android). Existing
-audits are inputs: MynaHub `docs/wcag-audit.md`, MynaOps `docs/WCAG-AUDIT.md`.
+audits are inputs: the desktop hub `docs/wcag-audit.md`, AORMS-Works `docs/WCAG-AUDIT.md`.

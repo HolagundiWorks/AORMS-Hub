@@ -2,7 +2,7 @@
 
 Status: **Proposed** · Android companion of AORMS-Hub · Decisions: ADR-0002, 0005
 
-AORMS-Mobile is MynaHub Mobile ("Myno Mobile", repository `AORMS-Mobile`, v1.2.0) renamed, connected to AORMS Server with the same account,
+AORMS-Mobile is AORMS-Mobile ("AORMS-Mobile", repository `AORMS-Mobile`, v1.2.0) renamed, connected to AORMS Server with the same account,
 permissions and data as the Hub. AORMS's own small Android app (`android/`, Supabase) is merged into it and retired.
 
 ## Scope and current state
@@ -29,4 +29,4 @@ permissions and data as the Hub. AORMS's own small Android app (`android/`, Supa
 
 ## Open
 
-Q-5 (iOS). Changing the application ID from `com.holagundi.archiman` creates a new installation: decide in Phase 6 with a migration note.
+Q-5 (iOS). The application ID is `com.holagundi.aorms.mobile` (changed 2026-12-01; the earlier ID is in [LEGACY-NAMES](../LEGACY-NAMES.md)).

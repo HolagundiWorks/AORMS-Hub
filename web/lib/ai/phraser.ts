@@ -10,7 +10,7 @@
  * may optionally send this exact text to Ollama to rephrase for warmth/
  * clarity — never to add facts — but this function's own output is
  * always correct on its own, with or without that step. See
- * docs/esti/DASHBOARD-AND-ESTI-PHRASER.md for the full pipeline.
+ * a removed design note (Git history) for the full pipeline.
  */
 import type { AbsenceToday, ApprovalRow, ClientRequest, ConsultantRequest, OpenTender, ContractorSubmission } from "../dashboard/queries";
 import type { PriorityItem } from "../dashboard/priority";

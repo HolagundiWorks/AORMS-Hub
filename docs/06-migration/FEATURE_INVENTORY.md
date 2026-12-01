@@ -2,12 +2,12 @@
 
 Status: **audit 2026-12-01.** Evidence column: **code** = source files for the feature were found and read in the audit; **tests run** = its
 tests were run in this work; **doc** = only the repository's own documents claim it (not counted as implemented until checked).
-Target and action follow the classification in [EXISTING_SYSTEM_AUDIT](EXISTING_SYSTEM_AUDIT.md). The MynaHub desktop column maps features to the engine's module files (`src-tauri/src`, `office-core/src`) by
+Target and action follow the classification in [LEGACY-NAMES](../LEGACY-NAMES.md). The the retired desktop hub column maps features to the engine's module files (`src-tauri/src`, `office-core/src`) by
 name; each mapping is confirmed function by function in the Phase 4 parity work.
 
 ## Office and project management → AORMS-Hub
 
-| Feature | AORMS web | MynaHub desktop | MynaHub API / Mobile | Evidence | Action |
+| Feature | AORMS web | the retired desktop hub | AORMS Server / Mobile | Evidence | Action |
 |---|---|---|---|---|---|
 | Clients | `app/(app)/clients` | `clients.rs` | `routes/clients.ts`, client mutations | code | Merge onto server |
 | Projects, lifecycle | `projects`, `master-plans`, `pmc-*` | `practice.rs`, `stages.rs` (COA types, stages, payment schedules) | `project-lifecycle.ts`, live projects | code | Merge; port COA stage rules |
@@ -32,25 +32,25 @@ name; each mapping is confirmed function by function in the Phase 4 parity work.
 | Platform: Studios, accounts, licences, admin | `(platform)`, `lib/platform` | — | organisation bootstrap | code | Replace by organisation-owned setup (ADR-0003; Q-10) |
 | Leads / enquiries | `leads` | enquiries | — | code | Merge |
 | Audit log | `audit-log` | `audit` (office-core) | `audit` schema | code | Merge into server audit |
-| Company file, encryption, backups | — | `.osas`, `AOSENC1`, backups | — | code | Importer, then retire (ADR-0011) |
+| Company file, encryption, backups | — | company file, encryption, backups | — | code | Importer, then retire (ADR-0011) |
 | Live updates | Supabase realtime (not verified) | — | long poll | code (API) | Keep API long poll |
 | Notifications | email helpers (`lib/email`) | — | — | code (partial) | **New** service |
-| Estimation inside the web hub (rate books, estimates, BBS, take-off) | `rate-books`, `estimates`, `bbs`, `takeoff`, `aqc` | Falcon CSV import of MynaOps estimates | — | code; frozen by AORMS decision D1 (2026-10-08) | Keep rate-book library; estimation moves to Works |
+| Estimation inside the web hub (rate books, estimates, BBS, take-off) | `rate-books`, `estimates`, `bbs`, `takeoff`, `works` | CSV import of AORMS-Works estimates | — | code; frozen by AORMS decision D1 (2026-10-08) | Keep rate-book library; estimation moves to Works |
 
 ## Technical production → AORMS-Works
 
 | Feature | Source | Evidence | Action |
 |---|---|---|---|
-| Command-based 2D drafting, layers, blocks, hatches, annotation, plot | MynaCAD | code; tests run (engine 1,543) | Retain |
-| DXF/DWG import, native `.acly` working copy | MynaCAD | code; tests run | Retain |
-| Take-off recording into the project file | MynaCAD `takeoffrec` | code; tests run | Retain |
-| Estimate, quantities, purchase orders, rate books, CPWD DSR | MynaOps | code; tests run (logic 17, CadImport 110) | Retain |
-| BBS / steel (C++ engine) | MynaOps `bbs_engine` | code; `bbs_tests` 0 failures | Retain |
+| Command-based 2D drafting, layers, blocks, hatches, annotation, plot | AORMS-Works | code; tests run (engine 1,543) | Retain |
+| DXF/DWG import, native `.acly` working copy | AORMS-Works | code; tests run | Retain |
+| Take-off recording into the project file | AORMS-Works `takeoffrec` | code; tests run | Retain |
+| Estimate, quantities, purchase orders, rate books, CPWD DSR | AORMS-Works | code; tests run (logic 17, CadImport 110) | Retain |
+| BBS / steel (C++ engine) | AORMS-Works `bbs_engine` | code; `bbs_tests` 0 failures | Retain |
 | One-window Drafting page, one save, Save as, conflicts, staleness marker | AORMS-Works `AORMS-Works/` | code; Linux tests run; **Windows not run** | Retain → rename |
-| Smart blocks (RCC details) shown in estimation pages | MynaCAD + MynaOps | code | Retain |
-| AI assistant | MynaCAD `agent`/`llm`, MynaOps `Office.Ai` | code (disconnected) | Refactor to AORMS-AI |
-| MCP server for external agents | MynaCAD `mcp` | code | Merge into AORMS-AI tools (not in the AORMS-Works engine copy yet) |
-| Sign-in, pull, publish to the Hub | AORMS server side only (`/api/aqc/v1`) | code (server) | New in Works |
+| Smart blocks (RCC details) shown in estimation pages | AORMS-Works + AORMS-Works | code | Retain |
+| AI assistant | AORMS-Works `agent`/`llm`, AORMS-Works `Office.Ai` | code (disconnected) | Refactor to AORMS-AI |
+| MCP server for external agents | AORMS-Works `mcp` | code | Merge into AORMS-AI tools (not in the AORMS-Works engine copy yet) |
+| Sign-in, pull, publish to the Hub | AORMS server side only (`/api/works/v1`) | code (server) | New in Works |
 
 ## Site and mobile → AORMS-Mobile
 

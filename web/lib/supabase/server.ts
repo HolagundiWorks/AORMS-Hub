@@ -1,7 +1,7 @@
 /**
  * Supabase server client — use in Server Components, Server Actions, and
  * Route Handlers. Reads/writes the auth cookie via Next's `cookies()`.
- * See docs/esti/NEXTJS-SUPABASE-MIGRATION.md § 14 Supabase, § 16 Authentication.
+ * See a removed design note (Git history) § 14 Supabase, § 16 Authentication.
  *
  * `cookieOptions.domain` (2026-09-20, production only) — added when the
  * unified login (identity.aorms.in/platform-login, lib/actions/

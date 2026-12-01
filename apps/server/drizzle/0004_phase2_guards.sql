@@ -13,10 +13,10 @@ ALTER TABLE "core"."bootstrap_tokens" ADD CONSTRAINT "bootstrap_tokens_expiry_ch
 -- need to remember. audit.events stays insert and read only (migration 0001), so it is not part of the defaults.
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'myna_runtime') THEN
-    GRANT USAGE ON SCHEMA "auth" TO "myna_runtime";
-    GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA "core", "access", "studio", "auth" TO "myna_runtime";
-    ALTER DEFAULT PRIVILEGES IN SCHEMA "core", "access", "studio", "auth" GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO "myna_runtime";
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'aorms_runtime') THEN
+    GRANT USAGE ON SCHEMA "auth" TO "aorms_runtime";
+    GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA "core", "access", "studio", "auth" TO "aorms_runtime";
+    ALTER DEFAULT PRIVILEGES IN SCHEMA "core", "access", "studio", "auth" GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO "aorms_runtime";
   END IF;
 END
 $$;

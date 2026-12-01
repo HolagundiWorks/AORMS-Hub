@@ -78,7 +78,7 @@ export async function publishRepoSource(sourceId: string): Promise<PublishAction
     .maybeSingle();
   if (fetchError) return { error: toSafeErrorMessage(fetchError) };
   if (!src || (src.status !== "REVIEW" && src.status !== "PUBLISHED")) {
-    return { error: "Run EOMS processing and review sections before publishing." };
+    return { error: "Run section processing and review sections before publishing." };
   }
 
   const { error } = await supabase

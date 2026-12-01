@@ -10,7 +10,7 @@ try {
   const sourceEnv = parseEnv(await readFile(source, "utf8"));
   const settings = {
     PUBLIC_API_URL: url.origin,
-    MYNA_RUNTIME_DATABASE_URL: sourceEnv.DATABASE_URL,
+    AORMS_RUNTIME_DATABASE_URL: sourceEnv.DATABASE_URL,
     BETTER_AUTH_SECRET: sourceEnv.BETTER_AUTH_SECRET,
     ATTACHMENTS_BUCKET: sourceEnv.ATTACHMENTS_BUCKET,
     AWS_ENDPOINT_URL_S3: sourceEnv.AWS_ENDPOINT_URL_S3,

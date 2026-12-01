@@ -1,5 +1,0 @@
-bin/
-obj/
-*.user
-installer/stage/
-installer/*.exe

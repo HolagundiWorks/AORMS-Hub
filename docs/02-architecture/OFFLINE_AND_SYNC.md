@@ -43,13 +43,13 @@ Rules:
 
 Site capture (inspection, snag, photo, progress note) is the one place mobile needs offline writes. Proposed: an encrypted outbox of
 pending records, each with an idempotency key and the base version; on reconnect they are sent in order; a conflict shows both versions to
-the user. Everything else stays live-only, keeping MynaHub Mobile's rule that company data is not stored on the phone.
+the user. Everything else stays live-only, keeping AORMS-Mobile's rule that company data is not stored on the phone.
 
 ## Conflict resolution summary
 
 | Data | Strategy |
 |---|---|
-| Server records (tasks, site records, clients…) | Optimistic versions; conflict → user chooses (implemented in the MynaHub API) |
+| Server records (tasks, site records, clients…) | Optimistic versions; conflict → user chooses (implemented in the AORMS Server) |
 | Works results | Append-only versions; no merge |
 | Works configuration | Server wins on pull, after preview |
 | Drawing geometry | Never synchronised; issued as DXF/PDF documents |

@@ -465,10 +465,10 @@ export default async function LandingPage() {
       num: "06",
       short: "Costing",
       title: "The Costing",
-      aliases: ["aqc", "bridge", "estimation", "estimates", "costing-bridge"],
+      aliases: ["works", "bridge", "estimation", "estimates", "costing-bridge"],
       children: (
         <Sheet
-          eyebrow="The AQC bridge"
+          eyebrow="The AORMS-Works bridge"
           compact
           display={SPINE_COSTING.display}
           lede={[...SPINE_COSTING.lede]}
@@ -485,7 +485,7 @@ export default async function LandingPage() {
             </>
           }
         >
-          <ol className="aorms-lp-spine aorms-lp-spine--flow" aria-label="How the AQC bridge works">
+          <ol className="aorms-lp-spine aorms-lp-spine--flow" aria-label="How the AORMS-Works bridge works">
             {SPINE_COSTING.steps.map((st, i) => (
               <li key={st.tag}>
                 <span>{String(i + 1).padStart(2, "0")}</span>

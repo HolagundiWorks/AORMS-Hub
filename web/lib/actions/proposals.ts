@@ -80,7 +80,7 @@ export async function createProposalRecord(
 }
 
 /**
- * Phase 6 enqueue boundary (docs/esti/NEXTJS-MIGRATION-PHASE6-AUDIT.md).
+ * Phase 6 enqueue boundary (a removed design note (Git history)).
  * Targets "feeproposal" — worker/esti_worker/jobs/pdf.py's `_RENDERERS` has
  * both "feeproposal" and "proposal" keys (two HTML templates) reading the
  * same unified `proposals` table now, but only the feeproposal template

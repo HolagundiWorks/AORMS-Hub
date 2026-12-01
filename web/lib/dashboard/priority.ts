@@ -5,7 +5,7 @@
  * into a single ranked list, matching the user's own "nothing beyond
  * what's in the data" direction. Documented here so the weights stay
  * readable/adjustable, not tuned by trial and error — see
- * docs/esti/DASHBOARD-AND-ESTI-PHRASER.md for the written-out account.
+ * a removed design note (Git history) for the written-out account.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {

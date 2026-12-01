@@ -3,15 +3,15 @@ import { z } from "zod";
 /**
  * Project Bar Bending Schedule — IS 456 / IS 2502 cutting-length helpers and
  * schedule schemas. Originally ported from packages/contracts/src/bbs.ts;
- * Wall + Stair (below) are now also ported from HolagundiWorks/AQC's C++
- * engine (`BBSDesktop/src/core/Engine.cpp`'s `generate_wall_bbs`/
+ * Wall + Stair (below) are now also ported from AORMS-Works's C++
+ * engine (AORMS-Works' `app/src/core/Engine.cpp`'s `generate_wall_bbs`/
  * `generate_stair_bbs`), the reference repo this was requested to match —
- * see docs/esti/ROADMAP-CLOUD.md for the full account of what's ported.
+ * see a removed design note (Git history) for the full account of what's ported.
  *
  * **Column/Beam reconciliation (2026-09-08):** `calculateColumnStirrups`/
  * `calculateBeamStirrups` below now call `closedLinkCuttingLengthMm()` /
  * `hookedLegCuttingLengthMm()` — the same bend-deduction-aware formula
- * AQC's `closed_link_cutting()`/`hooked_leg_cutting()` use everywhere,
+ * AORMS-Works' `closed_link_cutting()`/`hooked_leg_cutting()` use everywhere,
  * already ported and shipped here for Wall's own links. Their previous
  * "perimeter + hooks, no bend deduction" formula wasn't a style choice,
  * it was a missing term — any real bar-bending schedule has to account
@@ -21,14 +21,14 @@ import { z } from "zod";
  * and was already tested (Wall), not new, unverified logic.
  *
  * **Tie-type auto-resolver (2026-09-08, part two):**
- * `resolveColumnTieType()` ports AQC's `resolve_column_tie()` —
- * `ColumnTieType` now covers all six of AQC's rectangular-column shapes
+ * `resolveColumnTieType()` ports AORMS-Works' `resolve_column_tie()` —
+ * `ColumnTieType` now covers all six of AORMS-Works' rectangular-column shapes
  * (Closed/Cross Ties/Diagonal Ties/Open Ties/U-Ties/Group Ties, each
  * directly selectable) plus `"Auto"`, which runs the heuristic
- * (bar count + clear dimensions + column shape) the way AQC's own UI
- * does. Two deliberate deviations from AQC's own resolver, not silent
+ * (bar count + clear dimensions + column shape) the way AORMS-Works' own UI
+ * does. Two deliberate deviations from AORMS-Works' own resolver, not silent
  * fidelity: `"Double Tie"` and the legacy `"Closed+Crosstie"` are both
- * treated as already-final picks rather than falling through AQC's own
+ * treated as already-final picks rather than falling through AORMS-Works' own
  * `Double Tie → U-Ties` alias — this repo's `"Double Tie"` already meant
  * something else (two full nested closed ties) before this resolver
  * existed, so existing stored data's meaning wasn't reinterpreted.
@@ -39,12 +39,12 @@ import { z } from "zod";
  *
  * **Deliberately still not reconciled — the 135° hook allowance
  * itself**, a genuinely different thing, left open on purpose, not
- * overlooked: `HOOK_ALLOWANCE_PER_HOOK_D[135]` below is 12d; AQC's own
+ * overlooked: `HOOK_ALLOWANCE_PER_HOOK_D[135]` below is 12d; AORMS-Works' own
  * `Settings::hook_allowance` uses 10d (both cite IS 2502 — confirmed by
- * reading AQC's actual `Model.h`, not assumed). This is a sourced-
+ * reading AORMS-Works' actual `Model.h`, not assumed). This is a sourced-
  * differently convention, not a missing term the way bend deduction
  * was, and this repo's own value is already shared consistently across
- * Wall/Stair/Column/Beam — changing it now wouldn't just match AQC, it
+ * Wall/Stair/Column/Beam — changing it now wouldn't just match AORMS-Works, it
  * would silently change Wall/Stair's own already-verified output too.
  * Left as-is, disclosed here rather than picked with false confidence
  * either way.
@@ -68,16 +68,16 @@ export type HookAngle = z.infer<typeof HookAngle>;
 
 /**
  * Column tie shape — "Auto" (2026-09-08) runs `resolveColumnTieType()`,
- * the IS 456 Cl. 26.5.3.2 heuristic port of AQC's `resolve_column_tie()`,
- * and generates whichever shape it lands on; the five AQC-native shapes
+ * the IS 456 Cl. 26.5.3.2 heuristic port of AORMS-Works' `resolve_column_tie()`,
+ * and generates whichever shape it lands on; the five AORMS-Works-native shapes
  * after it (Cross/Group/Open/U/Diagonal Ties) are also directly
- * selectable, matching AQC's own UI. `Closed`/`Circular`/`Spiral` are
+ * selectable, matching AORMS-Works' own UI. `Closed`/`Circular`/`Spiral` are
  * unchanged. `Closed+Crosstie` now has real behaviour (peripheral closed
  * + two crossties, the same generation `Cross Ties` uses) — it was
  * previously a selectable value that silently produced identical output
  * to plain `Closed`, a no-op its own name didn't disclose; `Double Tie`
  * is deliberately left as this repo's own existing convention (two full
- * nested closed ties) rather than remapped to match AQC's own internal
+ * nested closed ties) rather than remapped to match AORMS-Works' own internal
  * `Double Tie → U-Ties` alias, since those are two different real tie
  * configurations and this repo's stored data already means the former.
  */
@@ -115,11 +115,11 @@ export type ConcreteGrade = z.infer<typeof ConcreteGrade>;
  * Design bond stress τbd for deformed (HYSD) bars (N/mm²) — IS 456 Table 21
  * plain-bar values (M20 1.2, M25 1.4, M30 1.5, M35 1.7, M40 1.9) × the
  * Cl. 26.2.1.1 HYSD uplift factor (1.6). M35/M40 were previously 2.56/2.72
- * here — a bug caught while comparing against HolagundiWorks/AQC's
+ * here — a bug caught while comparing against AORMS-Works's
  * Engine.cpp (which carries the plain-bar table + uplift as two explicit
  * steps and gets 2.72/3.04): 1.7×1.6 = 2.72, not 2.56; 1.9×1.6 = 3.04, not
  * 2.72. M20/M25/M30 already matched (1.2×1.6=1.92, 1.4×1.6=2.24,
- * 1.5×1.6=2.4). Fixed here, independent of AQC — these are IS 456's own
+ * 1.5×1.6=2.4). Fixed here, independent of AORMS-Works — these are IS 456's own
  * published Table 21 numbers, not a matter of convention.
  */
 export const CONCRETE_TAU_BD: Record<ConcreteGrade, number> = {
@@ -293,7 +293,7 @@ export function bbsDiameterSummary(
  * `resolve_column_tie()`. Called for every column regardless of the
  * user's `tieType`, not only when it's "Auto": a direct pick of one of
  * the six rectangular shapes is honoured as-is (with the one override
- * AQC itself applies — "Open Ties" isn't meaningful on a Square column,
+ * AORMS-Works itself applies — "Open Ties" isn't meaningful on a Square column,
  * so it falls back to "Closed" there), while "Auto"/unrecognized/
  * shape-mismatched picks (e.g. "Circular" tie type on a non-Circular
  * column) fall through to the real heuristic: bar count + clear
@@ -301,7 +301,7 @@ export function bbsDiameterSummary(
  * per Cl. 26.5.3.2), Group Ties (12+ bars, Square), and Open/U-Ties for
  * rectangular columns with unequal sides. `"Double Tie"` deliberately
  * does NOT fall through here — see `ColumnTieType`'s own header comment
- * for why this repo doesn't alias it to AQC's `Double Tie → U-Ties`.
+ * for why this repo doesn't alias it to AORMS-Works' `Double Tie → U-Ties`.
  */
 export function resolveColumnTieType(
   tieType: ColumnTieType | string,
@@ -324,7 +324,7 @@ export function resolveColumnTieType(
     tieType === "Group Ties" ||
     tieType === "Cross Ties" ||
     tieType === "Diagonal Ties" ||
-    // Deliberate deviation from AQC's own resolver, disclosed above: AQC
+    // Deliberate deviation from AORMS-Works' own resolver, disclosed above: AORMS-Works
     // aliases "Double Tie" straight to "U-Ties" here; this repo instead
     // treats both legacy values as already-final, honoured as picked.
     tieType === "Double Tie" ||

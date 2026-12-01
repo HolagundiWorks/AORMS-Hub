@@ -1,6 +1,6 @@
 /**
  * Supabase browser client — use in Client Components ("use client").
- * See docs/esti/NEXTJS-SUPABASE-MIGRATION.md § 14 Supabase.
+ * See a removed design note (Git history) § 14 Supabase.
  *
  * `cookieOptions.domain` (2026-09-20, production only) — matches the same
  * fix in `lib/supabase/server.ts`, so a client-side read/write of the

@@ -9,7 +9,7 @@ import { createServiceRoleClient as createPlatformServiceRoleClient } from "../p
 import { roleHome } from "../auth/role-home";
 import { checkRateLimitShared, rateLimitIdentifier } from "../security/rate-limit";
 import { stampSessionStart, clearSessionStart } from "../supabase/session-cap";
-import { bridgeIdentityToOfficeHub, resolveSignInDestination, signOutSafely, type OfficeHubBridgeResult } from "../auth/bridge";
+import { bridgeIdentityToHub, resolveSignInDestination, signOutSafely, type HubBridgeResult } from "../auth/bridge";
 
 export type AuthActionState = { error: string } | null;
 
@@ -85,7 +85,7 @@ export async function signIn(_prev: AuthActionState, formData: FormData): Promis
  * Kept for backward compatibility — the page that used to call this
  * (`aorms.in/login`) now redirects to the unified login at
  * `identity.aorms.in/platform-login` (see app/(auth)/login/page.tsx),
- * which calls `bridgeIdentityToOfficeHub()` above directly. This wrapper
+ * which calls `bridgeIdentityToHub()` above directly. This wrapper
  * still works identically for any stale cached page or bookmarked form
  * post that reaches `signIn()` directly.
  */
@@ -119,7 +119,7 @@ async function signInWithIdentity(email: string, password: string): Promise<Auth
     return { error: "This AORMS Identity account can't sign into AORMS-Hub — it isn't a Studio/Identity account." };
   }
 
-  const bridged = await bridgeIdentityToOfficeHub(email, platformAccount);
+  const bridged = await bridgeIdentityToHub(email, platformAccount);
   if ("error" in bridged) return bridged;
 
   const supabase = await createClient();

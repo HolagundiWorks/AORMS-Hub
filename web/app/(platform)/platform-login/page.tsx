@@ -25,7 +25,7 @@ export default function PlatformLoginPage() {
             description="One account for AORMS-Hub and the AORMS Platform — your AORMS-Hub password works here too."
             result="Your office, open on today's work."
           />
-          {/* Google sign-in (docs/esti/AORMS-V2-DEVELOPER-GUIDELINES.md §
+          {/* Google sign-in (a removed design note (Git history) §
               5) — the default path per the frozen spec; email/password
               stays available below it, not replaced. */}
           <form action={signInWithGoogle}>

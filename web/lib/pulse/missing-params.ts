@@ -1,7 +1,7 @@
 /**
  * ESTI Pulse — Module 2, Missing Parameter Detector (2026-09-12).
  * Deterministic per-task rules, an honest subset matched to what this
- * schema can actually detect — not docs/esti/ESTI-PULSE.md § 5's full
+ * schema can actually detect — not a removed design note (Git history) § 5's full
  * firm-wide list (client approval / site measurement / consultant input
  * / etc. would need data this app doesn't structurally capture per-task
  * yet). Returns the gaps a caller should reconcile against

@@ -61,7 +61,7 @@ export async function markPayslipPaid(payslipId: string): Promise<{ error?: stri
   return {};
 }
 
-/** Phase 6 enqueue boundary (docs/esti/NEXTJS-MIGRATION-PHASE6-AUDIT.md). */
+/** Phase 6 enqueue boundary (a removed design note (Git history)). */
 export async function generatePayslipPdf(payslipId: string): Promise<{ error: string } | null> {
   const supabase = await createClient();
   return generatePdfForTarget({

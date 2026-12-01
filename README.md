@@ -1,91 +1,37 @@
-# AORMS — Architecture Operations & Resource Management System
+# AORMS-Hub
 
-> **AORMS Suite (2026-12-01).** This repository holds AORMS-Hub (`web/`), AORMS Server (`apps/server/`, from MynaHub's company API) and,
-> frozen, MynaHub's desktop app (`legacy/hub-desktop/`). Master plan: [docs/README.md](docs/README.md); progress:
-> [docs/07-roadmap/PROGRESS.md](docs/07-roadmap/PROGRESS.md).
+The web application and the backend of the **AORMS Suite** (Architecture Operations & Resource Management System), by Human Centric Works.
+The suite is three applications — **AORMS-Hub** (this repository, web), **AORMS-Works** (Windows: drafting, take-off, estimating) and
+**AORMS-Mobile** (Android) — on two foundations, **AORMS-UI** (design tokens) and **AORMS-AI** (the model layer). **ESTI** is the assistant
+inside AORMS-Hub. Master plan: [docs/README.md](docs/README.md); progress: [docs/07-roadmap/PROGRESS.md](docs/07-roadmap/PROGRESS.md).
 
-**AORMS** is a **cloud-based, web-only office management system** for
-**architecture practices & consultancies** — clients, projects, proposals,
-invoices, team, finances, knowledge bank. It ships as a **single unified web
-app**, the **AORMS Office Hub**, accessed via SSO — no desktop apps, no
-installers, no per-app logins. **ESTI** is the built-in AI agent for office
-automation and insights. Developed by **Human Centric Works (HCW)**.
-*(The repo, `@esti/*` packages and `esti_*` tables keep the `esti` codename.)*
+| Folder | What it is |
+|---|---|
+| [`web/`](web/) | AORMS-Hub: Next.js + IBM Carbon + Supabase, live at aorms.in — office hub (`app/(app)`), platform portals Identity, ConnectDeX and SysDeX (`app/(platform)`), client, contractor and collaborator portals, and the AORMS-Works connection (`/api/works/v1`) |
+| [`apps/server/`](apps/server/README.md) | AORMS Server: Fastify, Drizzle, Better Auth, PostgreSQL (Neon) — the organisation-owned backend that replaces the Supabase projects module by module |
+| [`platform/supabase/`](platform/supabase/) | Migrations of the platform (identity and licensing) Supabase project |
+| [`docs/`](docs/README.md) | The suite plan, ADRs, and the current `web/` references in [`docs/hub/`](docs/hub/) |
 
-Nomenclature: [CLAUDE.md](CLAUDE.md) § Product naming.
-Platform north-star: [docs/esti/AORMS-OFFICE-SYSTEM.md](docs/esti/AORMS-OFFICE-SYSTEM.md).
+## What AORMS-Hub does
 
-Stack: a **TypeScript** backend (Fastify + tRPC + PostgreSQL), a **React** SPA on
-**IBM Carbon Design System** (migrating from Material UI — see
-[docs/esti/CARBON-MIGRATION.md](docs/esti/CARBON-MIGRATION.md)), and a **Python**
-worker for drawings/PDF/reconciliation. See
-[docs/esti/ARCHITECTURE.md](docs/esti/ARCHITECTURE.md) and
-[INSTALL.md](INSTALL.md).
+Clients and enquiries, projects with phase plans, COA-aware fee proposals, GST invoicing (SAC 9983xx, TDS u/s 194J), reconciliation,
+statutory permits, the drawing register and transmittals, site supervision (instructions, inspections, snags, progress reports), team and
+HR, the knowledge library, the client, contractor and collaborator portals, and ESTI. Estimation and costing are done in AORMS-Works;
+AORMS-Hub stores and shows what AORMS-Works publishes. India profile (INR, FY April–March, lakh/crore format, GST systems):
+[docs/hub/INDIA-PROFILE.md](docs/hub/INDIA-PROFILE.md).
 
-## Product focus
+## Develop
 
-- Client enquiries, contacts, meetings, decisions, and approval history.
-- Architecture projects with phase plans, jurisdiction, status, dates, and
-  billing percentages.
-- COA-aware fee proposals with scope, deliverables, exclusions, revisions, and
-  client approval.
-- Phase-linked invoicing under the firm's GST system (Not applicable /
-  Composition 6% / Regular 18%), SAC 998321–998339, TDS u/s 194J, and exports.
-- Reconciliation of payments, TDS against 26AS/AIS, and GST output vs returns.
-- Statutory permit tracking (BPAS, RERA, Fire/Aviation/Env NOC, OC, CC).
-- Drawing and document vault: register, revision control, issue sets,
-  watermarks, and approval logs.
-- Project-scoped client and consultant collaboration, with audited approvals and
-  requests expanding through the roadmap.
-- Architect-side site supervision: site instructions, inspections, snags, and
-  progress reports.
-- Drawing register: DXF upload, revision control, issue PDFs, and transmittals.
-- Project-scoped client and consultant collaboration, with audited approvals and
-  requests expanding through the roadmap.
-- Architect-side site supervision: site instructions, inspections, snags, and
-  progress reports.
-
-**Estimation** ships as firm-level, versioned **Rate Books** (Library → Rate
-Books) that price a project's **Estimation** tab — a priced BOQ with a per-item
-measurement book and a contingency/GST rollup — alongside browser-based plan
-measurement/takeoff. The old Estimation OS, Construction Cost spine, and the
-CMS/Knowledge-Bank rebuild were removed (2026-06/07). General-purpose ERP,
-commerce, warehouse, labour, subcontractor-accounting, and contractor execution
-systems are out of scope.
-
-**User guide:** [aorms.in/wiki](https://aorms.in/wiki) · **Licence:** one standard
-licence (PLANS-AND-TIERS) — **desktop preferred**
-+ web parity (LOCAL-FIRST); legacy Manager / separate
-Estimate installers stay retired.
-
-## Fixed India profile
-
-India · INR only · FY 1 Apr–31 Mar · COA registration number as the firm Legal ID
-· Indian lakh/crore number format · GST (the three systems above) · light-only
-HCW-UI-Kit theme. These are hardcoded — see [docs/esti/INDIA-PROFILE.md](docs/esti/INDIA-PROFILE.md).
-
-## Run it (everything in containers)
-
-```sh
-podman compose up -d --build
-# SPA      → http://localhost:5173
-# Backend  → http://localhost:4000/health
+```bash
+cd web && npm ci && npm run dev                      # AORMS-Hub on http://localhost:3000 (needs web/.env, see web/.env.example)
+cd web && npm run typecheck && npm run lint && npm test
+cd apps/server && npm ci && npm test                 # AORMS Server (PGlite)
 ```
 
-No `.env` needed for local dev — `compose.yaml` ships safe defaults. See [INSTALL.md](INSTALL.md) for configuration and production setup.
+Deployment of `web/`: [docs/hub/DEPLOY-HOSTINGER.md](docs/hub/DEPLOY-HOSTINGER.md). Database changes: a new numbered migration in
+`web/supabase/migrations/`, applied to the live project and verified there.
 
-Full instructions: [INSTALL.md](INSTALL.md).
+## Licence
 
-## Documentation
-
-Canonical product and engineering docs: **[docs/esti/README.md](docs/esti/README.md)**.
-
-## License
-
-AGPL-3.0-or-later, or a commercial licence from Human Centric Works (relicensed 2026-12-01; see [LICENSING.md](LICENSING.md) and
-[NOTICE](NOTICE)).
-
-## Repository
-
-Standalone repo — source, issues, releases, and docs all live here:
-`https://github.com/HolagundiWorks/AORMS-Hub`.
+AGPL-3.0-or-later, or a commercial licence from Human Centric Works ([LICENSING.md](LICENSING.md), [NOTICE](NOTICE)).
+Repository: <https://github.com/HolagundiWorks/AORMS-Hub>.

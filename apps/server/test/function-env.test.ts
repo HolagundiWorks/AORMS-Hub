@@ -7,14 +7,14 @@ import { parseEnv } from "node:util";
 import { expect, it } from "vitest";
 
 it("prepares only runtime Function settings, keeps credentials private and never overwrites files", async () => {
-  const dir = await mkdtemp(join(tmpdir(), "myna-function-env-"));
+  const dir = await mkdtemp(join(tmpdir(), "aorms-function-env-"));
   const source = join(dir, ".env.source"),
     destination = join(dir, ".env.function");
   const script = fileURLToPath(new URL("../scripts/prepare-function-env.mjs", import.meta.url));
   const run = (origin = "https://demo.example") =>
     spawnSync(process.execPath, [script, source, destination, origin], { encoding: "utf8" });
   const values = {
-    DATABASE_URL: "postgresql://myna_runtime:private-runtime@ep-demo.neon.tech/neondb?sslmode=require",
+    DATABASE_URL: "postgresql://aorms_runtime:private-runtime@ep-demo.neon.tech/neondb?sslmode=require",
     DIRECT_DATABASE_URL: "postgresql://owner:private-owner@ep-demo.neon.tech/neondb?sslmode=require",
     BETTER_AUTH_SECRET: "fictional-signing-secret",
     ATTACHMENTS_BUCKET: "demo-files",
@@ -37,7 +37,7 @@ it("prepares only runtime Function settings, keeps credentials private and never
     expect(first.stdout + first.stderr).not.toContain("private-runtime");
     const original = await readFile(destination, "utf8"),
       saved = parseEnv(original);
-    expect(saved.MYNA_RUNTIME_DATABASE_URL).toBe(values.DATABASE_URL);
+    expect(saved.AORMS_RUNTIME_DATABASE_URL).toBe(values.DATABASE_URL);
     expect(saved.PUBLIC_API_URL).toBe("https://demo.example");
     expect(saved).not.toHaveProperty("DIRECT_DATABASE_URL");
     expect(saved).not.toHaveProperty("DATABASE_URL");

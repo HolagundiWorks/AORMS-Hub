@@ -12,7 +12,7 @@ Status: **Proposed** · Same identity, native behaviour (principle 13)
 | Files | Upload/download | Native file pickers; file associations (`.acly`) | Share sheet, camera, document picker |
 | Offline | Not supported | Full | Site capture outbox (proposed) |
 | Theme | Light; dark proposed | Light, dark, high contrast | Light, dark |
-| Accessibility | Carbon a11y, focus rings | UI Automation names on every control (existing MynaOps practice) | TalkBack labels, 48 dp targets |
+| Accessibility | Carbon a11y, focus rings | UI Automation names on every control (existing AORMS-Works practice) | TalkBack labels, 48 dp targets |
 
 Shared regardless of platform: names ([BRAND_GUIDELINES](BRAND_GUIDELINES.md)), tokens, status vocabulary, money and quantity formats
 (integer paise; units; Indian grouping), date format (dd MMM yyyy), and error-message style (what happened, what was kept, what to do).

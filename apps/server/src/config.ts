@@ -12,7 +12,7 @@ const schema = z.object({
   HOST: z.string().min(1).default("0.0.0.0"),
   /** The address clients use to reach this API, for example https://api.company.example (guidelines section 10.2). */
   PUBLIC_API_URL: z.url(),
-  /** Runtime connection: the role myna_runtime, which may read and write data but not change the schema. */
+  /** Runtime connection: the role aorms_runtime, which may read and write data but not change the schema. */
   DATABASE_URL: url,
   /** Migration connection: the schema owner. Used only by the migrate command, never by the running server. */
   DIRECT_DATABASE_URL: url.optional(),
@@ -107,12 +107,12 @@ export function loadRuntimeConfig(env: NodeJS.ProcessEnv = process.env): Config 
 /** Explicit restricted credentials must still address the branch that hosts this Function. */
 export function loadFunctionConfig(env: NodeJS.ProcessEnv = process.env): Config {
   try {
-    const runtime = new URL(env.MYNA_RUNTIME_DATABASE_URL ?? "");
+    const runtime = new URL(env.AORMS_RUNTIME_DATABASE_URL ?? "");
     const injected = new URL(env.DATABASE_URL ?? "");
     if (
       !["postgres:", "postgresql:"].includes(runtime.protocol) ||
       !["postgres:", "postgresql:"].includes(injected.protocol) ||
-      decodeURIComponent(runtime.username) !== "myna_runtime" ||
+      decodeURIComponent(runtime.username) !== "aorms_runtime" ||
       !runtime.password ||
       runtime.hostname.replace("-pooler.", ".") !== injected.hostname.replace("-pooler.", ".") ||
       runtime.port !== injected.port ||
@@ -125,8 +125,8 @@ export function loadFunctionConfig(env: NodeJS.ProcessEnv = process.env): Config
       throw new Error();
   } catch {
     throw new ConfigError([
-      "MYNA_RUNTIME_DATABASE_URL: must use myna_runtime on the injected branch database with TLS",
+      "AORMS_RUNTIME_DATABASE_URL: must use aorms_runtime on the injected branch database with TLS",
     ]);
   }
-  return loadRuntimeConfig({ ...env, DATABASE_URL: env.MYNA_RUNTIME_DATABASE_URL });
+  return loadRuntimeConfig({ ...env, DATABASE_URL: env.AORMS_RUNTIME_DATABASE_URL });
 }

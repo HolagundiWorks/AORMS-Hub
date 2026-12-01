@@ -150,7 +150,7 @@ export default async function FirmSettingsPage() {
           )}
         </div>
 
-        {/* Google Drive (docs/esti/AORMS-V2-DEVELOPER-GUIDELINES.md § 6-7,
+        {/* Google Drive (a removed design note (Git history) § 6-7,
             2026-09-20; relocated to the AORMS Platform, studio_id-keyed,
             same day — see platform/supabase/migrations/0039_drive_connector.sql).
             Document storage stays in the firm's own Drive; AORMS only

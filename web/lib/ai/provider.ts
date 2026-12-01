@@ -1,6 +1,6 @@
 /**
- * AI provider abstraction (2026-09-20, phase 5 of docs/esti/
- * LIGHTWEIGHT-ARCHITECTURE-PLAN.md). One capability today — chat — since
+ * AI provider abstraction (2026-09-20, phase 5 of a removed design note
+ * (Git history)). One capability today — chat — since
  * that's the only one any real call site uses; embed/transcribe/vision
  * aren't declared here until something actually needs them (a stub
  * method with no implementation isn't a smaller version of this

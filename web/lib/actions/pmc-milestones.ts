@@ -68,7 +68,7 @@ export async function updateMilestoneStatus(milestoneId: string, status: string)
   return {};
 }
 
-/** Set a milestone's duration and predecessor link (AQC-style PDM: FS/SS/FF/SF + lag) for the critical-path view. */
+/** Set a milestone's duration and predecessor link (AORMS-Works-style PDM: FS/SS/FF/SF + lag) for the critical-path view. */
 export async function updateMilestoneSchedule(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const id = String(formData.get("id") ?? "").trim();
   const durationRaw = String(formData.get("durationDays") ?? "").trim();

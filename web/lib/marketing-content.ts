@@ -11,7 +11,7 @@
  * Platform's own account mechanics.
  *
  * A few things the spec asked for that this file deliberately does NOT
- * claim, because they aren't real yet — see docs/esti/ROADMAP.md's dated
+ * claim, because they aren't real yet — see a removed design note (Git history)'s dated
  * entry for the full account:
  * - No claim of a documented public API, formal SSO, or an audit-log UI
  *   (not built).
@@ -267,7 +267,7 @@ export const ESTI_SECTION = {
 /**
  * Control & ownership section — landing page V2's "Privacy" section,
  * reframed to stay honest about what's live vs. planned per
- * docs/esti/LIGHTWEIGHT-ARCHITECTURE-PLAN.md (2026-09-20 phase table).
+ * a removed design note (Git history) (2026-09-20 phase table).
  * The V2 brief pitches "your Drive, your database, your AI" as a
  * present-tense differentiator; only the "own database" row is actually
  * live today (Mode B tenant provisioning). Google Drive's OAuth
@@ -472,12 +472,12 @@ export const FAQ = [
   {
     question: "Is there a desktop app?",
     answer:
-      "AORMS itself is web-only — one sign-in into one AORMS-Hub, no installer to maintain. Estimation and costing are done in AQC, a separate free and open-source Windows application; the AQC bridge (in build, for Studio and above) connects it to your AORMS projects using your AORMS login.",
+      "AORMS itself is web-only — one sign-in into one AORMS-Hub, no installer to maintain. Estimation and costing are done in AORMS-Works, a separate free and open-source Windows application; the AORMS-Works bridge (in build, for Studio and above) connects it to your AORMS projects using your AORMS login.",
   },
   {
     question: "Does AORMS do estimates and costing?",
     answer:
-      "Those are done in AQC — quantities, bar schedules, rate books, estimates and running bills — and the AQC bridge keeps the results with your project, with what clients and contractors can see under your control. The bridge is in build; AQC works on its own in the meantime.",
+      "Those are done in AORMS-Works — quantities, bar schedules, rate books, estimates and running bills — and the AORMS-Works bridge keeps the results with your project, with what clients and contractors can see under your control. The bridge is in build; AORMS-Works works on its own in the meantime.",
   },
   {
     question: "Is there a genuinely free plan?",

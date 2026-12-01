@@ -30,7 +30,7 @@ function formatInr(paise: number): string {
 /**
  * Read-time totals rollup — port of computeEstimateTotalsFromSubtotal()
  * (packages/contracts/src/estimation.ts), extended with the markup cascade
- * (lib/tax/estimate-markups.ts, ported from AQC's EstimateMarkups) sitting
+ * (lib/tax/estimate-markups.ts, ported from AORMS-Works' EstimateMarkups) sitting
  * between the rate-book subtotal and contingency/GST: items subtotal →
  * +Electrical/+Plumbing → +Escalation (on that) → +Consulting fee (on
  * that) → markupped subtotal → +contingency → taxable → +GST → grand

@@ -43,7 +43,7 @@ flowchart TB
 | Application | Runs | Owns | Talks to |
 |---|---|---|---|
 | AORMS-Hub web | Browser; Next.js server rendering next to AORMS Server | No data of its own (UI and server actions) | AORMS Server `/v1` |
-| AORMS-Mobile | Android | Only the encrypted credential (as MynaHub Mobile does today) | AORMS Server `/v1` |
+| AORMS-Mobile | Android | Only the encrypted credential (as AORMS-Mobile does today) | AORMS Server `/v1` |
 | AORMS-Works | Windows | `.acly` files: drawing, take-off, estimate, BBS | AORMS Server (pull/publish), local model endpoint |
 | AORMS Server | Organisation's server or HCW-hosted | Organisation and project management data, files, published Works versions, audit | PostgreSQL, object storage, model endpoint |
 
@@ -51,25 +51,25 @@ flowchart TB
 
 | Service | Purpose | Exists today as | Status |
 |---|---|---|---|
-| Identity | Accounts, sessions, MFA, invitations, devices | MynaHub API (Better Auth) | Implemented there; to be extended |
-| Authorisation | Roles, project scopes, portal roles, RLS | MynaHub API (11 templates, scoped roles); AORMS RLS by `firm_id` and portal roles | Partly implemented in both; to be merged |
-| Domain modules | Office and project workflows | AORMS `web/` (Supabase), MynaHub desktop engine (`office-core`) | To be ported into the server (Phase 4) |
-| Files | Upload/download with size and hash checks, private by default | MynaHub API attachment store; AORMS Supabase Storage | Implemented separately; to be unified |
-| Works exchange | Project binding, pull seeds, versioned publish | AORMS `/api/aqc/v1` | Implemented on Supabase; to be moved |
-| Live updates | Pages refresh when data changes | MynaHub API long poll (1 s check, 20 s wait) | Implemented there |
+| Identity | Accounts, sessions, MFA, invitations, devices | AORMS Server (Better Auth) | Implemented there; to be extended |
+| Authorisation | Roles, project scopes, portal roles, RLS | AORMS Server (11 templates, scoped roles); AORMS RLS by `firm_id` and portal roles | Partly implemented in both; to be merged |
+| Domain modules | Office and project workflows | AORMS `web/` (Supabase), the retired desktop hub engine (`office-core`) | To be ported into the server (Phase 4) |
+| Files | Upload/download with size and hash checks, private by default | AORMS Server attachment store; AORMS Supabase Storage | Implemented separately; to be unified |
+| Works exchange | Project binding, pull seeds, versioned publish | AORMS `/api/works/v1` | Implemented on Supabase; to be moved |
+| Live updates | Pages refresh when data changes | AORMS Server long poll (1 s check, 20 s wait) | Implemented there |
 | Notifications | In-app, email, push | Not found in the audit beyond email helpers in AORMS `web/lib/email` | Proposed |
 | AI | Model gateway, retrieval, tool host | Four separate runtimes ([AORMS_AI](../03-products/AORMS_AI.md)) | Proposed consolidation |
 
 ## Cross-application communication
 
 Applications never call each other. They meet only at AORMS Server's API (Hub, Mobile, Works) or through files the user moves (DXF/PDF
-exports). AORMS-Hub's former habit of starting desktop apps by path (MynaHub's bottom bar) is replaced by a link that opens AORMS-Works on a
+exports). AORMS-Hub's former habit of starting desktop apps by path (the desktop hub's bottom bar) is replaced by a link that opens AORMS-Works on a
 project through a registered URL scheme (proposed, [AORMS_WORKS](../03-products/AORMS_WORKS.md)).
 
 ## Event handling
 
 Proposed: domain events written in the same transaction as the change (an outbox table), consumed by notifications, live updates,
-retrieval indexing and audit. MynaHub's API already writes an audit schema and versioned rows; AORMS uses database triggers for some
+retrieval indexing and audit. AORMS Server already writes an audit schema and versioned rows; AORMS uses database triggers for some
 derived data. One outbox replaces ad-hoc triggers as modules are ported.
 
 ## Deployment shapes

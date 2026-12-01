@@ -6,11 +6,11 @@ Status: **Proposed** · Decisions: [ADR-0002](../08-decisions/ADR-0002-product-b
 
 | Store | Technology | Holds | Today |
 |---|---|---|---|
-| Organisation database | PostgreSQL 16+ (Neon by default, or the organisation's own), Drizzle migrations | All organisation and project management data, published Works versions, audit, AI indexes | MynaHub API schemas `auth`, `core`, `studio`, `access`, `audit` (16 migrations); AORMS `aorms-web` (123 tables, Supabase) |
-| Object storage | S3-compatible, private, chosen by the organisation | Documents, drawings issued, photos, published Works files | MynaHub API private attachments; AORMS Supabase Storage |
+| Organisation database | PostgreSQL 16+ (Neon by default, or the organisation's own), Drizzle migrations | All organisation and project management data, published Works versions, audit, AI indexes | AORMS Server schemas `auth`, `core`, `studio`, `access`, `audit` (16 migrations); AORMS `aorms-web` (123 tables, Supabase) |
+| Object storage | S3-compatible, private, chosen by the organisation | Documents, drawings issued, photos, published Works files | AORMS Server private attachments; AORMS Supabase Storage |
 | Works project file | `.acly` (SQLite, WAL, transactional writes, revisions) | Drawing, take-off, estimate, BBS, configuration, project record | Implemented (AORMS-Works) |
 | Mobile | Memory only for company data; encrypted credential | Nothing persistent beyond the credential | Implemented for live modules (AORMS-Mobile); legacy Room modules to migrate |
-| Legacy company file | `.osas` (SQLite, optional encryption `AOSENC1`) | MynaHub desktop records | Imported into the database, then retired (ADR-0011) |
+| Legacy company file | Desktop hub company file (SQLite, optionally encrypted) | the retired desktop hub records | Imported into the database, then retired (ADR-0011) |
 
 ## Ownership of the major entities
 
@@ -49,8 +49,8 @@ erDiagram
 ## Versions and revisions
 
 - Server rows carry a version number; edits send the version they started from and get a conflict when it moved (implemented in the
-  MynaHub API for projects, tasks, clients and site records).
-- Deletion is retained (soft) where records are referenced (implemented in the MynaHub API: "confirmed retained deletion").
+  AORMS Server for projects, tasks, clients and site records).
+- Deletion is retained (soft) where records are referenced (implemented in the AORMS Server: "confirmed retained deletion").
 - Works versions are immutable: a published take-off or estimate is a new version with its content hash, the drawing revision it came
   from and the publishing person (the AORMS `/versions` model, implemented on Supabase today).
 
@@ -59,7 +59,7 @@ erDiagram
 | Source | Into | How (proposed) |
 |---|---|---|
 | aorms.in Supabase (`aorms-web`, `aorms-platform`) | One AORMS Server database per organisation (Studio) | Export per `firm_id`, transform, import; storage objects copied with hashes checked; identities re-invited or migrated (Q-2) |
-| MynaHub API demo database | AORMS Server | Already the target schema |
-| `.osas` company files | AORMS Server | Importer built on `office-core` reading the file (Phase 4) |
-| MynaHub Mobile local Room modules | AORMS Server | Per module as it moves to the API (Phase 6) |
+| AORMS Server demo database | AORMS Server | Already the target schema |
+| Desktop hub company files | AORMS Server | Importer built on `office-core` reading the file (Phase 4) |
+| AORMS-Mobile local Room modules | AORMS Server | Per module as it moves to the API (Phase 6) |
 | `.acly` / `.osp` | unchanged; `.osp` imported to `.acly` (implemented) | — |

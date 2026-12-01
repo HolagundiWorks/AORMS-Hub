@@ -53,9 +53,9 @@ export function validateSetup(config: Config): { runtime: URL; owner: URL } {
   };
   const runtime = parse(config.DATABASE_URL, "DATABASE_URL");
   const owner = parse(config.DIRECT_DATABASE_URL, "DIRECT_DATABASE_URL");
-  if (decodeURIComponent(runtime.username) !== "myna_runtime" || runtime.username === owner.username) {
+  if (decodeURIComponent(runtime.username) !== "aorms_runtime" || runtime.username === owner.username) {
     throw new SetupError(
-      "DATABASE_URL must use myna_runtime; DIRECT_DATABASE_URL must use a separate schema owner.",
+      "DATABASE_URL must use aorms_runtime; DIRECT_DATABASE_URL must use a separate schema owner.",
     );
   }
   if (owner.hostname.includes("-pooler"))
@@ -102,7 +102,7 @@ export async function checkRuntimeRole(db: SetupQuery): Promise<void> {
   const row = rows[0];
   if (
     !row ||
-    row.name !== "myna_runtime" ||
+    row.name !== "aorms_runtime" ||
     [
       "privileged",
       "member",
@@ -114,7 +114,7 @@ export async function checkRuntimeRole(db: SetupQuery): Promise<void> {
     ].some((key) => row[key] !== false)
   ) {
     throw new SetupError(
-      "Runtime role is not isolated: use SQL-created myna_runtime with no memberships, ownership, administrative or CREATE privileges.",
+      "Runtime role is not isolated: use SQL-created aorms_runtime with no memberships, ownership, administrative or CREATE privileges.",
     );
   }
 }
@@ -289,15 +289,15 @@ export async function setupDatabase(
     // Both identities must connect successfully before any schema change.
     await checkRuntimeRole(runtime);
     const identity = await owner.query("select current_user as name");
-    if (identity.rows[0]?.name === "myna_runtime")
+    if (identity.rows[0]?.name === "aorms_runtime")
       throw new SetupError("Migration connection must use the schema owner.");
     if (apply) {
       const history = await owner.query("select to_regclass('drizzle.__drizzle_migrations') as journal");
       if (history.rows[0]?.journal) await checkMigrations(owner, folder, true);
       await runMigrations(config.DIRECT_DATABASE_URL!, folder);
       // Readiness requires metadata access; do not grant any writes to migration history.
-      await owner.query("GRANT USAGE ON SCHEMA drizzle TO myna_runtime");
-      await owner.query("GRANT SELECT ON drizzle.__drizzle_migrations TO myna_runtime");
+      await owner.query("GRANT USAGE ON SCHEMA drizzle TO aorms_runtime");
+      await owner.query("GRANT SELECT ON drizzle.__drizzle_migrations TO aorms_runtime");
     }
     await checkMigrations(owner, folder);
     await checkRuntimeRole(runtime);

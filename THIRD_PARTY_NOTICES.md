@@ -1,26 +1,33 @@
-# Third-Party Notices — ESTI AORMS
+# Third-party notices
 
-ESTI AORMS (the "Software") is proprietary (see LICENSE) and incorporates the
-third-party open-source components listed below. Each remains governed by its own
-license. This manifest is reproducible with `pnpm licenses list --prod` (Node) and
-`pip-licenses` (Python worker).
+AORMS-Hub (`web/`) and AORMS Server (`apps/server/`) include the open-source packages below, each under its own licence (full
+texts ship in `node_modules/<package>/LICENSE`). Generated from the production entries of `web/package-lock.json` and
+`apps/server/package-lock.json` on 2026-12-01; regenerate when dependencies change.
 
-All Node/TypeScript dependencies are permissive (MIT, Apache-2.0, BSD, ISC, 0BSD,
-BlueOak-1.0.0; fonts under OFL-1.1; one file-level "MPL-2.0 OR Apache-2.0").
-The Python worker additionally uses psycopg and, via WeasyPrint, Pango/cairo under
-the LGPL as dynamically-linked libraries used server-side — no source-disclosure
-obligation is triggered for SaaS operation.
+## 0BSD
 
-Full license texts ship inside each package under node_modules/<pkg>/LICENSE.
-
-## npm dependencies (frontend + backend, production)
-
-### (MPL-2.0 OR Apache-2.0)
-
-### 0BSD
 - tslib
 
-### Apache-2.0
+## Apache-2.0
+
+- @aws-sdk/checksums
+- @aws-sdk/client-s3
+- @aws-sdk/core
+- @aws-sdk/credential-provider-env
+- @aws-sdk/credential-provider-http
+- @aws-sdk/credential-provider-ini
+- @aws-sdk/credential-provider-login
+- @aws-sdk/credential-provider-node
+- @aws-sdk/credential-provider-process
+- @aws-sdk/credential-provider-sso
+- @aws-sdk/credential-provider-web-identity
+- @aws-sdk/middleware-sdk-s3
+- @aws-sdk/nested-clients
+- @aws-sdk/signature-v4-multi-region
+- @aws-sdk/token-providers
+- @aws-sdk/types
+- @aws-sdk/xml-builder
+- @aws/lambda-invoke-store
 - @carbon/colors
 - @carbon/feature-flags
 - @carbon/grid
@@ -34,193 +41,314 @@ Full license texts ship inside each package under node_modules/<pkg>/LICENSE.
 - @carbon/type
 - @carbon/utilities
 - @ibm/telemetry-js
+- @img/sharp-darwin-arm64
+- @img/sharp-darwin-x64
+- @img/sharp-freebsd-wasm32
+- @img/sharp-linux-arm
+- @img/sharp-linux-arm64
+- @img/sharp-linux-ppc64
+- @img/sharp-linux-riscv64
+- @img/sharp-linux-s390x
+- @img/sharp-linux-x64
+- @img/sharp-linuxmusl-arm64
+- @img/sharp-linuxmusl-x64
+- @img/sharp-webcontainers-wasm32
 - @internationalized/number
+- @neon/functions
+- @smithy/core
+- @smithy/credential-provider-imds
+- @smithy/fetch-http-handler
+- @smithy/node-http-handler
+- @smithy/signature-v4
+- @smithy/types
 - @swc/helpers
-- adler-32
-- cfb
-- cluster-key-slot
-- codepage
-- crc-32
-- denque
-- detect-libc
+- baseline-browser-mapping
 - drizzle-orm
-- frac
-- minio
-- ssf
-- typescript
-- wmf
-- word
+- sharp
+- temporal-spec
 - xlsx
 
-### BSD-3-Clause
-- d3-array
-- d3-path
-- d3-shape
+## Apache-2.0 AND LGPL-3.0-or-later
+
+- @img/sharp-win32-arm64
+- @img/sharp-win32-ia32
+- @img/sharp-win32-x64
+
+## Apache-2.0 AND LGPL-3.0-or-later AND MIT
+
+- @img/sharp-wasm32
+
+## BSD-3-Clause
+
 - fast-uri
 - light-my-request
-- rw
 - secure-json-parse
 - source-map-js
-- stream-chain
-- stream-json
 
-### BlueOak-1.0.0
-- sax
+## CC-BY-4.0
 
-### ISC
-- d3
-- d3-array
-- d3-color
-- d3-format
-- d3-geo
-- d3-interpolate
-- d3-path
-- d3-scale
-- d3-shape
-- d3-time
-- d3-time-format
-- d3-timer
+- caniuse-lite
+
+## ISC
+
 - fastq
+- hsl-to-rgb-for-reals
+- hyphen
 - inherits
-- internmap
+- pg-int8
+- picocolors
 - semver
 - split2
+- svg-arc-to-cubic-bezier
+- yaml
 
-### MIT
+## LGPL-3.0-or-later
+
+- @img/sharp-libvips-darwin-arm64
+- @img/sharp-libvips-darwin-x64
+- @img/sharp-libvips-linux-arm
+- @img/sharp-libvips-linux-arm64
+- @img/sharp-libvips-linux-ppc64
+- @img/sharp-libvips-linux-riscv64
+- @img/sharp-libvips-linux-s390x
+- @img/sharp-libvips-linux-x64
+- @img/sharp-libvips-linuxmusl-arm64
+- @img/sharp-libvips-linuxmusl-x64
+
+## MIT
+
 - @babel/runtime
-- @dnd-kit/accessibility
-- @dnd-kit/core
-- @dnd-kit/utilities
+- @better-auth/core
+- @better-auth/drizzle-adapter
+- @better-auth/kysely-adapter
+- @better-auth/memory-adapter
+- @better-auth/mongo-adapter
+- @better-auth/prisma-adapter
+- @better-auth/telemetry
+- @better-auth/utils
+- @better-fetch/fetch
+- @emnapi/core
+- @emnapi/runtime
+- @emnapi/wasi-threads
+- @esbuild/aix-ppc64
+- @esbuild/android-arm
+- @esbuild/android-arm64
+- @esbuild/android-x64
+- @esbuild/darwin-arm64
+- @esbuild/darwin-x64
+- @esbuild/freebsd-arm64
+- @esbuild/freebsd-x64
+- @esbuild/linux-arm
+- @esbuild/linux-arm64
+- @esbuild/linux-ia32
+- @esbuild/linux-loong64
+- @esbuild/linux-mips64el
+- @esbuild/linux-ppc64
+- @esbuild/linux-riscv64
+- @esbuild/linux-s390x
+- @esbuild/linux-x64
+- @esbuild/netbsd-arm64
+- @esbuild/netbsd-x64
+- @esbuild/openbsd-arm64
+- @esbuild/openbsd-x64
+- @esbuild/openharmony-arm64
+- @esbuild/sunos-x64
+- @esbuild/win32-arm64
+- @esbuild/win32-ia32
+- @esbuild/win32-x64
 - @fastify/ajv-compiler
-- @fastify/busboy
-- @fastify/cookie
 - @fastify/deepmerge
 - @fastify/error
 - @fastify/fast-json-stringify-compiler
+- @fastify/forwarded
 - @fastify/merge-json-schemas
-- @fastify/multipart
+- @fastify/proxy-addr
 - @fastify/rate-limit
+- @fastify/swagger
 - @floating-ui/core
 - @floating-ui/dom
 - @floating-ui/react
 - @floating-ui/react-dom
 - @floating-ui/utils
-- @ioredis/commands
+- @img/colour
 - @lukeed/ms
-- @nodable/entities
-- @node-rs/argon2
-- @node-rs/argon2-linux-x64-gnu
-- @node-rs/argon2-linux-x64-musl
+- @napi-rs/wasm-runtime
+- @next/env
+- @next/swc-darwin-arm64
+- @next/swc-darwin-x64
+- @next/swc-linux-arm64-gnu
+- @next/swc-linux-arm64-musl
+- @next/swc-linux-x64-gnu
+- @next/swc-linux-x64-musl
+- @next/swc-win32-arm64-msvc
+- @next/swc-win32-x64-msvc
+- @noble/ciphers
+- @noble/hashes
 - @parcel/watcher
+- @parcel/watcher-android-arm64
+- @parcel/watcher-darwin-arm64
+- @parcel/watcher-darwin-x64
+- @parcel/watcher-freebsd-x64
+- @parcel/watcher-linux-arm-glibc
+- @parcel/watcher-linux-arm-musl
+- @parcel/watcher-linux-arm64-glibc
+- @parcel/watcher-linux-arm64-musl
 - @parcel/watcher-linux-x64-glibc
 - @parcel/watcher-linux-x64-musl
+- @parcel/watcher-win32-arm64
+- @parcel/watcher-win32-x64
 - @pinojs/redact
-- @remix-run/router
-- @tanstack/query-core
-- @tanstack/react-query
-- @trpc/client
-- @trpc/react-query
-- @trpc/server
-- @types/d3
-- @types/d3-array
-- @types/d3-color
-- @types/d3-format
-- @types/d3-geo
-- @types/d3-interpolate
-- @types/d3-path
-- @types/d3-scale
-- @types/d3-shape
-- @types/d3-time
-- @types/d3-time-format
-- @types/d3-timer
-- @types/geojson
-- @types/prop-types
-- @types/react
+- @react-pdf/fns
+- @react-pdf/font
+- @react-pdf/hyphenate
+- @react-pdf/image
+- @react-pdf/layout
+- @react-pdf/paginate
+- @react-pdf/primitives
+- @react-pdf/reconciler
+- @react-pdf/render
+- @react-pdf/renderer
+- @react-pdf/stylesheet
+- @react-pdf/svg
+- @react-pdf/textkit
+- @react-pdf/types
+- @rolldown/binding-android-arm-eabi
+- @rolldown/binding-android-arm64
+- @rolldown/binding-darwin-arm64
+- @rolldown/binding-darwin-x64
+- @rolldown/binding-freebsd-x64
+- @rolldown/binding-linux-arm-gnueabihf
+- @rolldown/binding-linux-arm64-gnu
+- @rolldown/binding-linux-arm64-musl
+- @rolldown/binding-linux-ppc64-gnu
+- @rolldown/binding-linux-s390x-gnu
+- @rolldown/binding-linux-x64-gnu
+- @rolldown/binding-linux-x64-musl
+- @rolldown/binding-openharmony-arm64
+- @rolldown/binding-wasm32-wasi
+- @rolldown/binding-win32-arm64-msvc
+- @rolldown/binding-win32-x64-msvc
+- @standard-schema/spec
+- @supabase/auth-js
+- @supabase/functions-js
+- @supabase/phoenix
+- @supabase/postgrest-js
+- @supabase/realtime-js
+- @supabase/ssr
+- @supabase/storage-js
+- @supabase/supabase-js
+- @tybys/wasm-util
+- abs-svg-path
 - abstract-logging
 - ajv
 - ajv-formats
-- async
 - atomic-sleep
 - avvio
-- block-stream2
-- browser-or-node
-- buffer-crc32
+- base64-js
+- better-auth
+- better-call
+- bidi-js
+- bowser
+- brotli
 - chokidar
 - classnames
+- client-only
+- clone
 - color
 - color-convert
 - color-name
 - color-string
 - compute-scroll-into-view
 - cookie
-- cookie-signature
 - copy-to-clipboard
-- csstype
-- date-fns
 - debug
-- decode-uri-component
+- defu
+- dequal
+- dfa
 - downshift
+- emoji-regex-xs
 - es-toolkit
-- eventemitter3
-- fast-content-type-parse
+- events
 - fast-decode-uri-component
 - fast-deep-equal
 - fast-json-stringify
 - fast-querystring
-- fast-uri
-- fast-xml-builder
-- fast-xml-parser
 - fastify
 - fastify-plugin
-- filter-obj
+- fastify-type-provider-zod
+- fflate
 - find-my-way
 - flatpickr
-- forwarded
+- fontkit
+- framer-motion
+- fsevents
+- hsl-to-hex
+- iceberg-js
 - immutable
 - invariant
-- ioredis
+- ip-address
 - ipaddr.js
 - is-arrayish
-- is-extglob
-- is-glob
+- is-url
+- jay-peg
+- jose
 - js-tokens
 - json-schema-ref-resolver
+- json-schema-resolver
 - json-schema-traverse
-- lodash
+- kysely
+- linebreak
 - loose-envify
 - marked
-- mime-db
-- mime-types
+- media-engine
+- motion
+- motion-dom
+- motion-utils
 - ms
+- nanoid
+- nanostores
+- next
 - node-addon-api
+- normalize-svg-path
 - object-assign
 - on-exit-leak-free
-- path-expression-matcher
-- picomatch
+- openapi-types
+- pako
+- papaparse
+- parse-svg-path
+- pdfkit
+- pg
+- pg-cloudflare
+- pg-connection-string
+- pg-pool
+- pg-protocol
+- pg-types
+- pgpass
 - pino
 - pino-abstract-transport
 - pino-std-serializers
+- postcss
+- postcss-value-parser
+- postgres-array
+- postgres-bytea
+- postgres-date
+- postgres-interval
 - process-warning
 - prop-types
-- proxy-addr
-- query-string
+- queue
 - quick-format-unescaped
 - react
 - react-dom
 - react-fast-compare
 - react-is
-- react-router
-- react-router-dom
-- readable-stream
 - readdirp
 - real-require
-- redis-errors
-- redis-parser
 - require-from-string
+- restructure
 - ret
 - reusify
 - rfdc
-- safe-buffer
+- rou3
 - safe-regex2
 - safe-stable-stringify
 - sass
@@ -228,25 +356,39 @@ Full license texts ship inside each package under node_modules/<pkg>/LICENSE.
 - set-cookie-parser
 - simple-swizzle
 - sonic-boom
-- split-on-first
-- standard-as-callback
-- stream-wormhole
-- strict-uri-encode
-- string_decoder
-- strnum
+- styled-jsx
 - tabbable
+- temporal-polyfill
+- temporal-utils
 - thread-stream
-- through2
+- tiny-inflate
 - toad-cache
-- toggle-selection
-- util-deprecate
-- xml-naming
-- xml2js
-- xmlbuilder
+- unicode-properties
+- unicode-trie
+- xtend
+- yoga-layout
 - zod
-- zustand
 
-### OFL-1.1
+## MIT-0
+
+- nodemailer
+
+## MPL-2.0
+
+- lightningcss-android-arm64
+- lightningcss-darwin-arm64
+- lightningcss-darwin-x64
+- lightningcss-freebsd-x64
+- lightningcss-linux-arm-gnueabihf
+- lightningcss-linux-arm64-gnu
+- lightningcss-linux-arm64-musl
+- lightningcss-linux-x64-gnu
+- lightningcss-linux-x64-musl
+- lightningcss-win32-arm64-msvc
+- lightningcss-win32-x64-msvc
+
+## OFL-1.1
+
 - @ibm/plex
 - @ibm/plex-mono
 - @ibm/plex-sans
@@ -257,6 +399,6 @@ Full license texts ship inside each package under node_modules/<pkg>/LICENSE.
 - @ibm/plex-sans-thai-looped
 - @ibm/plex-serif
 
-### Unlicense
-- postgres
+## see package
 
+- png-js

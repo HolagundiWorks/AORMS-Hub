@@ -28,7 +28,7 @@
  * Google" (`platformSignIn` — no `next` param, defaults to `/identity`)
  * is the other, and was the actual gap: it only ever established a
  * Platform session, never the AORMS-Hub bridge `platformSignIn()`'s own
- * password path already gets via `bridgeIdentityToOfficeHub()`. Fixed by
+ * password path already gets via `bridgeIdentityToHub()`. Fixed by
  * running that same best-effort bridge + destination resolution here,
  * gated on `next` not being the reset path — everything about the bridge
  * itself (PENDING-role downgrade for a new AORMS-Hub profile, no
@@ -40,7 +40,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "../../../lib/platform/server";
 import { createClient as createWebClient } from "../../../lib/supabase/server";
 import { createServiceRoleClient as createPlatformServiceRoleClient } from "../../../lib/platform/service";
-import { bridgeIdentityToOfficeHub, resolveSignInDestination } from "../../../lib/auth/bridge";
+import { bridgeIdentityToHub, resolveSignInDestination } from "../../../lib/auth/bridge";
 import { roleHome } from "../../../lib/auth/role-home";
 import { safeNextPath } from "../../../lib/security/safe-next-path";
 import { stampSessionStartOnResponse } from "../../../lib/supabase/session-cap";
@@ -76,7 +76,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         .maybeSingle();
 
       if (account) {
-        const bridged = await bridgeIdentityToOfficeHub(data.user.email, account);
+        const bridged = await bridgeIdentityToHub(data.user.email, account);
         if (!("error" in bridged)) {
           const webSupabase = await createWebClient();
           const destination = await resolveSignInDestination(webSupabase, bridged.webUserId, account.public_id);

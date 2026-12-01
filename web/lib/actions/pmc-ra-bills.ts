@@ -131,7 +131,7 @@ export async function updateRaBillStatus(billId: string, status: string): Promis
   return {};
 }
 
-/** Phase 6 enqueue boundary (docs/esti/NEXTJS-MIGRATION-PHASE6-AUDIT.md). */
+/** Phase 6 enqueue boundary (a removed design note (Git history)). */
 export async function generateRaBillPdf(billId: string): Promise<{ error: string } | null> {
   const supabase = await createClient();
   return generatePdfForTarget({

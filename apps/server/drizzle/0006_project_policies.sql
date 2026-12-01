@@ -143,8 +143,8 @@ CREATE POLICY assignment_delete ON studio.project_assignments FOR DELETE
 USING (organization_id::text=current_setting('app.organization_id',true) AND studio.project_allowed(project_id,'projects.assign'));
 --> statement-breakpoint
 DO $$ BEGIN
-  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='myna_runtime') THEN
-    GRANT SELECT,INSERT,UPDATE,DELETE ON studio.project_assignments TO myna_runtime;
-    GRANT EXECUTE ON FUNCTION studio.project_allowed(uuid,text) TO myna_runtime;
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='aorms_runtime') THEN
+    GRANT SELECT,INSERT,UPDATE,DELETE ON studio.project_assignments TO aorms_runtime;
+    GRANT EXECUTE ON FUNCTION studio.project_allowed(uuid,text) TO aorms_runtime;
   END IF;
 END $$;

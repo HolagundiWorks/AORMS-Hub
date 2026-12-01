@@ -2,7 +2,7 @@
 
 /**
  * AORMS Platform — usage heartbeat (split from platform.ts, 2026-10-06).
- * Original design notes: see the history of lib/actions/platform.ts and docs/esti/AORMS-IDENTITY.md.
+ * Original design notes: see the history of lib/actions/platform.ts and docs/hub/IDENTITY.md.
  */
 
 import { createClient as createWebClient } from "../supabase/server";

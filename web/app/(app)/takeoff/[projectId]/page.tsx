@@ -59,7 +59,7 @@ function fmt(n: number): string {
  * Project take-off detail — masonry/plaster/painting quantities computed
  * live from stored dimension fields + linked door/window openings on the
  * same wall_mark, never cached. See lib/takeoff/formulas.ts's docstring for
- * the AQC port this is based on.
+ * the AORMS-Works port this is based on.
  */
 export default async function TakeoffProjectPage({
   params,

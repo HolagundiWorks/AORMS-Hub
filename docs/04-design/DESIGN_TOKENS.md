@@ -1,6 +1,6 @@
 # Design tokens
 
-Status: **Implemented 2026-12-01** in **AORMS-UI** (the AORMS-UI repository (formerly MynaUI), `design-tokens/`, branch `claude/aorms-ui-tokens`; owner decision: all tokens for web,
+Status: **Implemented 2026-12-01** in **AORMS-UI** (the AORMS-UI repository, `design-tokens/`, branch `claude/aorms-ui-tokens`; owner decision: all tokens for web,
 desktop and mobile live in AORMS-UI, ADR-0006 amendment 2) (source `design-tokens/tokens/aorms.tokens.json`, W3C Design Tokens;
 generated CSS, XAML and Compose in `dist/`; 14 tests). Adopting it in each app is Phase 2's next step. Values below were checked against
 `@carbon/themes` 11.86.0 and `web/app/globals.scss`; the token file adds `activity-text` (`#c2310a`, the web's `--aorms-orange-text`).
@@ -28,15 +28,15 @@ generated CSS, XAML and Compose in `dist/`; 14 tests). Adopting it in each app i
 | `font.label` | 0.6875 rem, 600, uppercase, tracking .06–.1 em | | AORMS web `.aorms-bigstat__label` |
 | `radius.surface` | 0 | | AORMS web |
 | `border.hairline` / `border.heavy` | 1 px rule / 2 px ink | | AORMS web |
-| `space.*` | Carbon spacing scale (2, 4, 8, 12, 16, 24, 32, 40, 48 px) | | Carbon; MynaUI `SuiteScale` mapped onto it in Phase 2 |
-| `motion.*` | Carbon productive/expressive curves; reduced-motion honoured | | AORMS web §3.5, MynaUI `SuiteMotion` |
+| `space.*` | Carbon spacing scale (2, 4, 8, 12, 16, 24, 32, 40, 48 px) | | Carbon; AORMS-UI `SuiteScale` mapped onto it in Phase 2 |
+| `motion.*` | Carbon productive/expressive curves; reduced-motion honoured | | AORMS web §3.5, AORMS-UI `SuiteMotion` |
 
 ## Generation
 
 | Output | Consumer | Replaces |
 |---|---|---|
 | CSS custom properties + Carbon theme overrides | AORMS-Hub web | Hand-written `:root` in `globals.scss` |
-| XAML `ResourceDictionary` (light, dark, high contrast) | AORMS-Works | Hand-kept and `make-variants.mjs` variants in MynaUI |
+| XAML `ResourceDictionary` (light, dark, high contrast) | AORMS-Works | Hand-kept and `make-variants.mjs` variants in AORMS-UI |
 | Kotlin `ColorScheme`, `Typography`, dimensions | AORMS-Mobile | AORMS-Mobile's theme files |
 
 Tokens are versioned with the package; a token's removal is a major version.

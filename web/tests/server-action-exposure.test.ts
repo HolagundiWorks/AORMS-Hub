@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
  * and other internal helpers must live in plain modules (2026-10-02 security audit: the
  * AORMS-Hub <-> Platform bridge functions were exported from "use server" files).
  */
-const FORBIDDEN_IN_USE_SERVER = ["bridgeIdentityToOfficeHub", "bridgeOfficeHubToIdentity", "resolveSignInDestination", "signOutSafely"];
+const FORBIDDEN_IN_USE_SERVER = ["bridgeIdentityToHub", "bridgeHubToIdentity", "resolveSignInDestination", "signOutSafely"];
 const dir = join(__dirname, "..", "lib", "actions");
 
 describe("internal helpers are not exposed as Server Actions", () => {

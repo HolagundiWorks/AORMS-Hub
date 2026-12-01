@@ -7,7 +7,7 @@ Status: **Proposed** · Reviewed at each milestone
 | # | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|
 | R1 | Production tenants on aorms.in depend on Supabase; migration disrupts them | Unknown (Q-2) | High | Answer Q-2 first; per-tenant dry runs; read-only fallback period |
-| R2 | Licence incompatibility (proprietary AORMS + AGPL MynaHub; Blender-derived Myna3D under a custom text) | High until decided | High | ADR-0012; no code crosses licences before Q-1/Q-3; Myna3D outside the suite (Q-7) |
+| R2 | Licence incompatibility (proprietary AORMS + AGPL the desktop hub; Blender-derived AORMS-Form under a custom text) | High until decided | High | ADR-0012; no code crosses licences before Q-1/Q-3; AORMS-Form outside the suite (Q-7) |
 | R3 | Porting ~120 tables and ~45 page areas takes longer than planned | High | High | Module flags; port by usage; drop unused modules explicitly |
 | R4 | AORMS-Works never built on Windows; WinUI/XAML errors only appear there | Medium | Medium | Phase 5a first; Windows CI once GitHub billing is fixed |
 | R5 | CI unavailable (GitHub "recent account payments have failed or your spending limit needs to be increased") | Certain today | Medium | Owner fixes billing; meanwhile manual runs with recorded results |

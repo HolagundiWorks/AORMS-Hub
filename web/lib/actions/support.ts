@@ -3,7 +3,7 @@
 /**
  * HelpDeX — the AORMS Platform's support-ticket area, nested under SysDeX
  * (same sub-brand pattern as ESTI-inside-AORMS, ConnectDeX-inside-Platform
- * — see docs/esti/AORMS-PLATFORM-ARCHITECTURE.md § Three portals).
+ * — see docs/hub/PLATFORM-ARCHITECTURE.md § Three portals).
  *
  * Explicit scope boundary, disclosed here rather than silently gold-plated:
  * there is no outbound "reply to the submitter" email in this pass — that

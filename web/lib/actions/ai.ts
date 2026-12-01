@@ -17,11 +17,10 @@ import { toSafeErrorMessage } from "../security/safe-error";
 /**
  * ESTI agent — read-only Q&A mode (the "agent" half of the old backend's
  * draft-vs-agent split, see NEXTJS-MIGRATION-PHASE7-AUDIT.md). Any
- * authenticated office-hub user can ask; no `write` capability needed
+ * authenticated AORMS-Hub user can ask; no `write` capability needed
  * (that's only for the draft-generation modes, not ported here).
  *
- * Tool-calling (2026-09-20, phase 6 of docs/esti/LIGHTWEIGHT-ARCHITECTURE-
- * PLAN.md) — replaces the earlier design of always baking a fixed "Live
+ * Tool-calling (2026-09-20, phase 6 of a removed design note (Git history)) — replaces the earlier design of always baking a fixed "Live
  * snapshot" into the prompt. ESTI now decides for itself, per question,
  * whether it needs get_studio_snapshot/list_open_tasks/
  * search_project_records (lib/ai/tools/) via runAgenticChat()

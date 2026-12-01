@@ -28,8 +28,8 @@ import {
 /**
  * Project take-off Server Actions — see web/lib/takeoff/formulas.ts and
  * migrations 0027_project_takeoff.sql / 0028_takeoff_more_categories.sql
- * for what this is (17 of AQC's ~18 measured-item categories — everything
- * but "shuttering", which AQC computes only from RCC members).
+ * for what this is (17 of AORMS-Works' ~18 measured-item categories — everything
+ * but "shuttering", which AORMS-Works computes only from RCC members).
  */
 
 export type TakeoffActionState = { error: string } | null;
@@ -279,7 +279,7 @@ export async function deleteTakeoffItem(itemId: string, projectId: string): Prom
 
 /**
  * Derive Plaster + Painting rows from a Masonry wall — the one piece of
- * AQC's real architecture take-off's own migration (0027) explicitly did
+ * AORMS-Works' real architecture take-off's own migration (0027) explicitly did
  * NOT port: `BBSApp/Services/DerivationEngine.cs`'s link-rule cascade
  * (Masonry → Plastering → Painting, chained by a configurable Area-basis
  * multiplier over an abstract per-trade quantity graph). That shape

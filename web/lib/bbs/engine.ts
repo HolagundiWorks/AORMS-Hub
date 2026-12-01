@@ -1,8 +1,8 @@
 /**
  * BBS member engine — geometry → schedule bar lines + advisory checks.
  * Column/Beam/Slab/Footing ported verbatim from packages/contracts/src/
- * bbs-engine.ts; Wall/Stair ported from HolagundiWorks/AQC's C++ engine
- * (`BBSDesktop/src/core/Engine.cpp`'s `generate_wall_bbs`/
+ * bbs-engine.ts; Wall/Stair ported from AORMS-Works's C++ engine
+ * (AORMS-Works' `app/src/core/Engine.cpp`'s `generate_wall_bbs`/
  * `generate_stair_bbs`) — see web/lib/bbs/formulas.ts's header note for
  * the full Column/Beam reconciliation account (bend-deduction cutting
  * length shared with Wall; the IS 456 Cl. 26.5.3.2 tie-type resolver

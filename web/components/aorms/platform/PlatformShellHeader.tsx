@@ -11,7 +11,7 @@ export type PlatformNavItem = { href: string; label: string; superAdminOnly?: bo
 
 /**
  * Shared AORMS Platform portal header (2026-09-14 shell/branding
- * remediation — see docs/esti/AORMS-WEB-BRANDING-GUIDE.md § 4) — one
+ * remediation — see docs/hub/BRANDING-GUIDE.md § 4) — one
  * Carbon UI Shell header (`Header`/`HeaderName`/`HeaderNavigation`/
  * `HeaderMenuItem`) all three portals render, replacing the three
  * separately hand-rolled `<header>`+flexbox bars

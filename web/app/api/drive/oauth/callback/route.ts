@@ -4,7 +4,7 @@ import { DRIVE_OAUTH_NONCE_COOKIE, decodeState, exchangeCodeForTokens, fetchGoog
 import { createClient as createPlatformClient } from "../../../../../lib/platform/server";
 
 /**
- * Google Drive OAuth callback (docs/esti/AORMS-V2-DEVELOPER-GUIDELINES.md
+ * Google Drive OAuth callback (a removed design note (Git history)
  * § 6). Relocated 2026-09-20 from the AORMS-Hub session to the AORMS
  * Platform session (connector config is studio_id-keyed now, see
  * platform/supabase/migrations/0039_drive_connector.sql) — the browser

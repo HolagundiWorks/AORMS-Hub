@@ -76,7 +76,7 @@ export default async function ProjectPreconPage({
         <PageHeader
           eyebrow={project.title}
           title="Pre-Construction R&O"
-          description="Studio design-stage risk and opportunity registers, plus phase gates — not construction readiness (that's AProc's own delivery-side tracking)."
+          description="Studio design-stage risk and opportunity registers, plus phase gates — not construction readiness (that's the delivery side's own tracking)."
         />
 
         <div className="aorms-rail-kpis"
@@ -91,7 +91,7 @@ export default async function ProjectPreconPage({
           <KpiTile label="Critical risks" value={criticalRiskCount} icon={WarningFilled} />
           <KpiTile label="Total opportunities" value={opportunityRows.length} icon={Idea} />
           <KpiTile label="Gates passed" value={`${gatesPassedCount}/${TOTAL_GATE_KEYS}`} icon={CheckmarkOutline} />
-          <RailBrief>Studio design-stage risk and opportunity registers, plus phase gates — not construction readiness (that's AProc's own delivery-side tracking).</RailBrief>
+          <RailBrief>Studio design-stage risk and opportunity registers, plus phase gates — not construction readiness (that's the delivery side's own tracking).</RailBrief>
 </div>
 
         <Tabs>

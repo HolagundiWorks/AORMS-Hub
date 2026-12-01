@@ -1,5 +1,5 @@
 /**
- * Joint-measurement abstract — cumulative quantities per item across a package's RA bills (AQC "previous / this bill /
+ * Joint-measurement abstract — cumulative quantities per item across a package's RA bills (AORMS-Works "previous / this bill /
  * to date" measurement-book layout). Items are matched on description + unit + rate; bills are taken oldest first.
  */
 export type AbstractLine = { billNo: string; description: string; unit: string | null; ratePaise: number; thisQty: number };

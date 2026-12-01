@@ -17,8 +17,7 @@ export default function PlatformSignUpPage() {
         <Stack gap={6}>
           <AuthHead title={<>Create your AORMS Platform account</>} description={<>A portable personal account — one AORMS-U- handle across every studio and company you work with.</>} result="One identity, portable across every studio you work with." />
           {/* Google sign-in also creates the account on first use — no
-              separate "sign up with Google" step (docs/esti/AORMS-V2-
-              DEVELOPER-GUIDELINES.md § 5). */}
+              separate "sign up with Google" step (a removed design note (Git history) § 5). */}
           <form action={signInWithGoogle}>
             <Button type="submit" kind="tertiary" style={{ width: "100%", justifyContent: "center" }}>
               Continue with Google

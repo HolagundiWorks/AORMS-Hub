@@ -4,7 +4,7 @@ Status: **Accepted 2026-12-01** (owner approved the plan with its recommendation
 
 ## Context
 
-Technical production must work offline (principle 4). AORMS already defines a desktop contract (`/api/aqc/v1`: project binding, seed,
+Technical production must work offline (principle 4). AORMS already defines a desktop contract (`/api/works/v1`: project binding, seed,
 versions, `cad_bridge` take-off, files) and AORMS-Works a project file whose writes are transactional.
 
 ## Decision

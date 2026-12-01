@@ -4,14 +4,14 @@ Status: **Proposed** · Applies to every AORMS-Hub repository once approved
 
 ## Working rules (carried over from the existing repositories, where they already hold)
 
-1. **Document first, then implement** (MynaCAD, MynaOps, MynaHub `CLAUDE.md`): write or update the design or contract, implement to it,
+1. **Document first, then implement** (AORMS-Works, the desktop hub `CLAUDE.md`): write or update the design or contract, implement to it,
    then record what was built and what was run. A change without its documentation is not finished.
 2. **Say only what was run.** "Works" or "tested" requires the check and the commit. Implemented vs proposed is always explicit
    ([../README.md](../README.md) conventions).
 3. **Check against existing documentation before implementing** (AORMS `CLAUDE.md`, 2026-09-24); fix stale documents when found.
 4. **The owner decides** file formats, names, defaults and scope; ADRs record them.
 5. **Clean up after testing:** remove temporary builds and files you created; never delete user data or another session's caches.
-6. **Never crash on input** in engines and parsers (MynaCAD rules: no panics in non-test code, bounded input, regression test per crash fix).
+6. **Never crash on input** in engines and parsers (AORMS-Works rules: no panics in non-test code, bounded input, regression test per crash fix).
 7. **One rule, one place:** business rules live in AORMS Server or in AORMS-Works' engines, never in a UI.
 
 ## Branches and reviews

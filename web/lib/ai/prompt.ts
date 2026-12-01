@@ -11,7 +11,7 @@
  * `/office/ai-studio`, `/company`, etc. don't exist in this app; see
  * components/aorms/AppShell.tsx's nav tree for what does.
  *
- * Tool-calling (2026-09-20, docs/esti/AORMS-V2-DEVELOPER-GUIDELINES.md §
+ * Tool-calling (2026-09-20, a removed design note (Git history) §
  * 14-15) — replaces the earlier design where a fixed "Live snapshot" block
  * was always baked into the prompt whether the question needed it or not.
  * ESTI now calls get_studio_snapshot/list_open_tasks/

@@ -9,7 +9,7 @@ import { expect, it } from "vitest";
 
 it("upgrades a populated phase-2 company without replacing users, roles or projects and can be repeated", async () => {
   const folder = fileURLToPath(new URL("../drizzle", import.meta.url));
-  const temporary = await mkdtemp(join(tmpdir(), "myna-phase2-"));
+  const temporary = await mkdtemp(join(tmpdir(), "aorms-phase2-"));
   const pg = new PGlite();
   try {
     const journal = JSON.parse(await readFile(join(folder, "meta/_journal.json"), "utf8"));

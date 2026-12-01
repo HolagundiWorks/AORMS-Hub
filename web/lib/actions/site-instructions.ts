@@ -55,7 +55,7 @@ export async function createSiteInstruction(_prev: ActionState, formData: FormDa
   return null;
 }
 
-/** Phase 6 enqueue boundary (docs/esti/NEXTJS-MIGRATION-PHASE6-AUDIT.md). */
+/** Phase 6 enqueue boundary (a removed design note (Git history)). */
 export async function generateSiteInstructionPdf(instructionId: string): Promise<{ error: string } | null> {
   const supabase = await createClient();
   return generatePdfForTarget({

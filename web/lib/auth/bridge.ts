@@ -3,7 +3,7 @@
  *
  * Moved out of lib/actions/auth.ts on 2026-10-02 (security audit): that file is
  * `"use server"`, so EVERY export of it is a Server Action — a network-callable
- * endpoint. `bridgeIdentityToOfficeHub` creates accounts/profiles and mints a session
+ * endpoint. `bridgeIdentityToHub` creates accounts/profiles and mints a session
  * for an arbitrary email using the service role; it must only ever be reachable from
  * trusted server code (the sign-in actions and the OAuth callback route), never as a
  * public action. This file deliberately has NO "use server" directive.
@@ -105,7 +105,7 @@ export async function resolveSignInDestination(
  * and `admin.createUser` on an email that already exists fails cleanly
  * with `code: 'email_exists'` rather than silently succeeding twice.
  */
-export type OfficeHubBridgeResult = { webUserId: string; isNewUser: boolean } | { error: string };
+export type HubBridgeResult = { webUserId: string; isNewUser: boolean } | { error: string };
 
 /**
  * Best-effort, resilient sign-out for ONE Supabase auth client. Used
@@ -182,10 +182,10 @@ export async function signOutSafely(signOut: () => Promise<{ error: { message: s
  * server-side, with no password of this project's own ever being set or
  * known by the person signing in.
  */
-export async function bridgeIdentityToOfficeHub(
+export async function bridgeIdentityToHub(
   email: string,
   platformAccount: { id: string; public_id: string; full_name: string },
-): Promise<OfficeHubBridgeResult> {
+): Promise<HubBridgeResult> {
   const webService = createServiceRoleClient();
   const { data: createdUser, error: createErr } = await webService.auth.admin.createUser({
     email,
@@ -291,7 +291,7 @@ export type PlatformBridgeResult =
   | { error: string };
 
 /**
- * The reverse of auth.ts's `bridgeIdentityToOfficeHub()` — establishes
+ * The reverse of auth.ts's `bridgeIdentityToHub()` — establishes
  * (or, since this always creates a brand-new account, more precisely
  * "provisions") an aorms-platform session for an ALREADY-verified Office
  * Hub account. Built 2026-09-20 when `identity.aorms.in/platform-login`
@@ -309,7 +309,7 @@ export type PlatformBridgeResult =
  * mean "elevated Platform access was granted," the same invariant the
  * forward bridge relies on for AORMS-Hub roles.
  */
-export async function bridgeOfficeHubToIdentity(email: string, webUserId: string): Promise<PlatformBridgeResult> {
+export async function bridgeHubToIdentity(email: string, webUserId: string): Promise<PlatformBridgeResult> {
   const webService = createServiceRoleClient();
   const platformService = createPlatformServiceRoleClient();
 
@@ -338,7 +338,7 @@ export async function bridgeOfficeHubToIdentity(email: string, webUserId: string
     const { data: createdAccount, error: createErr } = await platformService.auth.admin.createUser({
       email,
       // Never surfaced to anyone — this account signs in via its Office
-      // Hub password from here on, same pattern bridgeIdentityToOfficeHub()
+      // Hub password from here on, same pattern bridgeIdentityToHub()
       // already uses in the other direction.
       password: crypto.randomUUID() + crypto.randomUUID(),
       email_confirm: true,
@@ -395,7 +395,7 @@ export async function bridgeOfficeHubToIdentity(email: string, webUserId: string
       p_entity_id: webUserId,
       p_action: "UPDATE",
       p_before: null,
-      p_after: { platform_public_id: account.public_id, source: "bridgeOfficeHubToIdentity" },
+      p_after: { platform_public_id: account.public_id, source: "bridgeHubToIdentity" },
     });
   }
 

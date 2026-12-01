@@ -1,5 +1,5 @@
 /**
- * Critical Path Method engine (PDM: FS/SS/FF/SF with lag) — port of HolagundiWorks/AQC's `ScheduleCalculator.cs`.
+ * Critical Path Method engine (PDM: FS/SS/FF/SF with lag) — port of AORMS-Works's `ScheduleCalculator.cs`.
  * Kahn topological sort (leftovers are a cycle), forward pass ES/EF, backward pass LS/LF, total float; an
  * activity is critical when its total float is ~0.
  */

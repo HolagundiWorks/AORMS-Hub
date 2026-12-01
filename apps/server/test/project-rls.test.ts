@@ -16,7 +16,7 @@ const projectA = "77777777-7777-4777-8777-777777777777",
   foreign = "99999999-9999-4999-8999-999999999999";
 beforeAll(async () => {
   pg = new PGlite();
-  await pg.exec("CREATE ROLE myna_runtime LOGIN");
+  await pg.exec("CREATE ROLE aorms_runtime LOGIN");
   await migrate(drizzle(pg), { migrationsFolder: fileURLToPath(new URL("../drizzle", import.meta.url)) });
   await pg.query("insert into core.organizations(id,name,slug) values ($1,'A','a'),($2,'B','b')", [
     orgA,
@@ -53,7 +53,7 @@ afterAll(async () => {
   await pg.close();
 });
 async function runtime(run: () => Promise<void>, who = member, user = "staff", org = orgA) {
-  await pg.exec("SET ROLE myna_runtime; BEGIN");
+  await pg.exec("SET ROLE aorms_runtime; BEGIN");
   try {
     if (who)
       await pg.query(
@@ -297,7 +297,7 @@ describe("runtime project row security", () => {
     );
   });
   it("clears transaction-local context instead of leaking it to the next request", async () => {
-    await pg.exec("SET ROLE myna_runtime; BEGIN");
+    await pg.exec("SET ROLE aorms_runtime; BEGIN");
     try {
       await pg.query(
         "select set_config('app.organization_id',$1,true),set_config('app.membership_id',$2,true),set_config('app.user_id','staff',true)",

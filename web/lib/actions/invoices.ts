@@ -159,7 +159,7 @@ export async function createInvoiceRecord(
 }
 
 /**
- * Phase 6's enqueue boundary (docs/esti/NEXTJS-MIGRATION-PHASE6-AUDIT.md) —
+ * Phase 6's enqueue boundary (a removed design note (Git history)) —
  * the original proof-of-pattern screen for `generatePdfForTarget()`
  * (lib/jobs/generate-pdf.ts), which every other render target's own action
  * now calls the same way. Enqueues a `render_pdf`/`target: "invoice"` job

@@ -1903,7 +1903,7 @@ div:has(> .aorms-rail-kpis) > .aorms-rail-kpis:not(.aorms-rail-kpis ~ .aorms-rai
 // CSSGrid.js) rather than requiring every platform page to adopt an
 // unused `cds--content` wrapper. Scoped to `.cds--header ~` so it only
 // ever applies to a Grid that's a direct sibling of a fixed header —
-// never touches Office Hub's own AppShell layout (a different DOM
+// never touches AORMS-Hub's own AppShell layout (a different DOM
 // structure entirely, already handled correctly via real `cds--content`
 // usage there).
 .cds--header ~ .cds--css-grid {
@@ -1923,7 +1923,7 @@ div:has(> .aorms-rail-kpis) > .aorms-rail-kpis:not(.aorms-rail-kpis ~ .aorms-rai
 // null` at both — 1024px is itself below Carbon's 1056px `lg` threshold,
 // so even a "desktop" viewport hid it, and there was no
 // `HeaderMenuButton`/`SideNav` fallback anywhere in PlatformShellHeader.tsx
-// to reach it below that width either (unlike Office Hub's own
+// to reach it below that width either (unlike AORMS-Hub's own
 // AppShell.tsx, which pairs a collapsible `HeaderMenuButton` with a
 // `SideNav` for exactly this). Not adopting that same heavier pattern
 // here on purpose: these three portals' own nav is short (2-11 links,
@@ -2787,7 +2787,7 @@ div:has(> .aorms-rail-kpis) > .aorms-rail-kpis:not(.aorms-rail-kpis ~ .aorms-rai
   margin-block: 0.5rem 0.25rem;
 }
 
-// Office Hub nameplate + corner drawing (2026-10-02) — the landing page's hcworks.in-style
+// AORMS-Hub nameplate + corner drawing (2026-10-02) — the landing page's hcworks.in-style
 // visual language inside the portal. The nameplate (right-hand: studio bar, big sheet number,
 // title, prev/next, who's signed in) only appears from 90rem up; the corner plan drawing from
 // 66rem up. Both are navigational/decorative; neither carries data of its own.
@@ -3663,7 +3663,7 @@ h1.aorms-lp-display {
   border-inline-start-color: var(--aorms-orange);
 }
 
-/* Contractor Portal critical-path bars (AQC ScheduleCalculator view) */
+/* Contractor Portal critical-path bars (AORMS-Works ScheduleCalculator view) */
 .aorms-gantt { position: relative; display: block; inline-size: 100%; min-inline-size: 8rem; block-size: 0.75rem; background: var(--cds-layer-accent, #e0e0e0); }
 .aorms-gantt > span { position: absolute; inset-block: 0; background: var(--cds-text-primary, #161616); }
 .aorms-gantt > span[data-critical="1"] { background: var(--aorms-orange, #ff4f18); }

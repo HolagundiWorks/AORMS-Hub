@@ -8,7 +8,7 @@ import { TableToolbar } from "../../../components/aorms/TableToolbar";
  * Project take-off — project picker. See lib/takeoff/formulas.ts and
  * migration 0027_project_takeoff.sql for what this feature is (IS 1200
  * wall measurement — masonry/plaster/painting with door/window opening
- * deductions — the auto-derivation gap flagged against HolagundiWorks/AQC).
+ * deductions — the auto-derivation gap flagged against AORMS-Works).
  */
 export default async function TakeoffPage() {
   const supabase = await createClient();

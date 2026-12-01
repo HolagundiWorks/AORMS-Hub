@@ -3,24 +3,24 @@ import { ConfigError, loadConfig, loadRuntimeConfig, loadFunctionConfig } from "
 
 const good = {
   PUBLIC_API_URL: "https://api.company.example",
-  DATABASE_URL: "postgresql://myna_runtime:s3cretvalue@ep-x.example/neondb",
+  DATABASE_URL: "postgresql://aorms_runtime:s3cretvalue@ep-x.example/neondb",
   BETTER_AUTH_SECRET: "0123456789abcdef0123456789abcdef0123",
 };
 
 describe("loadConfig", () => {
   it("binds Function credentials to the injected branch and refuses owner roles or TLS overrides", () => {
     const runtime =
-      "postgresql://myna_runtime:private-runtime-value@ep-demo-pooler.neon.tech/neondb?sslmode=require";
+      "postgresql://aorms_runtime:private-runtime-value@ep-demo-pooler.neon.tech/neondb?sslmode=require";
     const injected = "postgresql://owner:private-owner-value@ep-demo.neon.tech/neondb?sslmode=require";
-    const env = { ...good, DATABASE_URL: injected, MYNA_RUNTIME_DATABASE_URL: runtime };
+    const env = { ...good, DATABASE_URL: injected, AORMS_RUNTIME_DATABASE_URL: runtime };
     expect(loadFunctionConfig(env).DATABASE_URL).toBe(runtime);
     for (const changes of [
-      { MYNA_RUNTIME_DATABASE_URL: undefined },
-      { MYNA_RUNTIME_DATABASE_URL: injected },
+      { AORMS_RUNTIME_DATABASE_URL: undefined },
+      { AORMS_RUNTIME_DATABASE_URL: injected },
       { DATABASE_URL: injected.replace("ep-demo.", "ep-other.") },
       { DATABASE_URL: injected.replace("/neondb?", "/other?") },
-      { MYNA_RUNTIME_DATABASE_URL: runtime.replace("sslmode=require", "sslmode=disable") },
-      { MYNA_RUNTIME_DATABASE_URL: runtime + "&ssl=no-verify" },
+      { AORMS_RUNTIME_DATABASE_URL: runtime.replace("sslmode=require", "sslmode=disable") },
+      { AORMS_RUNTIME_DATABASE_URL: runtime + "&ssl=no-verify" },
       { DIRECT_DATABASE_URL: injected },
     ]) {
       try {

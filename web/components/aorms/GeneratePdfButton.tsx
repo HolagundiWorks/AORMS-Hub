@@ -6,7 +6,7 @@ import { Document } from "@carbon/icons-react";
 
 /**
  * Generic "Generate PDF" row/detail action for Phase 6's enqueue boundary
- * (docs/esti/NEXTJS-MIGRATION-PHASE6-AUDIT.md) — the shared UI half of
+ * (a removed design note (Git history)) — the shared UI half of
  * `generatePdfForTarget()` (lib/jobs/generate-pdf.ts). Originally built
  * once for `/invoices` as the proof-of-pattern screen
  * (GenerateInvoicePdfButton.tsx, since replaced by this generic version)

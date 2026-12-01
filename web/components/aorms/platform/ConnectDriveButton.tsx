@@ -2,8 +2,7 @@ import { Button } from "@carbon/react";
 import { startDriveConnection } from "../../../lib/actions/drive";
 
 /**
- * Starts the Google Drive OAuth flow (docs/esti/AORMS-V2-DEVELOPER-
- * GUIDELINES.md § 6), bound to one Studio — moved here from
+ * Starts the Google Drive OAuth flow (a removed design note (Git history) § 6), bound to one Studio — moved here from
  * components/aorms/ConnectDriveButton.tsx 2026-09-20 when the connector
  * relocated from the AORMS-Hub to the AORMS Platform. Plain server-
  * rendered form, no client state needed — startDriveConnection() always

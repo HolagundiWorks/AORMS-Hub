@@ -1,8 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
- * Esti tool layer (2026-09-20, phase 6 of docs/esti/
- * LIGHTWEIGHT-ARCHITECTURE-PLAN.md) — "Esti uses AORMS, rather than
+ * Esti tool layer (2026-09-20, phase 6 of a removed design note
+ * (Git history)) — "Esti uses AORMS, rather than
  * becoming the entire AORMS backend": each tool wraps an existing,
  * already-tested read path (lib/rag/retrieve.ts, lib/ai/snapshot.ts),
  * never a new query written just for this. Read-only by design so far —

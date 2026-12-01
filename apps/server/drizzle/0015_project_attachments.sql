@@ -105,9 +105,9 @@ CREATE TRIGGER attachment_receipt_immutable BEFORE UPDATE OR DELETE ON studio.at
 --> statement-breakpoint
 CREATE TRIGGER attachment_receipt_no_truncate BEFORE TRUNCATE ON studio.attachment_receipts FOR EACH STATEMENT EXECUTE FUNCTION studio.edit_receipt_immutable();
 --> statement-breakpoint
-DO $$ BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='myna_runtime') THEN
- REVOKE ALL ON studio.attachments,studio.attachment_receipts FROM myna_runtime;
- GRANT SELECT ON studio.attachments TO myna_runtime;
- GRANT SELECT,INSERT ON studio.attachment_receipts TO myna_runtime;
- GRANT EXECUTE ON FUNCTION studio.file_action_allowed(uuid,uuid,text),studio.file_id_reserved(uuid,uuid),studio.register_attachment(uuid,uuid,text,text,integer,text),studio.delete_attachment(uuid,uuid,integer) TO myna_runtime;
+DO $$ BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='aorms_runtime') THEN
+ REVOKE ALL ON studio.attachments,studio.attachment_receipts FROM aorms_runtime;
+ GRANT SELECT ON studio.attachments TO aorms_runtime;
+ GRANT SELECT,INSERT ON studio.attachment_receipts TO aorms_runtime;
+ GRANT EXECUTE ON FUNCTION studio.file_action_allowed(uuid,uuid,text),studio.file_id_reserved(uuid,uuid),studio.register_attachment(uuid,uuid,text,text,integer,text),studio.delete_attachment(uuid,uuid,integer) TO aorms_runtime;
 END IF; END $$;

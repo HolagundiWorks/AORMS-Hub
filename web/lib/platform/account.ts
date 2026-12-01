@@ -30,7 +30,7 @@ export function isSuperAdmin(account: CurrentPlatformAccount | null): boolean {
  * (2026-09-14, Identity/Admin separation — platform migration 0022; the
  * legacy `accounts.is_admin`/`admin_role` fallback this function had
  * during the transition was removed by migration 0023, which drops
- * those columns entirely — see docs/esti/SYSDEX-PORTAL-AUDIT-2026-09-14
+ * those columns entirely — see a removed design note (Git history)
  * .md § 5.3 step 5). `platform_staff` is now the only source of truth;
  * no fallback query left to remove before those columns could be
  * dropped without erroring.

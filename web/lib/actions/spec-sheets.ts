@@ -125,7 +125,7 @@ export async function createSpecItemRecord(
   return null;
 }
 
-/** Phase 6 enqueue boundary (docs/esti/NEXTJS-MIGRATION-PHASE6-AUDIT.md). */
+/** Phase 6 enqueue boundary (a removed design note (Git history)). */
 export async function generateSpecSheetPdf(specSheetId: string): Promise<{ error: string } | null> {
   const supabase = await createClient();
   return generatePdfForTarget({

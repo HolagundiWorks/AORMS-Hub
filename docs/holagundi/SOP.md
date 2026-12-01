@@ -9,11 +9,11 @@
 > **AORMS** today, and a **status** flag where AORMS doesn't support a step yet.
 > Complements [CLIENT-ONBOARDING.md](CLIENT-ONBOARDING.md) and
 > [PROJECT-BRIEFING.md](PROJECT-BRIEFING.md) (Phase 0 detail) and the compliance
-> constants in [`docs/esti/INDIA-PROFILE.md`](../esti/INDIA-PROFILE.md). Module
+> constants in [`docs/hub/INDIA-PROFILE.md`](../hub/INDIA-PROFILE.md). Module
 > references were verified against the shipped app on 2026-07-17; where AORMS
 > itself has since drifted from its own docs, check `CLAUDE.md`'s current
 > module map (the doc this note used to point to,
-> `docs/esti/UNIFIED-ARCHITECTURE-V4.md`, does not exist anywhere in the repo).
+> a removed design note (Git history), does not exist anywhere in the repo).
 
 **Status legend:** ✅ supported end-to-end in AORMS today · 🚧 partially
 supported (manual step or workaround needed) · 🔲 not supported — track outside
@@ -387,7 +387,7 @@ now works. Remaining:
 | Vendor pricing `materialId` schema mismatch | Recording a vendor price/quote line may error (2026-07-09 teardown fallout) | Track vendor pricing outside AORMS until fixed |
 
 The doc that used to carry engineering-side detail behind these gaps,
-`docs/esti/UNIFIED-ARCHITECTURE-V4.md`, no longer exists in the repo.
+a removed design note (Git history), no longer exists in the repo.
 
 ---
 
@@ -423,4 +423,4 @@ Form 26AS/AIS.
 **Statutory due dates (monthly):** TDS payment — 7th · GSTR-1 — 11th ·
 GSTR-3B — 20th.
 
-Full detail: [`docs/esti/INDIA-PROFILE.md`](../esti/INDIA-PROFILE.md).
+Full detail: [`docs/hub/INDIA-PROFILE.md`](../hub/INDIA-PROFILE.md).

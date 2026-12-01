@@ -18,7 +18,7 @@ import {
 
 const env = {
   PUBLIC_API_URL: "https://api.company.example",
-  DATABASE_URL: "postgresql://myna_runtime:private-pass@ep-test-pooler.neon.tech/neondb?sslmode=require",
+  DATABASE_URL: "postgresql://aorms_runtime:private-pass@ep-test-pooler.neon.tech/neondb?sslmode=require",
   DIRECT_DATABASE_URL: "postgresql://owner:private-owner-pass@ep-test.neon.tech/neondb?sslmode=require",
   BETTER_AUTH_SECRET: "test-only-secret-test-only-secret-test-only",
 };
@@ -26,7 +26,7 @@ const folder = fileURLToPath(new URL("../drizzle", import.meta.url));
 
 describe("setup configuration and exclusive initialization", () => {
   it("runs the CLI without disclosing a generated secret and preserves existing settings", async () => {
-    const dir = await mkdtemp(join(tmpdir(), "myna-setup-cli-"));
+    const dir = await mkdtemp(join(tmpdir(), "aorms-setup-cli-"));
     const cli = fileURLToPath(new URL("../src/setup-cli.ts", import.meta.url));
     const run = (mode: string) =>
       spawnSync(process.execPath, ["--import", import.meta.resolve("tsx"), cli, mode], {
@@ -50,7 +50,7 @@ describe("setup configuration and exclusive initialization", () => {
     }
   });
   it("accepts a pooled runtime and matching direct owner", () => {
-    expect(validateSetup(loadConfig(env)).runtime.username).toBe("myna_runtime");
+    expect(validateSetup(loadConfig(env)).runtime.username).toBe("aorms_runtime");
   });
   it.each([
     { DIRECT_DATABASE_URL: undefined },
@@ -61,7 +61,7 @@ describe("setup configuration and exclusive initialization", () => {
     { DATABASE_URL: env.DATABASE_URL.replace("sslmode=require", "sslmode=disable") },
     { DATABASE_URL: env.DATABASE_URL + "&ssl=no-verify" },
     { DATABASE_URL: env.DATABASE_URL + "&uselibpqcompat=true" },
-    { DATABASE_URL: "postgresql://myna_runtime:private-pass@" },
+    { DATABASE_URL: "postgresql://aorms_runtime:private-pass@" },
     { REQUIRE_ADMIN_MFA: "false" },
     { TRUSTED_ORIGINS: "*" },
     { TRUSTED_ORIGINS: "http://web.company.example" },
@@ -78,7 +78,7 @@ describe("setup configuration and exclusive initialization", () => {
     expect(error).not.toContain(env.BETTER_AUTH_SECRET);
   });
   it("writes a new secret but never overwrites an existing deployment", async () => {
-    const dir = await mkdtemp(join(tmpdir(), "myna-setup-"));
+    const dir = await mkdtemp(join(tmpdir(), "aorms-setup-"));
     try {
       const template = join(dir, "example");
       const destination = join(dir, ".env");
@@ -98,7 +98,7 @@ describe("setup checks against PostgreSQL catalogs (PGlite)", () => {
   let db: PGlite;
   beforeAll(async () => {
     db = new PGlite();
-    await db.exec("CREATE ROLE myna_runtime LOGIN");
+    await db.exec("CREATE ROLE aorms_runtime LOGIN");
     await migrate(drizzle(db), { migrationsFolder: folder });
   });
   afterAll(async () => {
@@ -119,7 +119,7 @@ describe("setup checks against PostgreSQL catalogs (PGlite)", () => {
     await expect(checkRuntimeRole(db)).rejects.toThrow(/not isolated/);
   });
   it("accepts least privilege and catches the missing readiness grant", async () => {
-    await db.exec("SET ROLE myna_runtime");
+    await db.exec("SET ROLE aorms_runtime");
     try {
       await checkRuntimeRole(db);
       await expect(checkRuntimeAccess(db)).rejects.toThrow();
@@ -127,9 +127,9 @@ describe("setup checks against PostgreSQL catalogs (PGlite)", () => {
       await db.exec("RESET ROLE");
     }
     await db.exec(
-      "GRANT USAGE ON SCHEMA drizzle TO myna_runtime; GRANT SELECT ON drizzle.__drizzle_migrations TO myna_runtime",
+      "GRANT USAGE ON SCHEMA drizzle TO aorms_runtime; GRANT SELECT ON drizzle.__drizzle_migrations TO aorms_runtime",
     );
-    await db.exec("SET ROLE myna_runtime");
+    await db.exec("SET ROLE aorms_runtime");
     try {
       await checkRuntimeAccess(db);
     } finally {
@@ -137,39 +137,39 @@ describe("setup checks against PostgreSQL catalogs (PGlite)", () => {
     }
   });
   it("refuses role memberships, even without inheritance", async () => {
-    await db.exec("CREATE ROLE extra_role; GRANT extra_role TO myna_runtime; SET ROLE myna_runtime");
+    await db.exec("CREATE ROLE extra_role; GRANT extra_role TO aorms_runtime; SET ROLE aorms_runtime");
     try {
       await expect(checkRuntimeRole(db)).rejects.toThrow(/not isolated/);
     } finally {
-      await db.exec("RESET ROLE; REVOKE extra_role FROM myna_runtime");
+      await db.exec("RESET ROLE; REVOKE extra_role FROM aorms_runtime");
     }
   });
   it("refuses schema creation privileges and excess audit grants", async () => {
-    await db.exec("GRANT CREATE ON SCHEMA public TO myna_runtime; SET ROLE myna_runtime");
+    await db.exec("GRANT CREATE ON SCHEMA public TO aorms_runtime; SET ROLE aorms_runtime");
     try {
       await expect(checkRuntimeRole(db)).rejects.toThrow(/not isolated/);
     } finally {
-      await db.exec("RESET ROLE; REVOKE CREATE ON SCHEMA public FROM myna_runtime");
+      await db.exec("RESET ROLE; REVOKE CREATE ON SCHEMA public FROM aorms_runtime");
     }
-    await db.exec("GRANT DELETE ON audit.events TO myna_runtime; SET ROLE myna_runtime");
+    await db.exec("GRANT DELETE ON audit.events TO aorms_runtime; SET ROLE aorms_runtime");
     try {
       await expect(checkRuntimeAccess(db)).rejects.toThrow(/permissions/);
     } finally {
-      await db.exec("RESET ROLE; REVOKE DELETE ON audit.events FROM myna_runtime");
+      await db.exec("RESET ROLE; REVOKE DELETE ON audit.events FROM aorms_runtime");
     }
   });
 
   it("refuses write access to migration history", async () => {
-    await db.exec("GRANT UPDATE ON drizzle.__drizzle_migrations TO myna_runtime; SET ROLE myna_runtime");
+    await db.exec("GRANT UPDATE ON drizzle.__drizzle_migrations TO aorms_runtime; SET ROLE aorms_runtime");
     try {
       await expect(checkRuntimeAccess(db)).rejects.toThrow(/read-only/);
     } finally {
-      await db.exec("RESET ROLE; REVOKE UPDATE ON drizzle.__drizzle_migrations FROM myna_runtime");
+      await db.exec("RESET ROLE; REVOKE UPDATE ON drizzle.__drizzle_migrations FROM aorms_runtime");
     }
   });
   it("refuses PUBLIC execution of project lifecycle functions", async () => {
     await db.exec(
-      "GRANT EXECUTE ON FUNCTION studio.delete_company_project(uuid,integer) TO PUBLIC; SET ROLE myna_runtime",
+      "GRANT EXECUTE ON FUNCTION studio.delete_company_project(uuid,integer) TO PUBLIC; SET ROLE aorms_runtime",
     );
     try {
       await expect(checkRuntimeAccess(db)).rejects.toThrow(/function permissions/);
@@ -182,15 +182,15 @@ describe("setup checks against PostgreSQL catalogs (PGlite)", () => {
   it("refuses task identity updates and mutable task receipts", async () => {
     for (const [grant, revoke] of [
       [
-        "GRANT UPDATE(project_id) ON studio.project_tasks TO myna_runtime",
-        "REVOKE UPDATE(project_id) ON studio.project_tasks FROM myna_runtime",
+        "GRANT UPDATE(project_id) ON studio.project_tasks TO aorms_runtime",
+        "REVOKE UPDATE(project_id) ON studio.project_tasks FROM aorms_runtime",
       ],
       [
-        "GRANT DELETE ON studio.task_mutation_receipts TO myna_runtime",
-        "REVOKE DELETE ON studio.task_mutation_receipts FROM myna_runtime",
+        "GRANT DELETE ON studio.task_mutation_receipts TO aorms_runtime",
+        "REVOKE DELETE ON studio.task_mutation_receipts FROM aorms_runtime",
       ],
     ]) {
-      await db.exec(grant + "; SET ROLE myna_runtime");
+      await db.exec(grant + "; SET ROLE aorms_runtime");
       try {
         await expect(checkRuntimeAccess(db)).rejects.toThrow(/permissions/);
       } finally {
@@ -199,17 +199,19 @@ describe("setup checks against PostgreSQL catalogs (PGlite)", () => {
     }
   });
   it("refuses project identity updates and mutable edit receipts", async () => {
-    await db.exec("GRANT UPDATE(organization_id) ON studio.projects TO myna_runtime; SET ROLE myna_runtime");
+    await db.exec(
+      "GRANT UPDATE(organization_id) ON studio.projects TO aorms_runtime; SET ROLE aorms_runtime",
+    );
     try {
       await expect(checkRuntimeAccess(db)).rejects.toThrow(/column permissions/);
     } finally {
-      await db.exec("RESET ROLE; REVOKE UPDATE(organization_id) ON studio.projects FROM myna_runtime");
+      await db.exec("RESET ROLE; REVOKE UPDATE(organization_id) ON studio.projects FROM aorms_runtime");
     }
-    await db.exec("GRANT DELETE ON studio.project_edit_receipts TO myna_runtime; SET ROLE myna_runtime");
+    await db.exec("GRANT DELETE ON studio.project_edit_receipts TO aorms_runtime; SET ROLE aorms_runtime");
     try {
       await expect(checkRuntimeAccess(db)).rejects.toThrow(/permissions/);
     } finally {
-      await db.exec("RESET ROLE; REVOKE DELETE ON studio.project_edit_receipts FROM myna_runtime");
+      await db.exec("RESET ROLE; REVOKE DELETE ON studio.project_edit_receipts FROM aorms_runtime");
     }
   });
 });

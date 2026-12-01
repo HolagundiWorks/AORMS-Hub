@@ -1,6 +1,6 @@
 /**
  * India GST profile — hardcoded, non-configurable. Verbatim port of
- * packages/contracts/src/gst.ts (see docs/esti/INDIA-PROFILE.md for the
+ * packages/contracts/src/gst.ts (see docs/hub/INDIA-PROFILE.md for the
  * design rationale). The firm operates under exactly one GST system at a
  * time, read from `firm.gst_type`.
  */

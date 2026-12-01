@@ -59,9 +59,9 @@ CREATE POLICY client_read ON studio.clients FOR SELECT USING (
   organization_id::text=current_setting('app.organization_id',true) AND deleted_at IS NULL AND studio.client_allowed(id));
 --> statement-breakpoint
 DO $$ BEGIN
-  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='myna_runtime') THEN
-    REVOKE ALL ON studio.clients FROM myna_runtime;
-    GRANT SELECT ON studio.clients TO myna_runtime;
-    GRANT EXECUTE ON FUNCTION studio.client_allowed(uuid) TO myna_runtime;
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='aorms_runtime') THEN
+    REVOKE ALL ON studio.clients FROM aorms_runtime;
+    GRANT SELECT ON studio.clients TO aorms_runtime;
+    GRANT EXECUTE ON FUNCTION studio.client_allowed(uuid) TO aorms_runtime;
   END IF;
 END $$;

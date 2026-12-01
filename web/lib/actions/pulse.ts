@@ -88,7 +88,7 @@ export type RecomputeNowState = { error?: string; summary?: { tasksScanned: numb
 
 /** On-demand trigger for the same logic the bearer-secured cron route
  * runs — so verifying/using Pulse never has to wait on the 15-minute
- * schedule. Any signed-in office-hub user can trigger it (recompute only
+ * schedule. Any signed-in AORMS-Hub user can trigger it (recompute only
  * reads/writes tasks-adjacent tables already covered by is_office_staff()
  * RLS); the heavier gate that matters is the route's own bearer secret,
  * which this action doesn't need since it goes through the normal

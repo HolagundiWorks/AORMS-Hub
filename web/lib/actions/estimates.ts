@@ -17,7 +17,7 @@ export async function createEstimateRecord(
   const title = String(formData.get("title") ?? "").trim();
   const contingencyPctRaw = String(formData.get("contingencyPct") ?? "0").trim();
   const gstPctRaw = String(formData.get("gstPct") ?? "0").trim();
-  // Markup cascade (port of AQC's EstimateMarkups — see lib/tax/estimate-
+  // Markup cascade (port of AORMS-Works' EstimateMarkups — see lib/tax/estimate-
   // markups.ts) — defaults match its own Reset() values, a real DSR-abstract
   // convention, not arbitrary.
   const electricalPctRaw = String(formData.get("electricalPct") ?? "8").trim();

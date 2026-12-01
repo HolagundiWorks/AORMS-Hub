@@ -7,11 +7,11 @@ Status: **Proposed** · Shared intelligence foundation · Decision: [ADR-0009](.
 | Where | What | Model | State |
 |---|---|---|---|
 | AORMS `web/lib/ai` (ESTI) | Chat, agent loop with tools, RAG (`lib/rag`), "phraser" for drafting text | Ollama, default `llama3.2` (env `OLLAMA_MODEL`) | Implemented |
-| MynaOps `Office.Ai` | Local model host on `127.0.0.1:8742`, serves MynaOps and MynaCAD | OLMo 3 7B Instruct via `llama-server` | Implemented; assistant disconnected in AORMS-Works (2026-11-28) |
-| MynaCAD `llm` + `agent` | In-process model; strict tool-call parsing, schema validation, confirmation, audit; planned tools refused | Qwen3-1.7B via llama.cpp | Implemented |
-| MynaCAD `mcp` | MCP server over the CAD commands (headless or a running app) | — (for external agents) | Implemented |
-| MynaHub `office-agent` | Governed read-only tools over office records + MCP server; results marked untrusted, size-capped, audited | — | Implemented |
-| `AORMS-AI` (Myna AI) | Fine-tuning pipeline for tool calls; dataset adapters; GGUF export | OLMo 3 7B (QLoRA); smoke model | Pipeline implemented; 7B not trained (`olmo_7b_trained: false`) |
+| AORMS-Works `Office.Ai` | Local model host on `127.0.0.1:8742`, serves AORMS-Works | OLMo 3 7B Instruct via `llama-server` | Implemented; assistant disconnected in AORMS-Works (2026-11-28) |
+| AORMS-Works `llm` + `agent` | In-process model; strict tool-call parsing, schema validation, confirmation, audit; planned tools refused | Qwen3-1.7B via llama.cpp | Implemented |
+| AORMS-Works `mcp` | MCP server over the CAD commands (headless or a running app) | — (for external agents) | Implemented |
+| the desktop hub `office-agent` | Governed read-only tools over office records + MCP server; results marked untrusted, size-capped, audited | — | Implemented |
+| `AORMS-AI` (AORMS-AI) | Fine-tuning pipeline for tool calls; dataset adapters; GGUF export | OLMo 3 7B (QLoRA); smoke model | Pipeline implemented; 7B not trained (`olmo_7b_trained: false`) |
 
 ## Proposed architecture
 

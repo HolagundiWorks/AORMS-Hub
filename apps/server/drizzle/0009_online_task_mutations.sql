@@ -46,10 +46,10 @@ CREATE TRIGGER task_receipt_no_truncate BEFORE TRUNCATE ON studio.task_mutation_
 FOR EACH STATEMENT EXECUTE FUNCTION studio.edit_receipt_immutable();
 --> statement-breakpoint
 DO $$ BEGIN
-  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='myna_runtime') THEN
-    GRANT INSERT ON studio.project_tasks TO myna_runtime;
-    GRANT UPDATE(title,description,due_at,status,priority,version,updated_at) ON studio.project_tasks TO myna_runtime;
-    REVOKE ALL ON studio.task_mutation_receipts FROM myna_runtime;
-    GRANT SELECT,INSERT ON studio.task_mutation_receipts TO myna_runtime;
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='aorms_runtime') THEN
+    GRANT INSERT ON studio.project_tasks TO aorms_runtime;
+    GRANT UPDATE(title,description,due_at,status,priority,version,updated_at) ON studio.project_tasks TO aorms_runtime;
+    REVOKE ALL ON studio.task_mutation_receipts FROM aorms_runtime;
+    GRANT SELECT,INSERT ON studio.task_mutation_receipts TO aorms_runtime;
   END IF;
 END $$;

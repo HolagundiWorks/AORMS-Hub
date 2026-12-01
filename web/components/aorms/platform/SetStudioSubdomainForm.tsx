@@ -13,7 +13,7 @@ import { setStudioSubdomain } from "../../../lib/actions/platform-studio";
  *
  * 2026-09-14, schema + reservation only — the note below is load-bearing,
  * not boilerplate: nothing makes `<slug>.aorms.in` actually resolve yet
- * (see docs/esti/ROADMAP.md's dated entry for what that needs).
+ * (see a removed design note (Git history)'s dated entry for what that needs).
  */
 export function SetStudioSubdomainForm({ studioId, currentSlug }: { studioId: string; currentSlug: string | null }) {
   const [slug, setSlug] = useState(currentSlug ?? "");

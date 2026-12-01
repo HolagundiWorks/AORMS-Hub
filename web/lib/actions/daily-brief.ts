@@ -4,7 +4,7 @@
  * ESTI's Daily Brief (2026-09-10) — replaces the free-text "Ask ESTI"
  * question box in the header with an auto-generated brief grounded only
  * in the studio's own real data. See lib/ai/phraser.ts's header comment
- * and docs/esti/DASHBOARD-AND-ESTI-PHRASER.md for the full pipeline:
+ * and a removed design note (Git history) for the full pipeline:
  * real Supabase queries (the retrieval) → a deterministic template (the
  * guaranteed-correct default) → an optional bounded Ollama rephrase
  * (reword only, never add facts) → PII redaction → display. The

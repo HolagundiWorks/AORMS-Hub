@@ -41,7 +41,7 @@ type StudioEmbed = { id: string; name: string; public_id: string } | null;
  * Studio-only (2026-09-10) — the Identity Portal is now explicitly for
  * architects & Studios; Company (material-supplier) membership moved to
  * its own page, app/(platform)/connectdex/page.tsx, under the ConnectDeX
- * Portal's own branding (see docs/esti/AORMS-PLATFORM-ARCHITECTURE.md §
+ * Portal's own branding (see docs/hub/PLATFORM-ARCHITECTURE.md §
  * Three portals). Before this date this page also showed Company
  * memberships in a second section — removed here, not merged, since a
  * material supplier has no reason to see (or be shown) Studio-branded

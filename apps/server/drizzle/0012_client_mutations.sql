@@ -100,9 +100,9 @@ CREATE TRIGGER client_mutation_receipt_immutable BEFORE UPDATE OR DELETE ON stud
 CREATE TRIGGER client_mutation_receipt_no_truncate BEFORE TRUNCATE ON studio.client_mutation_receipts FOR EACH STATEMENT EXECUTE FUNCTION studio.edit_receipt_immutable();
 --> statement-breakpoint
 DO $$ BEGIN
- IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='myna_runtime') THEN
-  REVOKE ALL ON studio.client_mutation_receipts FROM myna_runtime;
-  GRANT SELECT,INSERT ON studio.client_mutation_receipts TO myna_runtime;
-  GRANT EXECUTE ON FUNCTION studio.client_action_allowed(uuid,text),studio.mutate_company_client(text,uuid,jsonb,integer) TO myna_runtime;
+ IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='aorms_runtime') THEN
+  REVOKE ALL ON studio.client_mutation_receipts FROM aorms_runtime;
+  GRANT SELECT,INSERT ON studio.client_mutation_receipts TO aorms_runtime;
+  GRANT EXECUTE ON FUNCTION studio.client_action_allowed(uuid,text),studio.mutate_company_client(text,uuid,jsonb,integer) TO aorms_runtime;
  END IF;
 END $$;

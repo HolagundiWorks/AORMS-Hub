@@ -7,7 +7,7 @@ import { connect } from "./db/client.js";
 import { shippedMigrations } from "./health.js";
 import { checkRuntimeRole } from "./setup.js";
 
-const VERSION = process.env.MYNA_API_VERSION ?? "0.1.0";
+const VERSION = process.env.AORMS_API_VERSION ?? "0.1.0";
 
 let config;
 try {

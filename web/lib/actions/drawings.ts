@@ -65,7 +65,7 @@ export async function uploadDrawing(
 }
 
 /**
- * Phase 6 enqueue boundary (docs/esti/NEXTJS-MIGRATION-PHASE6-AUDIT.md) —
+ * Phase 6 enqueue boundary (a removed design note (Git history)) —
  * the "drawing" render target uses `issue_pdf_key`/`issue_pdf_status`, not
  * every other target's `pdf_key`/`pdf_status` (worker/esti_worker/jobs/
  * pdf.py's `_render_drawing_issue` special case, watermarked, requires a

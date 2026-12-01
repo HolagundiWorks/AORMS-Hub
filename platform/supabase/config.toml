@@ -1,13 +1,6 @@
-# AORMS Platform — central identity/licensing database. A separate local
-# Supabase CLI project from web/supabase/ (which stays single-tenant per
-# deployment; see docs/esti/AORMS-IDENTITY.md and this repo's CLAUDE.md §
-# Dev / verify loop). Every port below is web/supabase/config.toml's own
-# port +100, so both stacks can run at once on the same Podman host without
-# colliding. `[local_smtp]`/`[analytics]` are disabled (not needed here —
-# email_confirmations stays off, and there's no reporting need) to keep this
-# stack's container footprint smaller, per the operational note in the
-# AORMS Platform plan (this machine's Podman VM OOM'd once already at 12
-# containers + an Ollama pull).
+# AORMS Platform: the identity and licensing database (Supabase project aorms-platform), separate from web/supabase/
+# (see docs/hub/IDENTITY.md and docs/hub/PLATFORM-ARCHITECTURE.md). Every port below is web/supabase/config.toml's port +100, so
+# both local stacks can run at once. [local_smtp] and [analytics] are disabled to keep the local stack small.
 #
 # For detailed configuration reference documentation, visit:
 # https://supabase.com/docs/guides/local-development/cli/config

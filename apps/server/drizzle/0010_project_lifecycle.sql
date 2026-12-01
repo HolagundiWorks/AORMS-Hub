@@ -113,11 +113,11 @@ CREATE TRIGGER project_lifecycle_receipt_no_truncate BEFORE TRUNCATE ON studio.p
 FOR EACH STATEMENT EXECUTE FUNCTION studio.edit_receipt_immutable();
 --> statement-breakpoint
 DO $$ BEGIN
-  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='myna_runtime') THEN
-    REVOKE INSERT,DELETE ON studio.projects FROM myna_runtime;
-    REVOKE ALL ON studio.project_lifecycle_receipts FROM myna_runtime;
-    GRANT SELECT,INSERT ON studio.project_lifecycle_receipts TO myna_runtime;
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='aorms_runtime') THEN
+    REVOKE INSERT,DELETE ON studio.projects FROM aorms_runtime;
+    REVOKE ALL ON studio.project_lifecycle_receipts FROM aorms_runtime;
+    GRANT SELECT,INSERT ON studio.project_lifecycle_receipts TO aorms_runtime;
     GRANT EXECUTE ON FUNCTION studio.organization_permission(text),studio.project_delete_allowed(uuid),
-      studio.create_company_project(uuid,text,text,text),studio.delete_company_project(uuid,integer) TO myna_runtime;
+      studio.create_company_project(uuid,text,text,text),studio.delete_company_project(uuid,integer) TO aorms_runtime;
   END IF;
 END $$;

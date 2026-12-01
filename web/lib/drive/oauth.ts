@@ -1,8 +1,8 @@
 /**
  * Google Drive OAuth 2.0 — web-server flow, offline access (refresh
  * token), verified against Google's own docs (developers.google.com/
- * identity/protocols/oauth2/web-server), not guessed. See docs/esti/
- * AORMS-V2-DEVELOPER-GUIDELINES.md § 5-6: identity (Google sign-in via
+ * identity/protocols/oauth2/web-server), not guessed. See a removed design note
+ * (Git history) § 5-6: identity (Google sign-in via
  * Supabase Auth) stays a SEPARATE concern from this — this module is
  * Drive authorization only, requested as its own onboarding step.
  *

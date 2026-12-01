@@ -14,7 +14,7 @@
  * "Start Free", each carrying a `data-analytics-event` marker (spec §36)
  * so a future analytics vendor can wire real tracking without touching
  * markup again — no vendor is actually integrated yet (see
- * docs/esti/ROADMAP.md's dated entry).
+ * a removed design note (Git history)'s dated entry).
  */
 import Link from "next/link";
 import { Button } from "@carbon/react";

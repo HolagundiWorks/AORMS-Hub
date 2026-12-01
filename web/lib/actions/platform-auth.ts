@@ -2,7 +2,7 @@
 
 /**
  * AORMS Platform — sign-up / sign-in / sign-out and identity linking (split from platform.ts, 2026-10-06).
- * Original design notes: see the history of lib/actions/platform.ts and docs/esti/AORMS-IDENTITY.md.
+ * Original design notes: see the history of lib/actions/platform.ts and docs/hub/IDENTITY.md.
  */
 
 import { revalidatePath } from "next/cache";
@@ -16,7 +16,7 @@ import { resolvePortalHomeFromHost } from "../platform/subdomains";
 import { checkRateLimitShared, rateLimitIdentifier } from "../security/rate-limit";
 import { validatePassword } from "../security/password-policy";
 import { toSafeErrorMessage } from "../security/safe-error";
-import { bridgeIdentityToOfficeHub, bridgeOfficeHubToIdentity, resolveSignInDestination, signOutSafely } from "../auth/bridge";
+import { bridgeIdentityToHub, bridgeHubToIdentity, resolveSignInDestination, signOutSafely } from "../auth/bridge";
 import { roleHome } from "../auth/role-home";
 import { stampSessionStart, clearSessionStart } from "../supabase/session-cap";
 import type { PlatformActionState } from "./platform-types";
@@ -66,9 +66,9 @@ export async function platformSignUp(
  * redirects here now (app/(auth)/login/page.tsx) rather than running its
  * own separate page. Tries the Platform password first (the common
  * case), then falls back to an Office-Hub-only password (the
- * `bridgeOfficeHubToIdentity()` reverse bridge above) — symmetric to how
+ * `bridgeHubToIdentity()` reverse bridge above) — symmetric to how
  * the old `aorms.in/login` already fell back from AORMS-Hub to Platform
- * (auth.ts's `bridgeIdentityToOfficeHub()`). Whichever password matches,
+ * (auth.ts's `bridgeIdentityToHub()`). Whichever password matches,
  * the OTHER system's session is established too when there's a plausible
  * reason to (an existing or newly-bridged account), so one sign-in here
  * carries across both systems — that's the actual fix for "confusion
@@ -117,13 +117,13 @@ export async function platformSignIn(
       // doesn't need a second sign-in. Not fatal to this sign-in if it
       // fails: Platform access is real either way, AORMS-Hub is a bonus,
       // not a requirement.
-      const bridged = await bridgeIdentityToOfficeHub(email, account);
+      const bridged = await bridgeIdentityToHub(email, account);
       if (!("error" in bridged)) webUserId = bridged.webUserId;
     }
     // else: a real Platform session (Company Account or platform-staff-
     // only), but not a Studio/Identity account — no AORMS-Hub bridge
     // attempted, same "deliberately separate" reasoning
-    // bridgeIdentityToOfficeHub's own other caller already documents.
+    // bridgeIdentityToHub's own other caller already documents.
     // Falls through to destination resolution below with webUserId still
     // null, landing on this portal's own home.
   } else {
@@ -140,7 +140,7 @@ export async function platformSignIn(
     }
 
     webUserId = webAuth.user.id;
-    const bridged = await bridgeOfficeHubToIdentity(email, webUserId);
+    const bridged = await bridgeHubToIdentity(email, webUserId);
     if ("error" in bridged) return bridged;
     platformPublicId = bridged.platformPublicId;
   }
@@ -183,7 +183,7 @@ export async function platformSignIn(
 }
 
 /**
- * Google sign-in (docs/esti/AORMS-V2-DEVELOPER-GUIDELINES.md § 5) —
+ * Google sign-in (a removed design note (Git history) § 5) —
  * against aorms-platform's own Supabase Auth, not aorms-web's: the spec's
  * flow lands in "AORMS User" then "Create / Join Practice," which is the
  * Platform's job (Studio membership), not a single AORMS-Hub deployment's.
@@ -219,7 +219,7 @@ export async function platformSignOut(): Promise<void> {
   const webSupabase = await createWebClient();
 
   // B1 fix (2026-09-20 QA) — the unified login (platformSignIn() above,
-  // and auth.ts's bridgeIdentityToOfficeHub()) can establish an AORMS-Hub
+  // and auth.ts's bridgeIdentityToHub()) can establish an AORMS-Hub
   // (aorms-web) session alongside this Platform one from a single sign-in.
   // Clearing only the Platform cookie here left that second session fully
   // valid: identity/page.tsx's own "Office-Hub-link" fallback (see its

@@ -5,8 +5,8 @@
  * stay edge-safe: no Node-only APIs, plain string/env logic only), and by
  * every Server Component/Action/page that links across portals.
  *
- * See docs/esti/AORMS-PLATFORM-ARCHITECTURE.md § Three portals and
- * docs/esti/PLATFORM-SUBDOMAINS-DEPLOY.md for the full design/rollout.
+ * See docs/hub/PLATFORM-ARCHITECTURE.md § Three portals and
+ * docs/hub/PLATFORM-SUBDOMAINS.md for the full design/rollout.
  */
 
 export type PortalKey = "identity" | "connectdex" | "sysdex";

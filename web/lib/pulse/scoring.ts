@@ -1,7 +1,7 @@
 /**
  * ESTI Pulse — Modules 5 & 6, deterministic task priority + confidence
  * scoring (2026-09-12). Pure TypeScript, no LLM involved anywhere in
- * this file — matches docs/esti/ESTI-PULSE.md § 16's own stated tech
+ * this file — matches a removed design note (Git history) § 16's own stated tech
  * stack ("Scoring | Deterministic TypeScript... same pattern as
  * computeTaskPriority") and § "Core principle": deterministic systems
  * create business truth, LLMs only explain it. Every score this module

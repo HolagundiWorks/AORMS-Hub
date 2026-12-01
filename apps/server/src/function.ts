@@ -8,7 +8,7 @@ import { functionHandler } from "./function-handler.js";
 import { checkRuntimeRole } from "./setup.js";
 
 // Embedded from the shipped journal by scripts/build-function.mjs.
-declare const MYNA_FUNCTION_MIGRATIONS: number;
+declare const AORMS_FUNCTION_MIGRATIONS: number;
 let handler: Promise<(request: Request) => Promise<Response>> | undefined;
 
 async function initialize() {
@@ -26,8 +26,8 @@ async function initialize() {
       health: database.health,
       auth: createAuth(database.db, config),
       storage: createAttachmentStore(config),
-      expectedMigrations: MYNA_FUNCTION_MIGRATIONS,
-      version: process.env.MYNA_API_VERSION ?? "0.1.0",
+      expectedMigrations: AORMS_FUNCTION_MIGRATIONS,
+      version: process.env.AORMS_API_VERSION ?? "0.1.0",
     });
     await app.ready();
     return functionHandler(app);

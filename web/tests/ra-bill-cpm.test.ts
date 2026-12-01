@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { computeRaBill, raBillNumber } from "../lib/billing/ra-bill";
 import { computeCpm, dateForOffset } from "../lib/scheduling/cpm";
 
-describe("computeRaBill (AQC RunningBill)", () => {
+describe("computeRaBill (AORMS-Works RunningBill)", () => {
   it("adds GST and deducts retention/TDS/cess/advance from the invoice total", () => {
     const s = computeRaBill([{ description: "RCC", ratePaise: 1000, qty: 1000 }], {
       retentionPct: 5, gstPct: 18, tdsPct: 2, cessPct: 1, gstTdsPct: 0, advanceRecoveryPaise: 5_000_00, otherDeductionsPaise: 0,
@@ -17,7 +17,7 @@ describe("computeRaBill (AQC RunningBill)", () => {
   it("numbers bills per FY", () => expect(raBillNumber("AB", "2026-27", 7)).toBe("AB/RA/2026-27/007"));
 });
 
-describe("computeCpm (AQC ScheduleCalculator)", () => {
+describe("computeCpm (AORMS-Works ScheduleCalculator)", () => {
   it("finds the critical path and float", () => {
     const r = computeCpm([
       { id: "A", durationDays: 3, links: [] },

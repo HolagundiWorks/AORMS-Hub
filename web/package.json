@@ -1,8 +1,8 @@
 {
-  "name": "@esti/web",
+  "name": "@aorms/hub-web",
   "version": "0.0.0",
   "private": true,
-  "description": "AORMS — Next.js + Carbon + Supabase target stack (migration in progress). See docs/esti/NEXTJS-SUPABASE-MIGRATION.md.",
+  "description": "AORMS — Next.js + Carbon + Supabase target stack (migration in progress). See a removed design note (Git history).",
   "type": "module",
   "engines": {
     "node": ">=20.9.0"

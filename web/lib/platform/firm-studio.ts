@@ -51,7 +51,7 @@ export async function getFirmStudio(): Promise<FirmStudio | null> {
 
 /**
  * 2026-09-14 — real pricing restructure (see platform migration 0033 and
- * docs/esti/ROADMAP.md's dated entry): per-tier caps on Office-Hub-side
+ * a removed design note (Git history)'s dated entry): per-tier caps on Office-Hub-side
  * record counts. Replaces the old flat "FREE_TIER_RECORD_CAP = 3,
  * TRIAL-only" shape — the tier set grew from TRIAL/PRO/ENTERPRISE to
  * FREE/STUDIO/PROFESSIONAL/ENTERPRISE, and Studio/Professional now have

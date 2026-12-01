@@ -46,10 +46,10 @@ CREATE TRIGGER project_edit_receipt_no_truncate BEFORE TRUNCATE ON studio.projec
 FOR EACH STATEMENT EXECUTE FUNCTION studio.edit_receipt_immutable();
 --> statement-breakpoint
 DO $$ BEGIN
-  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='myna_runtime') THEN
-    REVOKE UPDATE ON studio.projects FROM myna_runtime;
-    GRANT UPDATE(name,code,status,version,updated_at) ON studio.projects TO myna_runtime;
-    REVOKE ALL ON studio.project_edit_receipts FROM myna_runtime;
-    GRANT SELECT,INSERT ON studio.project_edit_receipts TO myna_runtime;
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='aorms_runtime') THEN
+    REVOKE UPDATE ON studio.projects FROM aorms_runtime;
+    GRANT UPDATE(name,code,status,version,updated_at) ON studio.projects TO aorms_runtime;
+    REVOKE ALL ON studio.project_edit_receipts FROM aorms_runtime;
+    GRANT SELECT,INSERT ON studio.project_edit_receipts TO aorms_runtime;
   END IF;
 END $$;

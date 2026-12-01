@@ -4,7 +4,7 @@ import { ROOT_DOMAIN, PORTAL_HOME, isSharedPath, ownerOf, portalFromHost } from 
 
 /**
  * AORMS Platform subdomain routing (2026-09-10) — see
- * lib/platform/subdomains.ts and docs/esti/PLATFORM-SUBDOMAINS-DEPLOY.md.
+ * lib/platform/subdomains.ts and docs/hub/PLATFORM-SUBDOMAINS.md.
  * Runs before the existing session-refresh pass: a redirect here means
  * there's no point refreshing a session for a request we're about to
  * send elsewhere.
@@ -32,7 +32,7 @@ import { ROOT_DOMAIN, PORTAL_HOME, isSharedPath, ownerOf, portalFromHost } from 
  * real path, exactly as before this feature existed. The redirect logic
  * itself is unchanged and was verified via `curl -H "Host: ..."`
  * against this same dev server with this gate temporarily lifted — see
- * docs/esti/ROADMAP.md's dated entry for that account.
+ * a removed design note (Git history)'s dated entry for that account.
  */
 /**
  * 2026-09-14 — critical bug fix, found live in production (every one of

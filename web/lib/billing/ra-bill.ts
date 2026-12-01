@@ -1,5 +1,5 @@
 /**
- * Running-account (RA) bill statement — port of HolagundiWorks/AQC's `AccountsModels.cs` `RunningBill`.
+ * Running-account (RA) bill statement — port of AORMS-Works's `AccountsModels.cs` `RunningBill`.
  * Gross = Σ rate × qty; GST is added on top (tax invoice total); retention, TDS u/s 194C, labour cess and
  * GST-TDS are percentages of the gross (taxable value); advance recovery and other deductions are flat.
  * Net payable = invoice total − all deductions. Money is integer paise.
@@ -31,7 +31,7 @@ export type RaBillStatement = {
   netPaise: number;
 };
 
-/** AQC defaults: 5% retention; GST 18, TDS 2 (company), cess 1, GST-TDS 2 are typical new-bill seeds. */
+/** AORMS-Works defaults: 5% retention; GST 18, TDS 2 (company), cess 1, GST-TDS 2 are typical new-bill seeds. */
 export const DEFAULT_RA_TERMS: RaBillTerms = {
   retentionPct: 5,
   gstPct: 18,
@@ -74,7 +74,7 @@ export function computeRaBill(lines: RaBillLine[], t: RaBillTerms): RaBillStatem
   };
 }
 
-/** Financial-year RA number, AQC format `PREFIX/RA/FY/NNN` (FY like "2026-27"). */
+/** Financial-year RA number, AORMS-Works format `PREFIX/RA/FY/NNN` (FY like "2026-27"). */
 export function raBillNumber(prefix: string, fy: string, seq: number): string {
   return `${prefix}/RA/${fy}/${String(seq).padStart(3, "0")}`;
 }

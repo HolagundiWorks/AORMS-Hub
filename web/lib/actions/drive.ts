@@ -7,8 +7,7 @@ import { cookies } from "next/headers";
 import { buildAuthUrl, DRIVE_OAUTH_NONCE_COOKIE, encodeState } from "../drive/oauth";
 
 /**
- * Starts the Google Drive connection flow (docs/esti/AORMS-V2-DEVELOPER-
- * GUIDELINES.md § 6) — a deliberate second step after sign-in, never
+ * Starts the Google Drive connection flow (a removed design note (Git history) § 6) — a deliberate second step after sign-in, never
  * bundled into Google identity sign-in itself. Runs in the AORMS Platform
  * context (relocated 2026-09-20 from the AORMS-Hub, firm_id-keyed, per
  * explicit correction: connector config belongs on the identity platform,
