@@ -27,17 +27,8 @@ concurrent users (per §25 of the migration doc) — this is an internal
 office-management ERP, not a public-scale consumer app, so the deployment
 stays intentionally simple.
 
-**`web/` is not yet the live production site.** As of this date, aorms.in
-is still served by the old `frontend`/`backend` stack on the VPS (see
-CLAUDE.md § Launch status); `web/` is the in-progress replacement. This doc
-prepares `web/` to be deployable, which is a prerequisite for eventually
-cutting traffic over — it does not itself perform that cutover.
-
-**Stale-doc correction (2026-09-20):** this was true when written. `web/`
-became the live production site at aorms.in on 2026-09-09 (see `CLAUDE.md`'s
-own dated correction on this exact point). The rest of this doc's
-deployment mechanics may still be accurate/current — only this specific
-claim is stale.
+**Status (2026-12-01):** nothing is deployed for users. AORMS-Hub is in development and aorms.in serves no live site; this
+document is the reference for when `web/` is deployed.
 
 ## Required environment variables
 

@@ -17,7 +17,7 @@ they remain are the database migrations that were already applied to live projec
 
 | Path | What |
 |---|---|
-| `web/` | Next.js 16 + IBM Carbon + Supabase, deployed to Hostinger at aorms.in ([`docs/hub/DEPLOY-HOSTINGER.md`](docs/hub/DEPLOY-HOSTINGER.md)). Its own `package-lock.json`, ESLint and Vitest |
+| `web/` | Next.js 16 + IBM Carbon + Supabase; not live: the suite is in development (owner, 2026-12-01); deployment reference for later: [`docs/hub/DEPLOY-HOSTINGER.md`](docs/hub/DEPLOY-HOSTINGER.md). Its own `package-lock.json`, ESLint and Vitest |
 | `web/app/(app)` | The AORMS-Hub office app (Supabase project `aorms-web`, ref `aenacjqhmjlppmwodpar`, `ap-south-1`) |
 | `web/app/(platform)` | The platform portals Identity, ConnectDeX, SysDeX (Supabase project `aorms-platform`, ref `qbgbnhthchhbammzeebg`). Before adding anything here read [`docs/hub/PLATFORM-ARCHITECTURE.md`](docs/hub/PLATFORM-ARCHITECTURE.md) |
 | `web/app/api/works/v1` | The AORMS-Works connection: sign-in, sessions, project binding, row sync, versions, files, rate books (`lib/works/`, tables `works_*`, bucket `works`) |

@@ -15,7 +15,7 @@ The three AORMS Platform portals — **Identity** (`/identity`,
 (`/admin/*`) — now resolve at their own subdomains:
 `identity.aorms.in`, `connectdex.aorms.in`, `sysdex.aorms.in`. This is
 **routing-level** separation, not a new deployment: the exact same
-Next.js app/build already live at aorms.in on Hostinger now also answers
+Next.js app/build that serves aorms.in when deployed (not live yet, 2026-12-01) also answers
 these three hostnames, via `web/proxy.ts` reading the `Host` header
 (no DNS or Hostinger changes are needed for the *code* to be correct —
 only for the subdomains to actually resolve to it). See

@@ -6,9 +6,9 @@ on:
   pull_request:
 
 jobs:
-  # The live product (aorms.in) is `web/` — Next.js + Supabase. Hostinger builds it
-  # from `main`, so this job is the gate that stops a broken build reaching
-  # production. Make it a required status check on `main` (repo settings).
+  # AORMS-Hub is `web/` — Next.js + Supabase. It is not live yet (in development);
+  # when it is deployed, Hostinger builds it from `main`, so this job is the gate
+  # that stops a broken build being deployed. Make it a required status check on `main`.
   # Lint uses web/eslint.config.mjs (errors gate; warnings are the backlog).
   web:
     name: web (typecheck · lint · test · build)

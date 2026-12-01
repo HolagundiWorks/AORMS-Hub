@@ -27,7 +27,7 @@ The owner approved the plan with its recommendations, so the recommendation colu
 | # | Question | Why it matters | Answer (= recommendation) |
 |---|---|---|---|
 | Q-1 | One licence story: may AORMS `web/` (proprietary today) be relicensed AGPL-3.0-or-later + commercial, like the desktop hub and AORMS-Works? | AORMS Server would combine AGPL the desktop hub code with AORMS code | Yes (ADR-0012) |
-| Q-2 | Backend: AORMS Server on organisation-owned PostgreSQL with Better Auth, replacing the hosted Supabase projects? Are there **paying tenants or production data on aorms.in** that must be migrated, and on what timeline? | Largest change in the plan; decides Phase 4 | Yes, organisation-owned (ADR-0003); migrate tenants with an export/import |
+| Q-2 | Backend: AORMS Server on organisation-owned PostgreSQL with Better Auth, replacing the hosted Supabase projects? Are there **paying tenants or production data on aorms.in** that must be migrated, and on what timeline? | Largest change in the plan; decides Phase 4 | Yes, organisation-owned (ADR-0003). Owner, 2026-12-01: in development, no live site and no production tenants, so nothing to migrate |
 | Q-3 | Copyright holder: are "Human Centric Works, Hospet", "Holagundi Consulting Works", "Holgundi Consulting Works" one entity, and may AORMS-Mobile (© Viswabhiram Holagundi) be assigned to it? | Relicensing and a single NOTICE | Confirm one entity |
 | Q-4 | Retire the retired desktop hub after web parity, or keep a desktop Hub (offline office work)? | Phase 4 scope | Retire after parity (ADR-0011) |
 | Q-5 | AORMS-Mobile platforms: Android only (today), or iOS too? | Mobile architecture (Kotlin-native vs cross-platform) | Android first; decide iOS later |
