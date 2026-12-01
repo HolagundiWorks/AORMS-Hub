@@ -11,7 +11,7 @@ names the tests that were run in this session. Nothing here is taken from older 
 | AORMS-Hub | `AORMS-Hub` · `web/` | Next.js ^16.3.6, React ^19.2, IBM Carbon `@carbon/react` ^1.115, Supabase (`@supabase/supabase-js` ^2.115, `@supabase/ssr` ^0.12), zod 4, Vitest 5, TypeScript 5.9 | In development, not live (owner, 2026-12-01); Supabase projects `aorms-web` (office) and `aorms-platform` (identity, licensing, marketplace) |
 | AORMS Server | `AORMS-Hub` · `apps/server/` | Fastify ^5.12, Drizzle ^0.45, Better Auth 1.7.25, `pg` ^8.23, PostgreSQL (Neon), PGlite 0.5 for tests, TypeScript 6 | Not deployed for customers; AORMS-Mobile's company API; demo Neon branch |
 | AORMS-Works | `AORMS-Works` · `AORMS-Works/` | WinUI 3 (Windows App SDK 1.6), .NET 8 C# (33,441 lines in the app shell), C++ BBS engine (2,722 lines), Rust drafting engine (17 crates, ~155,000 lines, edition 2024, Rust 1.90), SQLite project file `.acly` | Windows; not released |
-| AORMS-Mobile | `AORMS-Mobile` | Kotlin 2.0.21, Jetpack Compose (BOM 2024.10.01), Room 2.6.1, Hilt 2.52, AGP 8.7.3, minSdk 26 / target 35, local HTTPS portal (Carbon web components) | Android; 1.2.0 in store preparation |
+| AORMS-Mobile | `AORMS-Mobile` | Kotlin 2.0.21, Jetpack Compose (BOM 2024.10.01), Room 2.6.1, Hilt 2.52, AGP 8.7.3, minSdk 26 / target 35, local HTTPS portal (Carbon web components) | Android; in development (1.2.0 not published) |
 | AORMS-UI | `AORMS-UI` | W3C design tokens + dependency-free Node generator (CSS, XAML, Compose); WinUI 3 library; brand generator (.NET, System.Drawing) | Library; tokens not yet adopted by the apps |
 | AORMS-AI | `AORMS-AI` | Python ≥3.11, pydantic, PyYAML, jsonschema; optional torch/transformers/peft/trl | Training and evaluation pipeline; no shipped model |
 
