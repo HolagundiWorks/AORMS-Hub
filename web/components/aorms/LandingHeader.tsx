@@ -88,9 +88,6 @@ export function LandingHeader() {
           <Link href="#roi" className="cds--type-body-01" style={{ color: "inherit", textDecoration: "none" }}>
             ROI
           </Link>
-          <Link href="#pricing" className="cds--type-body-01" style={{ color: "inherit", textDecoration: "none" }}>
-            Pricing
-          </Link>
           <Link href="/blog" className="cds--type-body-01" style={{ color: "inherit", textDecoration: "none" }}>
             Resources
           </Link>

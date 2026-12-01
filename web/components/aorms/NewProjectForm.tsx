@@ -89,7 +89,7 @@ export function NewProjectForm({ clients, onSuccess }: { clients: ClientOption[]
               can occasionally take 20-25s (createProjectRecord() is the
               only creation action, besides clients/contractors, that also
               round-trips to the separate aorms-platform project via
-              checkPlanCap()/getFirmStudio() — a plausible cold-start cost
+              server-side checks — a plausible cold-start cost
               tasks/invoices never pay, though not confirmed against live
               production timing). The disabled-button/"Creating…" pattern
               every other form in this app uses can read as a stall over a

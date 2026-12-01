@@ -1,6 +1,6 @@
 # Deferred decisions and questions for the owner
 
-Status: **open** until the owner answers. Each item says why it matters and gives a recommendation; nothing listed here is implemented until
+Status: D-1 to D-4 **answered 2026-12-01** (the recommendations); the rest open until the owner answers. Each item says why it matters and gives a recommendation; nothing listed here is implemented until
 it is answered.
 
 ## Deferred — Architecture Decision Pending
@@ -32,3 +32,12 @@ it is answered.
 | I-1 | AORMS-Identity database: shared PostgreSQL (separate schema and role) or its own | Separate schema and role in the same organisation-owned PostgreSQL to start; own database when a tenant needs it |
 | I-2 | Project scopes in Identity tokens or in AORMS Server | Roles in Identity; project assignments in AORMS Server |
 | I-3 | Platform portals after the removal | Identity profile moves to AORMS-Identity; SysDeX keeps only staff tools that remain; ConnectDeX per D-2 |
+
+## Answers (2026-12-01)
+
+| # | Answer |
+|---|---|
+| D-1 | Approved: AORMS-Identity as its own repository and service (ADR-0014 accepted). The owner creates `HolagundiWorks/AORMS-Identity` |
+| D-2 | Remove licensing and support; **keep ConnectDeX** and its onboarding-fee payments (ADR-0013 accepted) |
+| D-3 | The brief's rule: current names everywhere; compatibility readers for data users already hold; AORMS-Mobile keeps its application ID; AORMS Server keeps the earlier service value for one release |
+| D-4 | Engine and component names approved as in [ENGINE-REGISTRY](ENGINE-REGISTRY.md) |

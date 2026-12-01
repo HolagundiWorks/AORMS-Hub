@@ -5,7 +5,7 @@ import type { createServiceRoleClient } from "./service";
  * (the fast-path UX update) and app/api/razorpay/webhook/route.ts (the
  * durable source of truth) — marks a connectdex_payments row CAPTURED and
  * flips the target company's status to ACTIVE. Same "plain module, no
- * `use server`" reasoning as lib/platform/licence-payment.ts: this
+ * `use server`" reasoning as the other non-action payment helpers: this
  * function's first parameter is a Supabase client instance, not
  * serializable, and keeping it out of a "use server" file avoids any
  * ambiguity about Next's Server Actions bundling treating it as
@@ -22,7 +22,7 @@ export async function applyCapturedConnectDexPayment(
   const cx = platformService.schema("connectdex");
 
   // Claim, then activate; release the claim on failure so a retry can finish the job
-  // (same reasoning as lib/platform/licence-payment.ts, 2026-10-01 audit).
+  // (2026-10-01 audit).
   const { data: claimed, error: claimError } = await cx
     .from("connectdex_payments")
     .update({ status: "CAPTURED", razorpay_payment_id: payment.razorpay_payment_id, updated_at: new Date().toISOString() })

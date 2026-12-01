@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Column, Grid, Stack, Tag, Tile } from "@carbon/react";
 import { createServiceRoleClient as createPlatformServiceRoleClient } from "../../../../lib/platform/service";
-import { isIdentityVerified } from "../../../../lib/platform/identity-verified";
 import { getSignedFileUrl, getWorkHistory } from "../../../../lib/actions/account-profile";
 
 // Opt-in profiles are not search-indexed by default: the owner chose to share a link, not to be crawled.
@@ -11,9 +10,8 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 const HANDLE = /^AORMS-U-[A-Z0-9]+$/;
 
 /**
- * Public verified profile (roadmap P2). Renders only when the account (a) has a verified
- * AORMS Identity and (b) switched `public_profile` on — both re-checked every request, so
- * revoking either hides the page at once. Anything else is a plain 404 (no hint whether the
+ * Public profile (roadmap P2). Renders only when the account switched `public_profile` on —
+ * re-checked every request, so switching it off hides the page at once. Anything else is a plain 404 (no hint whether the
  * handle exists). Shows name, photo, COA number, qualifications, certificate titles/issuers
  * and Studio history; never files, contact details or internal ids. Print to PDF = CV.
  */
@@ -31,7 +29,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
     .select("nickname, degree, qualification, coa_number, additional_qualifications, photo_key, public_profile")
     .eq("account_id", account.id)
     .maybeSingle();
-  if (!details?.public_profile || !(await isIdentityVerified(account.id))) notFound();
+  if (!details?.public_profile) notFound();
 
   const [{ data: certs }, history, photoUrl] = await Promise.all([
     svc.from("account_certificates").select("id, title, issuer, issued_on").eq("account_id", account.id).order("issued_on", { ascending: false }),

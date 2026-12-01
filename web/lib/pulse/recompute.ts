@@ -2,7 +2,7 @@
  * ESTI Pulse — the recompute pass that ties Modules 1, 2, 5, and 6
  * together (2026-09-12). Plain module, no "use server" — its first
  * argument is a Supabase client instance (not serializable), same
- * reasoning as lib/platform/licence-payment.ts. Callable both from the
+ * reasoning as lib/platform/connectdex-payment.ts. Callable both from the
  * bearer-secured cron route (app/api/pulse/recompute/route.ts) and an
  * on-demand Server Action, so "wait 15 minutes to test" is never the
  * only way to see it work.

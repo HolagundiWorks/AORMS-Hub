@@ -12,9 +12,9 @@
  * → an admin manually verifies (adminVerifyConnectDexCompany) → the
  * company pays a flat Razorpay fee (createConnectDexOnboardingOrder +
  * confirmConnectDexPaymentClientSide, mirroring lib/actions/
- * platform-payments.ts's Studio licence flow almost exactly) → ACTIVE.
+ * the Razorpay checkout pattern) → ACTIVE.
  *
- * Same house style as platform.ts/company.ts/platform-payments.ts
+ * Same house style as platform.ts/company.ts
  * throughout: errors as {error}, revalidatePath before a successful
  * return.
  *
@@ -394,7 +394,7 @@ export async function createConnectDexOnboardingOrder(companyId: string): Promis
 
 /**
  * Fast-path UX only, same idempotency principle as
- * lib/actions/platform-payments.ts's confirmPaymentClientSide — the
+ * the earlier licence checkout's client-side confirmation — the
  * webhook (app/api/razorpay/webhook/route.ts) is the durable source of
  * truth; whichever of the two applies the update first wins.
  */

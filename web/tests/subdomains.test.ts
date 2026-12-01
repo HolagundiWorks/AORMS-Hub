@@ -15,9 +15,9 @@ describe("portal routing table", () => {
     expect(ownerOf("/identityfoo")).toBeNull();
     expect(ownerOf("/administrator")).toBeNull();
   });
-  it("shares login/signup/support", () => {
+  it("shares login and signup; support was removed", () => {
     expect(isSharedPath("/platform-login")).toBe(true);
-    expect(isSharedPath("/support")).toBe(true);
+    expect(isSharedPath("/support")).toBe(false);
     expect(isSharedPath("/pulse")).toBe(false);
   });
   it("resolves portals from the Host header, ignoring port", () => {

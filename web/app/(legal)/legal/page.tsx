@@ -13,7 +13,7 @@ const LAST_UPDATED = "September 14, 2026";
 /**
  * Terms of Service (2026-09-14, explicit direction: "add legal
  * section"). Reflects the account model actually described on the
- * landing page's own Pricing section (Basic identity / Pro subscription,
+ * product as it is (no in-app plans or subscriptions since 2026-12-01, ADR-0013;
  * Individual vs Studio accounts, no trial) rather than generic
  * boilerplate that would drift from what the product says elsewhere.
  * Standard section set for a B2B SaaS terms page; update LAST_UPDATED
@@ -40,23 +40,17 @@ export default function LegalTermsPage() {
       <Stack gap={6}>
         <Section title="1. Accounts">
           <p>
-            AORMS has two separate account types: an individual AORMS Identity (a person&apos;s own portable account) and a
-            Studio account (an architecture practice&apos;s own account). Each starts on Basic — the identity exists, with no
-            feature access — and gains full feature access, plus a verified checkmark, on Pro. An individual&apos;s Pro status
-            is granted by the Studio they work at, from that Studio&apos;s own paid plan; it is never purchased directly by an
-            individual.
+            AORMS has two kinds of account: an individual AORMS Identity (a person&apos;s own portable account) and a Studio
+            account (an architecture practice&apos;s own account). What a person can do in a Studio is decided by the role the
+            Studio gives them.
           </p>
         </Section>
 
-        <Section title="2. Subscriptions and billing">
+        <Section title="2. Licence and fees">
           <p>
-            A Studio account is billed for its own Pro or Enterprise subscription, at the rate shown on{" "}
-            <a href="/" className="cds--link">
-              aorms.in
-            </a>{" "}
-            at the time of purchase. There is no trial period — Basic is free and unlimited in time; upgrading to Pro or
-            Enterprise takes effect immediately and is billed annually in advance. Cancelling stops renewal but does not
-            refund the current period.
+            The AORMS software is open source under the GNU Affero General Public License v3.0 or later; a commercial licence is
+            available from {HUMAN_CENTRIC_WORKS.legalName} for uses the AGPL does not allow. AORMS does not sell in-app
+            subscriptions or plans. Any hosting or service fee is agreed in writing with {HUMAN_CENTRIC_WORKS.legalName}.
           </p>
         </Section>
 

@@ -3,12 +3,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Accordion, AccordionItem } from "@carbon/react";
 import { createClient } from "../lib/supabase/server";
-import { createServiceRoleClient as createPlatformServiceRoleClient } from "../lib/platform/service";
 import { roleHome } from "../lib/auth/role-home";
 import { listBlogPosts } from "../lib/blog";
 import { HeroCtas, FinalCtas } from "../components/aorms/LandingButtons";
 import { TodaysBriefingPanel } from "../components/aorms/TodaysBriefingPanel";
-import { PricingPlans, signupHref, talkHref, type PricingPlan } from "../components/aorms/landing/PricingPlans";
 import { PlanGlyph } from "../components/aorms/PlanGlyph";
 import { BigStat } from "../components/aorms/BigStat";
 import { PhaseStrip } from "../components/aorms/PhaseStrip";
@@ -24,7 +22,6 @@ import {
   CONNECTDEX,
   FAQ,
   HUMAN_CENTRIC_WORKS,
-  PRICING,
 } from "../lib/marketing-content";
 import {
   SPINE_CTA,
@@ -69,7 +66,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** One JSON-LD graph: Organization + WebSite + SoftwareApplication (with live INR prices) + FAQPage (the FAQ is on the page). */
+/** One JSON-LD graph: Organization + WebSite + SoftwareApplication + FAQPage (the FAQ is on the page). */
 function structuredData(offers: { name: string; price: number }[]) {
   return {
     "@context": "https://schema.org",
@@ -234,65 +231,8 @@ export default async function LandingPage() {
     redirect(roleHome(profile?.role) ?? "/login");
   }
 
-  const platformService = createPlatformServiceRoleClient();
-  const [{ data: planPricingRows }, latestPostsAll] = await Promise.all([
-    platformService.from("plan_pricing").select("plan, base_price_paise").in("plan", ["STUDIO", "PROFESSIONAL", "ENTERPRISE"]),
-    Promise.resolve(listBlogPosts()),
-  ]);
-  const latestPosts = latestPostsAll.slice(0, 3);
-  const livePrice = (plan: string) => planPricingRows?.find((p) => p.plan === plan)?.base_price_paise ?? 0;
-  const formatRupees = (paise: number) => `₹${(paise / 100).toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
-
-  const monthly = (plan: string) => formatRupees(livePrice(plan) / 12);
-  const yearly = (plan: string) => `${formatRupees(livePrice(plan))} a year, billed annually`;
-  const plans: PricingPlan[] = [
-    {
-      key: "FREE",
-      name: PRICING.free.name,
-      fit: "Try it on a real project",
-      price: "₹0",
-      suffix: "",
-      note: "Free, permanently",
-      features: ["1 team member, 2 active projects", "Pulse, fees, revisions and approvals", "Upgrade only when you outgrow it"],
-      cta: { label: "Start free", href: signupHref },
-    },
-    {
-      key: "STUDIO",
-      name: PRICING.studio.name,
-      fit: "Up to 10 people",
-      price: monthly("STUDIO"),
-      suffix: "/month",
-      note: yearly("STUDIO"),
-      features: ["10 active projects, unlimited clients", "Billing, GST workflows, client portal", "Team and workload, ESTI Lite"],
-      cta: { label: "Start with Studio", href: signupHref },
-      featured: true,
-    },
-    {
-      key: "PROFESSIONAL",
-      name: PRICING.professional.name,
-      fit: "Up to 25 people",
-      price: monthly("PROFESSIONAL"),
-      suffix: "/month",
-      note: yearly("PROFESSIONAL"),
-      features: ["Unlimited projects, everything in Studio", "Fee-leakage detection, advanced analytics", "Full ESTI, priority support, guided onboarding"],
-      cta: { label: "Start with Practice", href: signupHref },
-    },
-    {
-      key: "ENTERPRISE",
-      name: PRICING.enterprise.name,
-      fit: "25+ people",
-      price: `From ${formatRupees(livePrice("ENTERPRISE"))}`,
-      suffix: "/year",
-      note: "Priced to your practice",
-      features: ["Your own address, yourstudio.aorms.in", "Dedicated onboarding and support", "A dedicated database on request"],
-      cta: { label: "Talk to us", href: talkHref },
-    },
-  ];
-
-  const jsonLdOffers = [
-    { name: "Free", price: 0 },
-    ...(["STUDIO", "PROFESSIONAL"] as const).map((k) => ({ name: PRICING[k === "STUDIO" ? "studio" : "professional"].name, price: livePrice(k) / 100 })).filter((o) => o.price > 0),
-  ];
+  const latestPosts = listBlogPosts().slice(0, 3);
+  const jsonLdOffers = [{ name: "AORMS Suite (AGPL-3.0-or-later)", price: 0 }];
 
   const boards: Board[] = [
     {
@@ -525,9 +465,15 @@ export default async function LandingPage() {
           }
           side={
             <>
-              <Sub>Pricing</Sub>
-              <PricingPlans plans={plans} />
-              <p className="aorms-lp-plans__foot">Prices in INR · paid plans billed annually.</p>
+              <Sub>Licence</Sub>
+              <p className="cds--type-body-01">
+                Open source under the GNU AGPL v3 or later, with a commercial licence from Human Centric Works for those who need one.
+              </p>
+              <p className="cds--type-body-01">
+                <a className="cds--link" href={`mailto:${HUMAN_CENTRIC_WORKS.email}`}>
+                  Talk to us →
+                </a>
+              </p>
             </>
           }
         >

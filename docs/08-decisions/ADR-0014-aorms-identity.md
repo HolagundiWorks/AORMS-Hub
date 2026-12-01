@@ -1,6 +1,6 @@
 # ADR-0014: Identity in its own repository and service, AORMS-Identity
 
-Status: **Proposed 2026-12-01** (owner brief "Architecture Consolidation"; awaiting approval, DEFERRED-DECISIONS D-1, I-1 to I-3).
+Status: **Accepted 2026-12-01** (owner answer D-1; I-1 to I-3 open).
 When accepted it supersedes the part of [ADR-0003](ADR-0003-organisation-owned-backend.md) and [ADR-0005](ADR-0005-identity-and-permissions.md)
 that places identity inside AORMS Server · Index: [README.md](README.md)
 

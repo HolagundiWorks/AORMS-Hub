@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "../supabase/server";
 import { parseCsvFile } from "../import-export/csv";
-import { checkPlanCap, getFirmStudio, PLAN_CAPS } from "../platform/firm-studio";
 import { toSafeErrorMessage } from "../security/safe-error";
 
 export type ClientActionState = { error: string } | null;
@@ -99,25 +98,6 @@ export async function importClientsCsv(_prev: ImportClientsState, formData: Form
 
   const supabase = authClient;
 
-  // Plan cap (2026-09-14, real pricing restructure) — trims toInsert to
-  // however many slots remain rather than rejecting the whole file, so a
-  // hand-edited spreadsheet still imports what fits; anything past the
-  // cap is reported the same way an invalid row already is (skipped,
-  // with why). No cap at all when this deployment isn't linked to a
-  // studio, or the linked studio's plan has no client cap (only FREE
-  // does — see firm-studio.ts's PLAN_CAPS).
-  const studio = await getFirmStudio();
-  const clientCap = studio ? PLAN_CAPS[studio.plan]?.client : null;
-  if (studio && clientCap != null && toInsert.length > 0) {
-    const { count: existingCount } = await supabase.from("clients").select("id", { count: "exact", head: true });
-    const remaining = Math.max(0, clientCap - (existingCount ?? 0));
-    const overflow = toInsert.splice(remaining);
-    if (overflow.length > 0) {
-      const message = `${studio.name}'s current plan is limited to ${clientCap} clients — upgrade to Studio or Professional on the AORMS Platform to add more.`;
-      for (let i = 0; i < overflow.length; i++) skipped.push({ row: 0, message });
-    }
-  }
-
   if (toInsert.length === 0) return { imported: 0, skipped };
 
   const { data: inserted, error } = await supabase
@@ -176,12 +156,6 @@ export async function createClientRecord(
   if (!authProfile || !WRITE_TIER_ROLES.has(authProfile.role)) {
     return { error: "You don't have permission to add clients — contact a firm owner or partner." };
   }
-
-  // Free-tier studio cap (2026-09-14) — see lib/platform/firm-studio.ts;
-  // a no-op when this deployment isn't linked to a studio at all.
-  const { count: existingCount } = await supabase.from("clients").select("id", { count: "exact", head: true });
-  const capError = await checkPlanCap(existingCount ?? 0, "client");
-  if (capError) return capError;
 
   const { data: inserted, error } = await supabase
     .from("clients")

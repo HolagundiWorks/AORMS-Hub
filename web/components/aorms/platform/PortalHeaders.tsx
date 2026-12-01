@@ -21,7 +21,6 @@ export function IdentityPortalHeader() {
       homeHref="/identity"
       navItems={[
         { href: "/identity", label: "Identity" },
-        { href: "/licences", label: "Licences" },
       ]}
     />
   );
@@ -55,12 +54,8 @@ export function SysDexPortalHeader() {
         { href: "/admin/accounts", label: "Users", superAdminOnly: true },
         { href: "/admin/studios", label: "Studios", superAdminOnly: true },
         { href: "/admin/companies", label: "Companies", superAdminOnly: true },
-        { href: "/admin/licences", label: "Licences", superAdminOnly: true },
-        { href: "/admin/payments", label: "Payments", superAdminOnly: true },
-        { href: "/admin/pricing", label: "Pricing", superAdminOnly: true },
         { href: "/admin/connectdex", label: "ConnectDeX", superAdminOnly: true },
         { href: "/admin/ai-connectors", label: "AI Connectors", superAdminOnly: true },
-        { href: "/admin/helpdesk", label: "HelpDeX" },
         { href: "/admin/analytics", label: "Analytics", superAdminOnly: true },
         { href: "/admin/logs", label: "Logs", superAdminOnly: true },
       ]}

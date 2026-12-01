@@ -3,7 +3,6 @@ import { Column, Grid, Stack, Tag, Tile } from "@carbon/react";
 import { createClient as createPlatformClient } from "../../../../lib/platform/server";
 import { createServiceRoleClient as createPlatformServiceRoleClient } from "../../../../lib/platform/service";
 import { getSignedFileUrl, getWorkHistory } from "../../../../lib/actions/account-profile";
-import { isIdentityVerified } from "../../../../lib/platform/identity-verified";
 import { PublicProfileToggle } from "../../../../components/aorms/platform/PublicProfileToggle";
 import { AccountProfileForm } from "../../../../components/aorms/platform/AccountProfileForm";
 import { AccountPhotoUpload } from "../../../../components/aorms/platform/AccountPhotoUpload";
@@ -131,7 +130,7 @@ export default async function IdentityProfilePage() {
                 Public profile
               </h2>
               <Tile>
-                <PublicProfileToggle handle={account.public_id} enabled={profileDetails?.public_profile ?? false} verified={await isIdentityVerified(account.id)} />
+                <PublicProfileToggle handle={account.public_id} enabled={profileDetails?.public_profile ?? false} />
               </Tile>
             </div>
 

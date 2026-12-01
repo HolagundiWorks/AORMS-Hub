@@ -1,4 +1,4 @@
-import { Building, Certificate, Chat, CurrencyRupee, UserMultiple } from "@carbon/icons-react";
+import { Building, UserMultiple } from "@carbon/icons-react";
 import NextLink from "next/link";
 import { Column, Grid, Stack } from "@carbon/react";
 import { getCurrentPlatformSessionAccount, isSuperAdmin } from "../../../lib/platform/account";
@@ -33,62 +33,30 @@ export default async function AdminDashboardPage() {
   const platformService = createPlatformServiceRoleClient();
 
   if (!isSuperAdmin(account)) {
-    const { count: openTicketCount } = await platformService
-      .from("support_tickets")
-      .select("id", { count: "exact", head: true })
-      .in("status", ["OPEN", "IN_PROGRESS"]);
-
     return (
       <>
         <SysDexPortalHeader />
         <Grid>
           <Column sm={4} md={8} lg={16}>
-            <PageHeader title="Admin" result="A platform you can run from one page." description="SysDeX — support staff view." />
-            <div className="aorms-rail-kpis" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, 9rem)", gap: "1rem", marginBottom: "2rem" }}>
-              <KpiTile label="Open HelpDeX tickets" value={openTicketCount ?? 0} icon={Chat} />
-            </div>
-            <NextLink href="/admin/helpdesk" className="cds--type-body-01">
-              Go to HelpDeX →
-            </NextLink>
+            <PageHeader title="Admin" result="Nothing to administer here." description="SysDeX: the support helpdesk was removed (support is deferred); ask a super admin for access to the back office." />
           </Column>
         </Grid>
       </>
     );
   }
 
-  const [{ count: studioCount }, { count: accountCount }, { data: licences }, { data: recentPayments }, { data: recentActivity }] =
-    await Promise.all([
-      platformService.from("studios").select("id", { count: "exact", head: true }),
-      platformService.from("accounts").select("id", { count: "exact", head: true }),
-      platformService.from("licences").select("plan"),
-      platformService
-        .from("payments")
-        .select("id, plan, amount_paise, status, created_at, studios(name)")
-        .order("created_at", { ascending: false })
-        .limit(5),
-      platformService.from("platform_activity_log").select("id, event_type, created_at").order("created_at", { ascending: false }).limit(5),
-    ]);
-
-  // 2026-09-15 fix — this object was still keyed on the pre-2026-09-14
-  // plan names (TRIAL/PRO/ENTERPRISE), renamed to FREE/STUDIO/
-  // PROFESSIONAL/ENTERPRISE by platform migration 0033. Every real
-  // licence has been on the new names since that migration, so
-  // "Trial licences" always read 0, and "Paid licences" (PRO+ENTERPRISE)
-  // silently excluded every STUDIO and PROFESSIONAL licence — both
-  // Supabase clients here have no generated Database type, so `l.plan`
-  // is untyped `string` and neither tsc nor eslint could catch the
-  // stale key mismatch.
-  const planCounts = { FREE: 0, STUDIO: 0, PROFESSIONAL: 0, ENTERPRISE: 0 };
-  for (const l of licences ?? []) {
-    if (l.plan in planCounts) planCounts[l.plan as keyof typeof planCounts]++;
-  }
+  const [{ count: studioCount }, { count: accountCount }, { data: recentActivity }] = await Promise.all([
+    platformService.from("studios").select("id", { count: "exact", head: true }),
+    platformService.from("accounts").select("id", { count: "exact", head: true }),
+    platformService.from("platform_activity_log").select("id, event_type, created_at").order("created_at", { ascending: false }).limit(5),
+  ]);
 
   return (
     <>
       <SysDexPortalHeader />
       <Grid>
       <Column sm={4} md={8} lg={16}>
-        <PageHeader title="Admin" result="A platform you can run from one page." description="AORMS Platform back office — licences, payments, and activity across every studio." />
+        <PageHeader title="Admin" result="A platform you can run from one page." description="AORMS Platform back office — studios, accounts and activity." />
 
         <div className="aorms-rail-kpis"
           style={{
@@ -100,35 +68,9 @@ export default async function AdminDashboardPage() {
         >
           <KpiTile label="Studios" value={studioCount ?? 0} icon={Building} />
           <KpiTile label="Accounts" value={accountCount ?? 0} icon={UserMultiple} />
-          <KpiTile label="Free licences" value={planCounts.FREE} icon={Certificate} />
-          <KpiTile
-            label="Paid licences"
-            value={planCounts.STUDIO + planCounts.PROFESSIONAL + planCounts.ENTERPRISE}
-            icon={CurrencyRupee}
-          />
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(20rem, 1fr))", gap: "1.5rem" }}>
-          <Stack gap={3}>
-            <h2 className="cds--type-heading-02">Recent payments</h2>
-            {(recentPayments ?? []).length === 0 ? (
-              <p className="cds--type-body-01" style={{ color: "var(--cds-text-secondary)" }}>
-                No payments yet.
-              </p>
-            ) : (
-              (recentPayments ?? []).map((p) => {
-                const studio = (Array.isArray(p.studios) ? p.studios[0] : p.studios) as { name: string } | null;
-                return (
-                  <p key={p.id} className="cds--type-body-01">
-                    {studio?.name ?? "—"} · {p.plan} · ₹{(p.amount_paise / 100).toLocaleString("en-IN")} · {p.status}
-                  </p>
-                );
-              })
-            )}
-            <NextLink href="/admin/payments" className="cds--type-body-01">
-              View all payments →
-            </NextLink>
-          </Stack>
           <Stack gap={3}>
             <h2 className="cds--type-heading-02">Recent activity</h2>
             {(recentActivity ?? []).length === 0 ? (

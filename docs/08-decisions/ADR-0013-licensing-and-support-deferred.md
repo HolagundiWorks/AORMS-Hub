@@ -1,6 +1,6 @@
 # ADR-0013: Remove the software-licensing and support platforms; defer their replacement
 
-Status: **Proposed 2026-12-01** (owner brief "Architecture Consolidation"; awaiting approval of the scope, DEFERRED-DECISIONS D-2 and D-5) ·
+Status: **Accepted 2026-12-01** (owner answer D-1/D-2; dropping live tables still needs approval D-5) ·
 Index: [README.md](README.md)
 
 ## Context

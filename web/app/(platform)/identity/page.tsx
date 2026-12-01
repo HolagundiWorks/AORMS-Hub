@@ -8,34 +8,22 @@ import { CreateStudioForm } from "../../../components/aorms/platform/CreateStudi
 import { JoinStudioForm } from "../../../components/aorms/platform/JoinStudioForm";
 import { LeaveStudioButton } from "../../../components/aorms/platform/LeaveStudioButton";
 import { PlatformAuthCta } from "../../../components/aorms/platform/PlatformAuthCta";
-import { PurchaseIdentityButton } from "../../../components/aorms/platform/PurchaseIdentityButton";
 import { PageHeader } from "../../../components/aorms/PageHeader";
 import { IdentityPortalHeader } from "../../../components/aorms/platform/PortalHeaders";
 import { portalUrl } from "../../../lib/platform/subdomains";
 import { getFirmRoleForStudio } from "../../../lib/platform/firm-studio";
 import { ROLE_LABEL } from "../../../lib/auth/rank";
 
-// 2026-09-13: PRO is no longer free/automatic at 100 hours — see
-// migration 0018's header. It's now something a Studio grants to one of
-// its own members (capped at that Studio's paid Pro/Enterprise seat
-// count — migration 0019 renamed the single AORMS_FIRM tier into these
-// two). 100 hours now gates something else entirely: the one-time ₹199
-// "verified identity" purchase below (IDENTITY_VERIFICATION_HOURS_
-// REQUIRED in lib/actions/platform-payments.ts — kept as a separate
-// constant there since these two 100-hour thresholds are conceptually
-// unrelated even though the number happens to match).
-const HOURS_FOR_IDENTITY_VERIFICATION = 100;
-
 type StudioEmbed = { id: string; name: string; public_id: string } | null;
 
 /**
- * My AORMS Identity — the portable personal account (AORMS-U- handle,
- * usage hours, Basic/Pro level) and every Studio membership, sourced from
+ * My AORMS Identity — the portable personal account (AORMS-U- handle)
+ * and every Studio membership, sourced from
  * the separate AORMS Platform Supabase project (see lib/platform/*). Lives
  * under the (platform) route group — its own portal, genuinely separate
  * from the AORMS-Hub: no AppShell/SideNav, not linked from the Office
  * Hub's nav at all, reached only by its own direct URL (moved here from
- * (app)/identity/ on explicit request — see the AORMS Identity/Licence
+ * (app)/identity/ on explicit request — see the AORMS Identity
  * portal split plan).
  *
  * Studio-only (2026-09-10) — the Identity Portal is now explicitly for
@@ -181,7 +169,7 @@ export default async function IdentityPage() {
               title="AORMS Identity" result="One identity, portable across every studio."
               description={
                 <>
-                  A portable personal identity — your own AORMS-U- handle, usage hours, and level, independent of any
+                  A portable personal identity — your own AORMS-U- handle, independent of any
                   one studio. {isStaleLink ? "Linked handle no longer resolves." : "Not linked to this login yet."}
                 </>
               }
@@ -239,24 +227,6 @@ export default async function IdentityPage() {
     ),
   );
 
-  const { data: identityLicence } = await platformService
-    .from("identity_licences")
-    .select("plan")
-    .eq("account_id", account.id)
-    .maybeSingle();
-  const { data: identityPricingRow } = await platformService
-    .from("plan_pricing")
-    .select("base_price_paise")
-    .eq("plan", "AORMS_IDENTITY")
-    .maybeSingle();
-  const identityBasePricePaise = identityPricingRow?.base_price_paise ?? 0;
-  // Permanent once purchased — no expiry to check anymore (see migration
-  // 0018's header: this was an annually-renewing plan before, corrected
-  // to a one-time fee).
-  const identityVerified = identityLicence?.plan === "AORMS_IDENTITY";
-
-  const hours = account.total_active_seconds / 3600;
-
   return (
     <>
       <IdentityPortalHeader />
@@ -277,38 +247,8 @@ export default async function IdentityPage() {
               <Stack gap={4}>
                 <Stack gap={2} orientation="horizontal">
                   <h2 className="cds--type-heading-02">{account.public_id}</h2>
-                  <Tag type={account.level === "PRO" ? "green" : "cool-gray"} size="md">
-                    {account.level}
-                  </Tag>
                 </Stack>
                 <p className="cds--type-body-01">{account.full_name}</p>
-                <p className="cds--type-body-01" style={{ color: "var(--cds-text-secondary)" }}>
-                  {hours.toFixed(1)}h logged
-                  {account.level === "BASIC"
-                    ? " — PRO is granted by a studio you belong to (from its own paid seats), not automatic."
-                    : ""}
-                </p>
-              </Stack>
-            </Tile>
-
-            <Tile>
-              <Stack gap={4}>
-                <Stack gap={2} orientation="horizontal" style={{ alignItems: "center" }}>
-                  <h2 className="cds--type-heading-02">AORMS Identity — verified</h2>
-                  <Tag type={identityVerified ? "purple" : "gray"} size="md">
-                    {identityVerified ? "Verified" : "Unverified"}
-                  </Tag>
-                </Stack>
-                <p className="cds--type-body-01" style={{ color: "var(--cds-text-secondary)" }}>
-                  {identityVerified
-                    ? "One-time verification purchased — permanent, nothing more to pay, ever."
-                    : hours >= HOURS_FOR_IDENTITY_VERIFICATION
-                      ? "You've logged enough hours — a one-time payment permanently verifies your AORMS identity."
-                      : `Available once you've logged ${HOURS_FOR_IDENTITY_VERIFICATION} hours — ${hours.toFixed(1)}h so far (${Math.max(0, HOURS_FOR_IDENTITY_VERIFICATION - hours).toFixed(1)}h to go). Free until then, and your handle (${account.public_id}) already works either way.`}
-                </p>
-                {!identityVerified && (
-                  <PurchaseIdentityButton basePricePaise={identityBasePricePaise} eligible={hours >= HOURS_FOR_IDENTITY_VERIFICATION} />
-                )}
               </Stack>
             </Tile>
 

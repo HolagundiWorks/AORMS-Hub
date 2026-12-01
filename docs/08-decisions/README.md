@@ -17,8 +17,8 @@ Every architectural decision is an ADR in this folder: context, decision, altern
 | [0010](ADR-0010-naming-and-file-types.md) | Official names; `.acly` kept; the desktop hub company file retired with it | Accepted |
 | [0011](ADR-0011-desktop-hub-retirement.md) | the retired desktop hub retired after web parity | Accepted |
 | [0012](ADR-0012-licensing.md) | Licences kept until decided; a proposal for one licence story | Accepted |
-| [0013](ADR-0013-licensing-and-support-deferred.md) | Licensing and support platforms removed; replacement deferred | **Proposed** |
-| [0014](ADR-0014-aorms-identity.md) | Identity in its own repository and service, AORMS-Identity | **Proposed** |
+| [0013](ADR-0013-licensing-and-support-deferred.md) | Licensing and support platforms removed; replacement deferred | Accepted |
+| [0014](ADR-0014-aorms-identity.md) | Identity in its own repository and service, AORMS-Identity | Accepted |
 
 ## Questions and the owner's answers (2026-12-01)
 

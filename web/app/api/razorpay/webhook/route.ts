@@ -2,20 +2,13 @@ import { NextResponse } from "next/server";
 import { reportError } from "../../../../lib/observability";
 import { verifyWebhookSignature } from "../../../../lib/platform/razorpay";
 import { createServiceRoleClient } from "../../../../lib/platform/service";
-import { applyCapturedPayment } from "../../../../lib/platform/licence-payment";
 import { applyCapturedConnectDexPayment } from "../../../../lib/platform/connectdex-payment";
-import { applyCapturedIdentityPayment } from "../../../../lib/platform/identity-payment";
 
 /**
- * Razorpay webhook — the durable source of truth for both licence
- * payments (Studio) and ConnectDeX Partners onboarding fees (Company),
- * per lib/actions/platform-payments.ts's and lib/actions/connectdex.ts's
- * own header comments. Configure this URL
- * (https://aorms.in/api/razorpay/webhook) in Razorpay's dashboard under
- * Settings → Webhooks, select at minimum `payment.captured` and
- * `payment.failed`, and set RAZORPAY_WEBHOOK_SECRET to the secret Razorpay
- * generates for that specific webhook (a different secret from
- * RAZORPAY_KEY_SECRET — see web/.env.example).
+ * Razorpay webhook — the durable source of truth for ConnectDeX Partners onboarding fees (Company), per lib/actions/connectdex.ts's
+ * header comment. Software licences and their payments were removed from the suite (ADR-0013). Configure this URL
+ * (https://aorms.in/api/razorpay/webhook) in Razorpay's dashboard under Settings → Webhooks, select at minimum `payment.captured` and
+ * `payment.failed`, and set RAZORPAY_WEBHOOK_SECRET to that webhook's secret (a different secret from RAZORPAY_KEY_SECRET).
  *
  * No Supabase Auth session involved at all — server-to-server, same shape
  * as app/api/calendar/[token]/route.ts's own "the token/signature IS the
@@ -28,14 +21,6 @@ import { applyCapturedIdentityPayment } from "../../../../lib/platform/identity-
  * (key order, whitespace) and would make a genuine request's signature
  * fail to verify.
  *
- * One Razorpay order id can only ever belong to one of `payments` /
- * `connectdex_payments` / `identity_payments` (each order is created
- * against exactly one of the three tables, in
- * lib/actions/platform-payments.ts's createLicenceOrder/
- * createIdentityOrder or lib/actions/connectdex.ts's
- * createConnectDexOnboardingOrder respectively) — this handler checks
- * `payments` first, then `connectdex_payments`, then `identity_payments`,
- * rather than assuming which one a given order belongs to.
  */
 export async function POST(request: Request) {
   const rawBody = await request.text();
@@ -92,62 +77,22 @@ export async function POST(request: Request) {
   try {
     if (event.event === "payment.captured" && orderId && paymentId) {
       const platformService = createServiceRoleClient();
-      const { data: licenceRow } = await platformService
-        .from("payments")
-        .select("id, studio_id, plan, seats, status")
+      const { data: connectDexRow } = await platformService
+        .schema("connectdex")
+        .from("connectdex_payments")
+        .select("id, company_id, status")
         .eq("razorpay_order_id", orderId)
         .maybeSingle();
-
-      // Idempotent against confirmPaymentClientSide's own fast path — if
-      // that already applied this payment, skip re-applying it (would
-      // otherwise double-extend expires_at).
-      if (licenceRow) {
-        if (licenceRow.status !== "CAPTURED") {
-          await applyCapturedPayment(platformService, { ...licenceRow, razorpay_payment_id: paymentId });
-        }
-      } else {
-        const { data: connectDexRow } = await platformService
-          .schema("connectdex")
-          .from("connectdex_payments")
-          .select("id, company_id, status")
-          .eq("razorpay_order_id", orderId)
-          .maybeSingle();
-        if (connectDexRow) {
-          if (connectDexRow.status !== "CAPTURED") {
-            await applyCapturedConnectDexPayment(platformService, { ...connectDexRow, razorpay_payment_id: paymentId });
-          }
-        } else {
-          const { data: identityRow } = await platformService
-            .from("identity_payments")
-            .select("id, account_id, status")
-            .eq("razorpay_order_id", orderId)
-            .maybeSingle();
-          if (identityRow && identityRow.status !== "CAPTURED") {
-            await applyCapturedIdentityPayment(platformService, { ...identityRow, razorpay_payment_id: paymentId });
-          }
-        }
+      // Idempotent against the client-side confirmation's fast path: a payment already applied is not applied again.
+      if (connectDexRow && connectDexRow.status !== "CAPTURED") {
+        await applyCapturedConnectDexPayment(platformService, { ...connectDexRow, razorpay_payment_id: paymentId });
       }
     } else if (event.event === "payment.failed" && orderId) {
-      const platformService = createServiceRoleClient();
-      const { data: failedLicenceRows } = await platformService
-        .from("payments")
+      await createServiceRoleClient()
+        .schema("connectdex")
+        .from("connectdex_payments")
         .update({ status: "FAILED", updated_at: new Date().toISOString() })
-        .eq("razorpay_order_id", orderId)
-        .select("id");
-      if (!failedLicenceRows || failedLicenceRows.length === 0) {
-        const { data: failedConnectDexRows } = await platformService
-          .schema("connectdex")
-          .from("connectdex_payments")
-          .update({ status: "FAILED", updated_at: new Date().toISOString() })
-          .eq("razorpay_order_id", orderId)
-          .select("id");
-        if (!failedConnectDexRows || failedConnectDexRows.length === 0) {
-          await platformService
-            .from("identity_payments")
-            .update({ status: "FAILED", updated_at: new Date().toISOString() })
-            .eq("razorpay_order_id", orderId);
-        }
-      }
+        .eq("razorpay_order_id", orderId);
     }
   } catch (e) {
     if (dedupKey) await createServiceRoleClient().from("razorpay_webhook_events").delete().eq("dedup_key", dedupKey);

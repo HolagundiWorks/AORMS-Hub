@@ -15,7 +15,7 @@ const out = (k, v) => console.log(k.padEnd(34), typeof v === "string" ? v : JSON
 
 const owner = await login("aditi.rao@aorms.in");
 const s1 = await call(owner, "/session", { method: "POST", body: { clientLabel: "AORMS-Works e2e (A)" } });
-out("owner start session", { status: s1.status, studio: s1.j.studio, caps: s1.j.capabilities, ent: s1.j.entitlement });
+out("owner start session", { status: s1.status, studio: s1.j.studio, caps: s1.j.capabilities, ent: null });
 const sess = s1.j.sessionId;
 out("owner GET session", (await call(owner, "/session", { session: sess })).status);
 out("no session header", (await call(owner, "/projects")).status + " " + (await call(owner, "/projects")).j.error?.code);

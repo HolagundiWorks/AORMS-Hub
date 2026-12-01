@@ -10,9 +10,8 @@ const inr = (paise: number) => `₹${Math.round(paise / 100).toLocaleString("en-
 
 /**
  * SysDeX analytics (2026-10-01, roadmap P2). Everything here is a count or sum of
- * rows that exist — no modelled MRR/churn (licences are one-time annual orders, so
- * "revenue" means captured payments, not a recurring figure). Month buckets are
- * UTC and cover the last 12 months.
+ * rows that exist. Revenue means captured ConnectDeX onboarding fees (software licences were removed,
+ * ADR-0013). Month buckets are UTC and cover the last 12 months.
  */
 export default async function AdminAnalyticsPage() {
   const account = await getCurrentPlatformSessionAccount();
@@ -42,27 +41,21 @@ export default async function AdminAnalyticsPage() {
   const a = data as Analytics;
   const { studios, accounts, quotes } = a;
   const toRows = (t: Tally): [string, number][] => t.map((r) => [r.k, Number(r.n)]);
-  const planMix = toRows(a.plan_mix);
   const appFunnel = toRows(a.app_funnel);
   const companyStatus = toRows(a.company_status);
   const tierMix = toRows(a.tier_mix);
 
-  // Revenue by month (captured payments across Studio licences, Identity and ConnectDeX fees).
+  // Revenue by month: captured ConnectDeX fees only.
   const months: string[] = [];
   for (let i = 0; i < 12; i++) {
     const d = new Date(Date.UTC(since.getUTCFullYear(), since.getUTCMonth() + i, 1));
     months.push(d.toISOString().slice(0, 7));
   }
-  const rev = new Map(months.map((m) => [m, { licence: 0, identity: 0, connectdex: 0 }]));
+  const rev = new Map(months.map((m) => [m, 0]));
   for (const r of a.revenue) {
-    const bucket = rev.get(r.m);
-    if (bucket) bucket[r.src] += Number(r.paise);
+    if (r.src === "connectdex" && rev.has(r.m)) rev.set(r.m, (rev.get(r.m) ?? 0) + Number(r.paise));
   }
-  const total12 = [...rev.values()].reduce((s, b) => s + b.licence + b.identity + b.connectdex, 0);
-
-  const age = { "< 1 day": a.ticket_age.lt1, "1–3 days": a.ticket_age.d1_3, "3–7 days": a.ticket_age.d3_7, "> 7 days": a.ticket_age.gt7 };
-
-  const paidLicences = planMix.filter(([plan]) => plan !== "FREE").reduce((n, [, c]) => n + c, 0);
+  const total12 = [...rev.values()].reduce((s, v) => s + v, 0);
   const simple = (rows: [string, number][], label: string) => (
     <Table aria-label={label} className="aorms-table-spaced" size="sm">
       <TableHead>
@@ -92,11 +85,10 @@ export default async function AdminAnalyticsPage() {
       <SysDexPortalHeader />
       <Grid>
         <Column sm={4} md={8} lg={16}>
-          <PageHeader title="Analytics" result="The platform's health in numbers." description="Counts and sums of real rows — captured payments for revenue (no modelled MRR or churn). Last 12 months, UTC." />
+          <PageHeader title="Analytics" result="The platform's health in numbers." description="Counts and sums of real rows — captured ConnectDeX fees for revenue. Last 12 months, UTC." />
           <div className="aorms-bigstat-row">
             <BigStat value={studios} label="Studios" />
             <BigStat value={accounts} label="Accounts" />
-            <BigStat value={paidLicences} label="Paid licences" />
             <BigStat value={inr(total12)} label="Captured, 12 months" />
             <BigStat value={quotes} label="Quote requests" />
           </div>
@@ -108,30 +100,20 @@ export default async function AdminAnalyticsPage() {
             <TableHead>
               <TableRow>
                 <TableHeader>Month</TableHeader>
-                <TableHeader>Studio licences</TableHeader>
-                <TableHeader>Identity</TableHeader>
-                <TableHeader>ConnectDeX</TableHeader>
-                <TableHeader>Total</TableHeader>
+                <TableHeader>ConnectDeX fees</TableHeader>
               </TableRow>
             </TableHead>
             <TableBody>
-              {[...rev.entries()].reverse().map(([m, b]) => (
+              {[...rev.entries()].reverse().map(([m, v]) => (
                 <TableRow key={m}>
                   <TableCell>{m}</TableCell>
-                  <TableCell>{inr(b.licence)}</TableCell>
-                  <TableCell>{inr(b.identity)}</TableCell>
-                  <TableCell>{inr(b.connectdex)}</TableCell>
-                  <TableCell>{inr(b.licence + b.identity + b.connectdex)}</TableCell>
+                  <TableCell>{inr(v)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
 
           <Grid narrow style={{ marginTop: "2rem", paddingInline: 0 }}>
-            <Column sm={4} md={4} lg={4}>
-              <h2 className="cds--type-heading-02">Licence plan mix</h2>
-              {simple(planMix, "Plan")}
-            </Column>
             <Column sm={4} md={4} lg={4}>
               <h2 className="cds--type-heading-02">ConnectDeX applications</h2>
               {simple(appFunnel, "Status")}
@@ -143,10 +125,6 @@ export default async function AdminAnalyticsPage() {
                 Companies by tier
               </h2>
               {simple(tierMix, "Tier")}
-            </Column>
-            <Column sm={4} md={4} lg={4}>
-              <h2 className="cds--type-heading-02">Open ticket age</h2>
-              {simple(Object.entries(age), "Age")}
             </Column>
           </Grid>
         </Column>

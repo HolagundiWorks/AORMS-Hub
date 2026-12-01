@@ -26,7 +26,7 @@ describe("admin Server Actions are gated", () => {
     }
   }
   it("finds the admin actions (guards against the regex silently matching nothing)", () => {
-    expect(found.length).toBeGreaterThanOrEqual(10);
+    expect(found.length).toBeGreaterThanOrEqual(9);
   });
   for (const a of found) {
     it(`${a.file}: ${a.name} calls an admin gate`, () => {

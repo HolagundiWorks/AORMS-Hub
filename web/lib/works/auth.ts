@@ -1,14 +1,13 @@
 /**
  * Auth for /api/works/v1. The AORMS-Works desktop client signs in to the AORMS-Hub (Supabase Auth) and sends the access token as a
  * bearer, exactly like the mobile app (lib/supabase/bearer.ts) — so every read and write runs as that user under RLS and
- * AORMS-Works never holds a service-role key. Order: token -> user -> firm -> entitlement (D4/D7) -> single active session (D8).
+ * AORMS-Works never holds a service-role key. Order: token -> user -> firm and staff role -> single active session (D8). There is no licence check (ADR-0013).
  */
 import { NextResponse } from "next/server";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { bearerTokenFrom, createBearerClient } from "../supabase/bearer";
-import { resolveEntitlement, type Entitlement } from "./entitlement";
 
-export type WorksContext = { supabase: SupabaseClient; user: User; firmId: string; role: string; entitlement: Entitlement; sessionId: string | null };
+export type WorksContext = { supabase: SupabaseClient; user: User; firmId: string; role: string; sessionId: string | null };
 
 export const err = (status: number, code: string, message: string, extra: Record<string, unknown> = {}) =>
   NextResponse.json({ error: { code, message, ...extra } }, { status });
@@ -26,16 +25,13 @@ export async function authenticateWorks(request: Request, opts: { requireSession
     return err(403, "role_not_allowed", "Portal accounts can't use AORMS-Works.");
   }
 
-  const entitlement = await resolveEntitlement(supabase, profile.firm_id);
-  if (!entitlement.connected) return err(403, "not_connected", "Connected mode isn't available for this studio.", { reason: entitlement.reason, plan: entitlement.plan });
-
   let sessionId: string | null = null;
   if (opts.requireSession) {
     sessionId = request.headers.get("x-works-session");
     const ok = sessionId ? (await supabase.rpc("works_touch_session", { p_session: sessionId })).data === true : false;
     if (!ok) return err(409, "session_replaced", "You signed in to AORMS-Works on another computer. Sign in here to continue.");
   }
-  return { supabase, user, firmId: profile.firm_id, role: profile.role, entitlement, sessionId };
+  return { supabase, user, firmId: profile.firm_id, role: profile.role, sessionId };
 }
 
 export const isCtx = (v: WorksContext | NextResponse): v is WorksContext => !(v instanceof NextResponse);

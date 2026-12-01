@@ -8,10 +8,9 @@ import { Menu, Close } from "@carbon/icons-react";
 // rebuild, spec §3's nav set).
 const NAV_LINKS = [
   { href: "#pulse", label: "Product" },
-  { href: "#pricing", label: "Solutions" },
+  { href: "#system", label: "Solutions" },
   { href: "#pulse", label: "How It Works" },
   { href: "#roi", label: "ROI" },
-  { href: "#pricing", label: "Pricing" },
   { href: "/blog", label: "Resources" },
   { href: "/login", label: "Sign in" },
   { href: "#live-demo", label: "Explore Demo →" },

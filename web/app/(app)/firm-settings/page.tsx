@@ -125,21 +125,18 @@ export default async function FirmSettingsPage() {
           <FirmSettingsForm key={JSON.stringify(firm)} firm={firm} canEdit={canEditFirm} />
         )}
 
-        {/* AORMS Platform Studio link (2026-09-14) — which Studio this
-            deployment belongs to, gating the free-tier client/contractor
-            caps (lib/platform/firm-studio.ts). Same OWNER/PARTNER gate as
+        {/* AORMS Platform Studio link — which Studio this firm belongs to (lib/platform/firm-studio.ts). Same OWNER/PARTNER gate as
             the rest of this page. */}
         <div style={{ marginTop: "3rem" }}>
           <h2 className="cds--type-heading-02" style={{ marginBottom: "0.5rem" }}>
             AORMS Platform Studio
           </h2>
           <p className="cds--type-body-01" style={{ marginBottom: "1rem", color: "var(--cds-text-secondary)" }}>
-            Links this deployment to one Studio on the AORMS Platform — a free-tier Studio caps this firm at 3
-            clients and 3 contractors; Pro/Enterprise removes the cap.
+            Links this firm to one Studio on the AORMS Platform, so the Studio's members can reach it.
           </p>
           {firmStudio ? (
             <p className="cds--type-body-01">
-              Linked to <strong>{firmStudio.name}</strong> ({firmStudio.public_id}) — {firmStudio.plan} plan.
+              Linked to <strong>{firmStudio.name}</strong> ({firmStudio.public_id}).
             </p>
           ) : canEditFirm ? (
             <LinkFirmStudioForm />

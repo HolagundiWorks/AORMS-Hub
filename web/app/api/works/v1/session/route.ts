@@ -6,15 +6,14 @@ const CAPS = ["write", "fees:manage", "cost:approve"] as const;
 
 async function describe(ctx: Exclude<Awaited<ReturnType<typeof authenticateWorks>>, Response>, sessionId: string | null) {
   const caps = await Promise.all(CAPS.map(async (c) => [c, (await ctx.supabase.rpc("has_capability", { cap: c })).data === true] as const));
-  const { data: firm } = await ctx.supabase.from("firms").select("id, company_name").eq("id", ctx.firmId).maybeSingle();
+  const { data: firm } = await ctx.supabase.from("firms").select("id, company_name, platform_studio_public_id").eq("id", ctx.firmId).maybeSingle();
   return {
     contract: WORKS_CONTRACT_VERSION,
     sessionId,
     account: { id: ctx.user.id, email: ctx.user.email ?? null },
-    studio: { firmId: ctx.firmId, name: firm?.company_name ?? "", publicId: ctx.entitlement.studioPublicId },
+    studio: { firmId: ctx.firmId, name: firm?.company_name ?? "", publicId: firm?.platform_studio_public_id ?? null },
     role: ctx.role,
     capabilities: Object.fromEntries(caps),
-    entitlement: { connected: ctx.entitlement.connected, plan: ctx.entitlement.plan, expiresAt: ctx.entitlement.expiresAt },
   };
 }
 

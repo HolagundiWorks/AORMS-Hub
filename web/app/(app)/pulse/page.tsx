@@ -58,7 +58,6 @@ import {
   getReadyToBill,
   getUnbilledRevisions,
 } from "../../../lib/dashboard/queries";
-import { getFirmStudio } from "../../../lib/platform/firm-studio";
 
 /**
  * Pulse — the AORMS home/dashboard (2026-09-14 remediation, per the
@@ -208,7 +207,6 @@ export default async function PulsePage() {
     lowConfidenceCount,
     projectsAtRiskCount,
     unbilledRevisions,
-    firmStudio,
   ] = await Promise.all([
     supabase.from("clients").select("id", { count: "exact", head: true }),
     supabase.from("project_offices").select("id", { count: "exact", head: true }),
@@ -261,15 +259,12 @@ export default async function PulsePage() {
     getLowConfidenceTasksCount(supabase),
     getProjectsAtRiskCount(supabase, today),
     getUnbilledRevisions(supabase),
-    getFirmStudio(),
   ]);
 
   const { data: profile } = user ? await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle() : { data: null };
   const showFinancials = hasRank(profile?.role, 80);
-  // Fee-leakage detection (2026-09-15) — Professional-plan feature per
-  // pricing copy; no studio linked at all defaults to showing it (same
-  // permissive-when-unlinked posture checkPlanCap already uses).
-  const showFeeLeakage = !firmStudio || firmStudio.plan === "PROFESSIONAL" || firmStudio.plan === "ENTERPRISE";
+  // Fee-leakage detection (2026-09-15): shown to every firm; there are no plans (ADR-0013).
+  const showFeeLeakage = true;
   const openRequestCount = clientRequests.length + consultantRequests.length + openTenders.length;
   const criticalPulseCount = criticalCount;
 

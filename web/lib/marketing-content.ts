@@ -309,64 +309,6 @@ export const CONTROL_SECTION = {
 } as const;
 
 /**
- * Pricing (spec §17-20, §25) — real restructure (platform migration
- * 0033): FREE/STUDIO/PROFESSIONAL/ENTERPRISE. Prices shown here are
- * fixed reference copy for pages that don't fetch live plan_pricing;
- * `app/page.tsx`'s pricing section reads the live prices instead and
- * only uses this file for the feature lists/descriptions. Feature lists
- * are trimmed from the spec's own (which listed some aspirational items —
- * a documented API, formal SSO, an audit-log UI — not built yet) to what
- * this app actually does today.
- */
-export const PRICING = {
-  free: {
-    name: "Free",
-    tagline: "For exploring AORMS",
-    includes: ["1 team member", "2 active projects", "Up to 3 clients, 3 contractors", "Pulse, projects, fees, revisions, approvals"],
-    excludes: ["Full ESTI", "Advanced analytics", "Advanced billing"],
-  },
-  studio: {
-    name: "Studio",
-    tagline: "For small architecture practices",
-    badge: "Most popular",
-    includes: [
-      "Up to 10 team members",
-      "Up to 10 active projects",
-      "Unlimited clients",
-      "Projects, tasks, fees, billing, revisions, approvals",
-      "Team & workload, Pulse, client portal",
-      "Documents, reports, GST workflows",
-      "ESTI Lite",
-    ],
-  },
-  professional: {
-    name: "Practice",
-    tagline: "For growing practices",
-    includes: [
-      "Up to 25 team members",
-      "Unlimited active projects",
-      "Everything in Studio, plus:",
-      "Advanced Pulse & analytics",
-      "Fee-leakage detection",
-      "Full ESTI",
-      "Advanced reports, audit-friendly activity log",
-      "Priority support, guided onboarding",
-    ],
-  },
-  enterprise: {
-    name: "Private",
-    tagline: "For larger practices",
-    includes: [
-      "25+ team members",
-      "Unlimited projects",
-      "Custom subdomain (yourstudio.aorms.in)",
-      "Dedicated onboarding & support",
-      "Custom pricing based on your practice",
-    ],
-  },
-} as const;
-
-/**
  * A separate entity type from Studio — material/interior suppliers, not
  * architecture practices. Real and live. Used by app/connectdex-partners/
  * page.tsx (its own dedicated page, out of scope for this landing-page
@@ -480,14 +422,9 @@ export const FAQ = [
       "Those are done in AORMS-Works — quantities, bar schedules, rate books, estimates and running bills — and the AORMS-Works bridge keeps the results with your project, with what clients and contractors can see under your control. The bridge is in build; AORMS-Works works on its own in the meantime.",
   },
   {
-    question: "Is there a genuinely free plan?",
+    question: "How is AORMS licensed?",
     answer:
-      "Yes — Free is a real, permanent plan (1 team member, 2 active projects), not a countdown trial. Upgrade to Studio or Practice in-app whenever you outgrow it; nothing is time-boxed or auto-charged.",
-  },
-  {
-    question: "How is AORMS priced?",
-    answer:
-      "Per practice, not per person — Studio and Practice are flat annual fees covering the whole team up to that plan's member cap, not a per-seat tax. AI is included; there's no separate per-token billing.",
+      "AORMS is open source under the GNU AGPL v3 or later, with a commercial licence from Human Centric Works for those who need one. There are no in-app plans, seat caps or record limits.",
   },
   {
     question: "Can we bring in our existing client and project data?",

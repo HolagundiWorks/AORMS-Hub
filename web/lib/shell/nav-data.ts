@@ -146,9 +146,7 @@ export const PORTALS: Record<string, PortalNav> = {
     name: "Identity Portal",
     items: [
       { href: "/identity", label: "Identity" },
-      { href: "/licences", label: "Licences" },
       { href: "/studios", label: "Studios" },
-      { href: "/support", label: "Support" },
     ],
   },
   connectdex: {
@@ -169,12 +167,8 @@ export const PORTALS: Record<string, PortalNav> = {
       { href: "/admin/accounts", label: "Users" },
       { href: "/admin/studios", label: "Studios" },
       { href: "/admin/companies", label: "Companies" },
-      { href: "/admin/licences", label: "Licences" },
-      { href: "/admin/payments", label: "Payments" },
-      { href: "/admin/pricing", label: "Pricing" },
       { href: "/admin/connectdex", label: "ConnectDeX" },
       { href: "/admin/ai-connectors", label: "AI Connectors" },
-      { href: "/admin/helpdesk", label: "HelpDeX" },
       { href: "/admin/logs", label: "Logs" },
     ],
   },

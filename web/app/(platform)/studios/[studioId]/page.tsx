@@ -8,7 +8,6 @@ import { ConnectDriveButton } from "../../../../components/aorms/platform/Connec
 import { InviteMemberForm } from "../../../../components/aorms/platform/InviteMemberForm";
 import { MembershipRoleSelect } from "../../../../components/aorms/platform/MembershipRoleSelect";
 import { LeaveStudioButton } from "../../../../components/aorms/platform/LeaveStudioButton";
-import { ProSeatToggle, ProSeatTag } from "../../../../components/aorms/platform/ProSeatToggle";
 import { TransferOwnershipForm } from "../../../../components/aorms/platform/TransferOwnershipForm";
 import { SetStudioSubdomainForm } from "../../../../components/aorms/platform/SetStudioSubdomainForm";
 import { StudioProfileForm } from "../../../../components/aorms/platform/StudioProfileForm";
@@ -100,15 +99,10 @@ export default async function StudioDetailPage({
   if (studioError) throw new Error(studioError.message);
   if (!studio) notFound();
 
-  const { data: licence } = await platformService.from("licences").select("plan, seats, expires_at").eq("studio_id", studioId).maybeSingle();
-  const seats = licence?.seats ?? 0;
-  const enterpriseActive =
-    licence?.plan === "ENTERPRISE" && (!licence.expires_at || new Date(licence.expires_at) > new Date());
-
   const [{ data: memberships }, { data: boardMembers }, { data: contacts }, { data: driveConnection }] = await Promise.all([
     platformService
       .from("studio_memberships")
-      .select("id, account_id, role, status, pro_assigned_at, accounts(full_name, public_id)")
+      .select("id, account_id, role, status, accounts(full_name, public_id)")
       .eq("studio_id", studioId)
       .neq("status", "LEFT")
       .order("created_at", { ascending: true }),
@@ -124,8 +118,6 @@ export default async function StudioDetailPage({
       .order("created_at", { ascending: true }),
     platformService.from("drive_connections").select("google_account_email, status").eq("studio_id", studioId).maybeSingle(),
   ]);
-
-  const proAssignedCount = (memberships ?? []).filter((m) => !!m.pro_assigned_at).length;
 
   // QA finding (2026-09-21) — this table's read-only Role tag (below) used
   // to show `m.role` straight off `studio_memberships` unconditionally:
@@ -197,16 +189,6 @@ export default async function StudioDetailPage({
               <h2 className="cds--type-heading-02" style={{ margin: 0 }}>
                 Members
               </h2>
-              {/* PRO is granted from this studio's own paid Pro/Enterprise
-                  licence seats (2026-09-13) — no longer a free automatic
-                  flip at 100 usage-hours. Seats come from /licences' own
-                  Upgrade flow, already built — this is just the first
-                  thing that count actually does; each plan now bakes in a
-                  fixed allotment (20 for Pro, 9999 for Enterprise) rather
-                  than a purchased quantity, see createLicenceOrder. */}
-              <Tag type="cool-gray" size="sm">
-                {proAssignedCount} of {seats} PRO seat{seats === 1 ? "" : "s"} used
-              </Tag>
             </Stack>
             <Table aria-label="Studio members" className="aorms-table-spaced">
               <TableHead>
@@ -214,7 +196,6 @@ export default async function StudioDetailPage({
                   <TableHeader>Member</TableHeader>
                   <TableHeader>Handle</TableHeader>
                   <TableHeader>Role</TableHeader>
-                  <TableHeader>Level</TableHeader>
                   <TableHeader>Status</TableHeader>
                   {isOwner && <TableHeader>Actions</TableHeader>}
                 </TableRow>
@@ -222,7 +203,6 @@ export default async function StudioDetailPage({
               <TableBody>
                 {(memberships ?? []).map((m) => {
                   const acc = (Array.isArray(m.accounts) ? m.accounts[0] : m.accounts) as AccountEmbed;
-                  const isProAssigned = !!m.pro_assigned_at;
                   return (
                     <TableRow key={m.id}>
                       <TableCell>{acc?.full_name ?? "—"}</TableCell>
@@ -239,19 +219,6 @@ export default async function StudioDetailPage({
                               </Tag>
                             );
                           })()
-                        )}
-                      </TableCell>
-                      <TableCell>
-                        {isOwner ? (
-                          <ProSeatToggle
-                            studioId={studio.id}
-                            membershipId={m.id}
-                            accountId={m.account_id}
-                            isProAssigned={isProAssigned}
-                            disableAssign={proAssignedCount >= seats}
-                          />
-                        ) : (
-                          <ProSeatTag isProAssigned={isProAssigned} />
                         )}
                       </TableCell>
                       <TableCell>{m.status}</TableCell>
@@ -295,7 +262,7 @@ export default async function StudioDetailPage({
             </div>
           )}
 
-          {isOwner && enterpriseActive && (
+          {isOwner && (
             <div>
               <h2 className="cds--type-heading-02" style={{ marginBottom: "1rem" }}>
                 Custom subdomain

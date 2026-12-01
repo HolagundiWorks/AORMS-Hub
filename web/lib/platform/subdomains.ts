@@ -28,14 +28,14 @@ export const PORTAL_HOME: Record<PortalKey, string> = {
  * prefixes across portals never overlap.
  */
 export const PORTAL_OWNED_PREFIXES: Record<PortalKey, string[]> = {
-  identity: ["/identity", "/studios", "/licences", "/p"],
+  identity: ["/identity", "/studios", "/p"],
   connectdex: ["/connectdex", "/connectdex-apply", "/companies", "/materials"],
   sysdex: ["/admin"],
 };
 
 /**
  * Reachable identically on every portal subdomain AND the main domain,
- * with no redirect — signing in (or asking for help) shouldn't bounce you
+ * with no redirect — signing in shouldn't bounce you
  * off the portal you're already on. `/platform-auth-callback` and
  * `/platform-reset-password` (2026-09-14) are the same shape — a
  * password-reset email link can land on whichever subdomain the click
@@ -45,7 +45,6 @@ export const SHARED_PREFIXES = [
   "/login",
   "/platform-login",
   "/platform-signup",
-  "/support",
   "/platform-auth-callback",
   "/platform-reset-password",
   "/platform-mfa",
