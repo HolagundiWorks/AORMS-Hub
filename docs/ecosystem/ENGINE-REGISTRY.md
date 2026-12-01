@@ -22,8 +22,8 @@ namespace `Aorms.<Name>` (.NET) or `aorms.<name>` (Kotlin, Python). The AORMS-Wo
 | AORMS CAD Host | crate `aorms-cad-host` → `aorms_cad_host.dll` | Windows shell host: canvas, sessions, C ABI for the WinUI app | Rust · 9,974 | C ABI (`aorms_cad_host_*`) | MIT OR Apache-2.0 | AORMS-Works app | implemented (Windows only) |
 | AORMS Auditor | crate `aorms-auditor` | Detect-only drawing, command/menu parity and UI-token checks | Rust · 650 | CLI/Rust API | MIT OR Apache-2.0 | CI tooling | implemented |
 | AORMS BBS | C++ `app/src/core` (`bbs_engine`) | Bar bending schedules to IS 2502/IS 456: cutting lengths, shapes, `.bbsproj` JSON | C++ · 2,722 | C API (`bbs_c_api.h`) | AGPL-3.0-or-later | AORMS-Works app | implemented (verified: `bbs_tests` 0 failures) |
-| AORMS Estimate | C# `Office.Shared` (rate books, estimate, CSV export), app `Services` | Rate books, BOQ, estimate markups, running bills, CSV export | C# · part of 6,314 + app | .NET API | AGPL-3.0-or-later | AORMS-Works app | implemented (verified: 301/312, 11 Windows-only) |
-| AORMS Takeoff (import) | C# `AormsWorks.Takeoff` | Imports drawing take-off into the estimate; level mapping; bridge file | C# · 1,265 | .NET API; bridge JSON | AGPL-3.0-or-later | AORMS-Works app | implemented (verified: 111/111) |
+| AORMS Estimate | C# `Office.Shared` (rate books, estimate, CSV export), app `Services` | Rate books, BOQ, estimate markups, running bills, CSV export | C# · part of 6,314 + app | .NET API | AGPL-3.0-or-later | AORMS-Works app | implemented (verified: 304/315, 11 Windows-only) |
+| AORMS Takeoff (import) | C# `AormsWorks.Takeoff` | Imports drawing take-off into the estimate; level mapping; bridge file | C# · 1,265 | .NET API; bridge JSON | AGPL-3.0-or-later | AORMS-Works app | implemented (verified: 113/113) |
 | AORMS AI (desktop runtime) | crates `aorms-ai-runtime`, `aorms-ai-tools`; C# `Office.Ai` | Local LLM (llama.cpp, GGUF), allow-listed tool calls, AI host process | Rust · 908 + 2,047; C# · 1,092 | Rust/.NET APIs; loopback HTTP | Rust MIT OR Apache-2.0; C# AGPL | AORMS-Works | implemented |
 
 ## Engines in AORMS-Hub (repository `AORMS-Hub`, `web/lib`)

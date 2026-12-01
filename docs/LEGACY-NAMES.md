@@ -40,6 +40,8 @@ readers listed in § 5. Current names: [ecosystem/BRANDING-STANDARDS.md](ecosyst
 | Earlier | Current |
 |---|---|
 | `.osp` project file | `.acly` (`.osp` still imported, § 5) |
+| Project `meta.format` `osp`, `osas-project`; active-project pointer `osas-active-project`; project-info key `osp_path` | `acly`; `studio-active-project`; `acly_path` (earlier values read, § 5) |
+| Formats `osas-smartblocks`, block-description key `osas-smartblock`, `osas-company-pack`, `osas-indian-spec-index`, `osas-estimate-csv/1`; component type `osas.wall` | `aorms-smartblocks`, `aorms-smartblock`, `aorms-company-pack`, `aorms-indian-spec-index`, `aorms-estimate-csv/1`; `aorms.wall` (user-held values read, § 5) |
 | `.osas` company file (marker `AOSENC1`) | retired with the desktop hub; importer planned |
 | `.aqcdb`, `.aqcbridge`, bridge format `hcw-aqc-bridge` | `.worksdb`, `.worksbridge`, `aorms-works-bridge` |
 | `.archimansecure` | `.aormssecure` |
@@ -57,6 +59,9 @@ readers listed in § 5. Current names: [ecosystem/BRANDING-STANDARDS.md](ecosyst
 | `aad_host.dll`, C ABI `aad_host_*`, env `AAD_*` | `aorms_cad_host.dll`, `aorms_cad_host_*`, `AORMS_*` | Done |
 | .NET `BBSApp`, `BBSApp.Logic.Tests`, `AQC.CadImport` (namespace `Aqc.CadImport`), `O.Ui`; `AqcSqliteStore`, `.aqcdb`, `.aqcbridge`; `FalconCsvExport` | `AormsWorks`, `AormsWorks.Logic.Tests`, `AormsWorks.Takeoff`, `Aorms.Ui`; `WorksSqliteStore`, `.worksdb`, `.worksbridge`; `EstimateCsvExport` | Done |
 | Stored in `.acly` and drawings: app ids `mynaops`, `mynacad`; opening blocks `AADOPEN-*`; header variables `AADDISPUNITS`, `AADOBER`, `AADOBERW/H`, `AADPLOTSCALE`, `AADPAPERW/H`, `AADTEXTS/M/L`; revision sidecar `<drawing>.aadrev.json`; bridge format `hcw-aqc-bridge` | `works`, `works-cad`; `AORMSOPEN-*`; `AORMS…` variables; `<drawing>.aormsrev.json`; `aorms-works-bridge` | Done; earlier values still read (§ 5) |
+| AORMS-Works environment variables `OSTUDIO_*` (company, ticket, user, project, AI host, leases, local folder, model, update channel) | `AORMS_*` | Done; the earlier names are read when the new one is unset (§ 5) |
+| Take-off row source tag `hcwcad:<drawing id>` | `aorms-cad:<drawing id>` | Done; earlier rows matched on re-import (§ 5) |
+| Update-channel product id `o-coreop`; development certificate `o-coreop-dev.pfx` | `aorms-works`; `aorms-works-dev.pfx` | Done (no channel was published; a new development certificate is made on first use) |
 | Settings folders `O-CoreOp`, `BOQCore`; suite folder `O-Studio`, `OSAS` | `AORMS-Works`; `AORMS` | Done; the earlier settings folder copied once (§ 5) |
 | Accent palette names Ember, Midnight, Grove, Dusk | Orange, Mirage, Sea, Sand (accent files) | Done in AORMS-UI |
 
@@ -68,4 +73,4 @@ The only code that still carries earlier values (owner answer D-3, 2026-12-01):
 |---|---|---|
 | AORMS Server `apps/server/src/compat.ts` | Answers `service: "myna-api"` next to `product: "aorms-server"` on `/health` and `/v1/mobile/connection` | the minimum supported AORMS-Mobile build reads `product` |
 | AORMS-Mobile `compat/LegacyIds.kt` | Application ID `com.holagundi.archiman` (store continuity, permanent); moves the earlier database and DataStore once; keeps the Keystore aliases; reads `ARCHISEC`/`ARCHIREC1` files and the earlier backup and package formats; accepts the earlier server `service` value | Aliases and application ID permanent; the rest until no earlier data remains |
-| AORMS-Works: `engine/crates/odp/src/legacy.rs`, `Office.Shared/LegacyFiles.cs`, `LegacyProjectImport.cs`, `BridgeFile.LegacyFormat`, the drawing crate's `Header` | Imports `.osp` project files; reads the earlier app ids, opening blocks, header variables, revision sidecar and bridge format; copies the earlier settings folder once | Permanent for reading old files |
+| AORMS-Works: `engine/crates/odp/src/legacy.rs`, `engine/crates/param/src/schema.rs` (`LEGACY_WALL_TYPE`), `Office.Shared/LegacyFiles.cs`, `LegacyProjectImport.cs`, `BridgeFile.LegacyFormat` and `LegacySourcePrefix`, the drawing crate's `Header` | Imports `.osp` project files; reads the earlier `meta.format` values, `OSTUDIO_*` variables, smart-block library format and block key, company-pack format, wall component type, take-off source tag and project-info key; reads the earlier app ids, opening blocks, header variables, revision sidecar and bridge format; copies the earlier settings folder once | Permanent for reading old files |

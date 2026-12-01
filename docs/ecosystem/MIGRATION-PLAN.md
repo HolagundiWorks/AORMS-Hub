@@ -30,7 +30,7 @@ today, the identity share of them) pass in the new repository; each application 
 
 | Repository | Change | Gate |
 |---|---|---|
-| AORMS-Works | **Done 2026-12-01:** crates, .NET projects, C ABI and stored values renamed per [ENGINE-REGISTRY](ENGINE-REGISTRY.md), with the compatibility readers in [LEGACY-NAMES](../LEGACY-NAMES.md) § 5 | Rust 1,550 passed (baseline 1,547 + 3 new), `bbs_tests` 0 failures, .NET 19/19, 111/111, 301/312 with the baseline's 11 Windows-only failures; Windows build not run |
+| AORMS-Works | **Done 2026-12-01:** crates, .NET projects, C ABI and stored values renamed per [ENGINE-REGISTRY](ENGINE-REGISTRY.md), with the compatibility readers in [LEGACY-NAMES](../LEGACY-NAMES.md) § 5 | Rust 1,552 passed (baseline 1,547 + 5 new), `bbs_tests` 0 failures, .NET 19/19, 113/113, 304/315 with the baseline's 11 Windows-only failures; Windows build not run |
 | AORMS-Hub | Done for the AORMS-Works connection (`works_*`, migration 0113); apply 0113 to the live project with the file-move script | migration verified on the live project |
 | AORMS-Mobile | **Done 2026-12-01:** package `com.holagundi.aorms.mobile`; application ID kept (D-3); earlier stored values read through `compat/LegacyIds.kt` | Gradle unit tests 212/212; device tests and an install on a device not run |
 | AORMS-AI | Done (`aorms_ai`) | 28 passed, 5 skipped |
