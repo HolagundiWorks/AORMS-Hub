@@ -17,6 +17,8 @@ Every architectural decision is an ADR in this folder: context, decision, altern
 | [0010](ADR-0010-naming-and-file-types.md) | Official names; `.acly` kept; the desktop hub company file retired with it | Accepted |
 | [0011](ADR-0011-desktop-hub-retirement.md) | the retired desktop hub retired after web parity | Accepted |
 | [0012](ADR-0012-licensing.md) | Licences kept until decided; a proposal for one licence story | Accepted |
+| [0013](ADR-0013-licensing-and-support-deferred.md) | Licensing and support platforms removed; replacement deferred | **Proposed** |
+| [0014](ADR-0014-aorms-identity.md) | Identity in its own repository and service, AORMS-Identity | **Proposed** |
 
 ## Questions and the owner's answers (2026-12-01)
 
@@ -37,3 +39,7 @@ The owner approved the plan with its recommendations, so the recommendation colu
 | Q-11 | AI: may organisations enable cloud models (which providers), or local-only by default? | Privacy, cost | Local by default; cloud per organisation policy |
 | Q-12 | The earlier AORMS-Hub branch `claude/busy-wozniak-0vxchg` (the desktop hub imported under `hub/`): delete or keep? | Keeps the repository clean | Delete; redo per the approved strategy |
 | Q-13 | Keep "ESTI" as the name of AORMS-Hub's assistant, or name the assistant after AORMS-AI everywhere? | User-facing naming | Keep ESTI as the assistant's name inside AORMS-Hub; AORMS-AI is the layer's name |
+
+## Open questions from the architecture-consolidation brief (2026-12-01)
+
+Answers pending: [ecosystem/DEFERRED-DECISIONS.md](../ecosystem/DEFERRED-DECISIONS.md) (D-1 to D-9, I-1 to I-3).

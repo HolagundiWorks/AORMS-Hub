@@ -39,8 +39,9 @@ flowchart TB
 | [03 Products](03-products/) | [AORMS_HUB](03-products/AORMS_HUB.md) · [AORMS_WORKS](03-products/AORMS_WORKS.md) · [AORMS_MOBILE](03-products/AORMS_MOBILE.md) · [AORMS_UI](03-products/AORMS_UI.md) · [AORMS_AI](03-products/AORMS_AI.md) |
 | [04 Design](04-design/) | [BRAND_GUIDELINES](04-design/BRAND_GUIDELINES.md) · [DESIGN_SYSTEM](04-design/DESIGN_SYSTEM.md) · [DESIGN_TOKENS](04-design/DESIGN_TOKENS.md) · [PLATFORM_GUIDELINES](04-design/PLATFORM_GUIDELINES.md) |
 | [05 Engineering](05-engineering/) | [DEVELOPER_GUIDELINES](05-engineering/DEVELOPER_GUIDELINES.md) · [CODING_STANDARDS](05-engineering/CODING_STANDARDS.md) · [TESTING_STRATEGY](05-engineering/TESTING_STRATEGY.md) · [DEPLOYMENT_STRATEGY](05-engineering/DEPLOYMENT_STRATEGY.md) · [RELEASE_MANAGEMENT](05-engineering/RELEASE_MANAGEMENT.md) |
-| [06 Migration](06-migration/) | [FEATURE_INVENTORY](06-migration/FEATURE_INVENTORY.md) · [MIGRATION_CHECKLIST](06-migration/MIGRATION_CHECKLIST.md) · [LEGACY-NAMES](LEGACY-NAMES.md) |
+| [06 Migration](06-migration/) | [FEATURE_INVENTORY](06-migration/FEATURE_INVENTORY.md) · [MIGRATION_CHECKLIST](06-migration/MIGRATION_CHECKLIST.md) · [LEGACY-NAMES.md](LEGACY-NAMES.md) |
 | [07 Roadmap](07-roadmap/) | [IMPLEMENTATION_ROADMAP](07-roadmap/IMPLEMENTATION_ROADMAP.md) · [MILESTONES](07-roadmap/MILESTONES.md) · [RISKS_AND_DEPENDENCIES](07-roadmap/RISKS_AND_DEPENDENCIES.md) |
+| [Ecosystem](ecosystem/README.md) | The technical source of truth: architecture, repository, technology, component and engine registries, identity, dependencies, licence compliance, deferred decisions, migration plan, development standards |
 | [08 Decisions](08-decisions/README.md) | Architecture Decision Records ADR-0001 to ADR-0012 and the **questions that need the owner's answer** |
 
 ## Conventions used in every document
