@@ -25,7 +25,7 @@ changes (`packages/contracts`) need a review from each consuming app's owner.
 |---|---|
 | API, server rule, migration | `aorms` · `apps/server` |
 | Web page or portal | `aorms` · `apps/hub-web` |
-| Token or component specification | `aorms` · `packages/ui-tokens`, `docs/04-design` |
+| Token or component specification | `aorms-ui` · `design-tokens/` (tokens), `docs/04-design` here (specifications) |
 | Drafting, take-off, estimate, BBS | `aorms-works` |
 | Mobile screen | `aorms-mobile` |
 | Model training, evaluation | `aorms-ai` |

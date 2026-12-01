@@ -10,7 +10,7 @@ web accent Radiant Orange `#FF4F18` gives 3.29:1 with white text (fails WCAG AA 
 
 ## Decision
 
-- One token source (W3C design-tokens JSON) generating CSS variables (web/Carbon theme), XAML resource dictionaries (WinUI) and a Compose
+- One token source (W3C design-tokens JSON), kept in AORMS-UI for every platform (ADR-0006 amendment 2), generating CSS variables (web/Carbon theme), XAML resource dictionaries (WinUI) and a Compose
   theme (Android). Components stay native per platform; specifications are shared.
 - IBM Carbon is the structural base (already used on web and mobile), with IBM Plex Sans and IBM Plex Mono.
 - The web's existing colour rule becomes the suite rule: **ink and white are structure; Radiant Orange `#FF4F18` is activity only**

@@ -15,7 +15,8 @@ application. It is built from three existing implementations, which are audited 
 
 ## Proposed shape
 
-- One **token source** (W3C design-tokens JSON) in `aorms/packages/ui-tokens`, generating: CSS custom properties and a Carbon theme (web),
+- One **token source** (W3C design-tokens JSON) in the AORMS-UI repository (`design-tokens/`; owner decision 2026-12-01: every token for web,
+  desktop and mobile lives in AORMS-UI), generating: CSS custom properties and a Carbon theme (web),
   XAML resource dictionaries (WinUI, replacing hand-kept variants), a Compose theme (Android).
 - **Component specifications** (purpose, anatomy, states, keyboard and screen-reader behaviour) shared; implementations native per
   platform: Carbon React on the web, `O.Ui` controls on WinUI, Compose components on Android.

@@ -1,6 +1,7 @@
 # Design tokens
 
-Status: **Implemented 2026-12-01** in [`packages/ui-tokens`](../../packages/ui-tokens/README.md) (source `tokens/aorms.tokens.json`, W3C Design Tokens;
+Status: **Implemented 2026-12-01** in **AORMS-UI** (the MynaUI repository, `design-tokens/`, branch `claude/aorms-ui-tokens`; owner decision: all tokens for web,
+desktop and mobile live in AORMS-UI, ADR-0006 amendment 2) (source `design-tokens/tokens/aorms.tokens.json`, W3C Design Tokens;
 generated CSS, XAML and Compose in `dist/`; 14 tests). Adopting it in each app is Phase 2's next step. Values below were checked against
 `@carbon/themes` 11.86.0 and `web/app/globals.scss`; the token file adds `activity-text` (`#c2310a`, the web's `--aorms-orange-text`).
 

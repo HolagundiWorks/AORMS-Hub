@@ -18,11 +18,12 @@ Status: **Proposed — nothing is merged, renamed, deleted or moved until approv
 
 | Repository | From | Holds |
 |---|---|---|
-| `aorms` | AORMS (this repository) | AORMS Server, AORMS-Hub web, contracts, design tokens, suite docs |
-| `aorms-works` | MynaWorks (rename on GitHub) | AORMS-Works; the WinUI implementation of AORMS-UI; engine crates |
+| `aorms` | AORMS (this repository) | AORMS Server, AORMS-Hub web, contracts, suite docs |
+| `aorms-works` | MynaWorks (rename on GitHub) | AORMS-Works; engine crates |
+| `aorms-ui` | MynaUI (rename) | AORMS-UI: **all design tokens** (web, desktop, mobile) in `design-tokens/`, their generated themes, the WinUI library `O.Ui`, brand art (ADR-0006 amendment 2) |
 | `aorms-mobile` | ArchiMan (rename) | AORMS-Mobile |
 | `aorms-ai` | osas-ai (rename) | Model training, evaluation, export; the tool-call contract tests |
-| Archived | MynaCAD, MynaOPS, MynaUI, MynaHub (after its code is moved into `aorms`), AORMS `android/` (after merge into Mobile) | Read-only history |
+| Archived | MynaCAD, MynaOPS, MynaHub (after its code is moved into `aorms`), AORMS `android/` (after merge into Mobile) | Read-only history |
 
 ### `aorms` (proposed; `web/` keeps its path until the deploy moves with it, ADR-0006 amendment)
 
@@ -33,7 +34,6 @@ aorms/
 │   ├── hub-web/         AORMS-Hub web (from AORMS web/)
 ├── packages/
 │   ├── contracts/       zod schemas of the /v1 API; generated clients for TS, Kotlin, C#
-│   ├── ui-tokens/       AORMS-UI token source (DTCG JSON) and generators (CSS, XAML, Compose)
 │   └── ai-tools/        tool schemas shared by AORMS-AI hosts
 ├── legacy/
 │   └── hub-desktop/     MynaHub desktop + Rust office-core, frozen until ADR-0011 retires it
@@ -47,7 +47,6 @@ aorms/
 aorms-works/
 ├── engine/      Rust crates (drafting engine, project file, C ABI host)
 ├── app/         WinUI app, Office.Shared, AQC.CadImport, native BBS engine, tests
-├── ui/          AORMS-UI WinUI package (from O.Ui), consuming generated tokens
 ├── installer/
 └── docs/
 ```
@@ -56,7 +55,7 @@ aorms-works/
 
 | Kind | Convention | Example |
 |---|---|---|
-| npm | `@aorms/<name>` | `@aorms/contracts`, `@aorms/ui-tokens` |
+| npm | `@aorms/<name>` | `@aorms/contracts`, `@aorms/ui-tokens` (published from `aorms-ui`) |
 | Rust crates | `aorms-<name>` (renamed from `aad-*` only when touched; ADR-0010) | `aorms-engine` |
 | .NET | `Aorms.<Area>` | `Aorms.Works.Shared` |
 | Android | `in.aorms.<app>` (proposed; changing the application ID creates a new install, so it is decided in Phase 6) | `in.aorms.mobile` |
