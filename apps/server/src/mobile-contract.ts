@@ -1,7 +1,10 @@
 /** Shared with the mobile connection handshake and Better Auth mount; never a client-supplied URL. */
+import { LEGACY_SERVICE_ID, PRODUCT_ID } from "./compat.js";
+
 export const AUTH_BASE_PATH = "/api/auth";
 export const MOBILE_CONNECTION = Object.freeze({
-  service: "aorms-server" as const,
+  service: LEGACY_SERVICE_ID,
+  product: PRODUCT_ID,
   apiVersion: 1 as const,
   minimumVersionCode: 8,
   authBasePath: AUTH_BASE_PATH,

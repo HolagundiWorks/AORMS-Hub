@@ -49,13 +49,18 @@ readers listed in § 5. Current names: [ecosystem/BRANDING-STANDARDS.md](ecosyst
 | Earlier | Current | State |
 |---|---|---|
 | AORMS-Hub tables `aqc_*`, column `aqc_project_id`, functions `aqc_*`, bucket `aqc`, route `/api/aqc/v1`, header `x-aqc-session` | `works_*`, `works_project_id`, `works_*`, `works`, `/api/works/v1`, `x-works-session` | Code done; migration `0113_works_rename.sql` not yet applied to `aorms-web`; old files moved by `web/scripts/move-works-files.mjs aqc --apply` |
-| AORMS Server role `myna_runtime`, variables `MYNA_*`, wire value `service: "myna-api"`, bucket `mynahub-attachments` | `aorms_runtime`, `AORMS_*`, `"aorms-server"`, `aorms-attachments` | Code done. Existing database: `ALTER ROLE myna_runtime RENAME TO aorms_runtime;` and rename the variables in the host |
-| Android application ID `com.holagundi.archiman` | `com.holagundi.aorms.mobile` proposed | Paused (D-3: keeping the old ID keeps store updates) |
+| AORMS Server role `myna_runtime`, variables `MYNA_*`, bucket `mynahub-attachments` | `aorms_runtime`, `AORMS_*`, `aorms-attachments` | Code done. Existing database: `ALTER ROLE myna_runtime RENAME TO aorms_runtime;` and rename the variables in the host |
+| Wire value `service: "myna-api"` | `product: "aorms-server"` | Both sent for one release (§ 5) |
+| Android application ID `com.holagundi.archiman` | kept (D-3) | Kotlin package renamed to `com.holagundi.aorms.mobile`; the application ID stays for store continuity |
 | AORMS-Works crates `aad-*`, C ABI `aad_host_*`, `aad_host.dll`; .NET `BBSApp`, `AQC.CadImport`; app ids `mynaops`, `mynacad` in `.acly` leases; header variables `AADTEXTS/M/L`; block prefix `AADOPEN-`; settings folders `O-CoreOp`, `BOQCore`, `O-Studio`, `OSAS` | `aorms-*`, `aorms_host_*`, `aorms_host.dll`, `AormsWorks`, `AormsWorks.Takeoff`, `works`, `works-cad`, `AORMSTEXT*`, `AORMSOPEN-`, `AORMS-Works` | Paused (local stash), D-3 and D-4 |
 | Accent palette names Ember, Midnight, Grove, Dusk | Orange, Mirage, Sea, Sand (accent files) | Done in AORMS-UI |
 
 ## 5. Compatibility readers
 
-None are in the code yet. Under the recommendation for D-3 ([ecosystem/DEFERRED-DECISIONS.md](ecosystem/DEFERRED-DECISIONS.md)) these would be
-the only code that still reads earlier values: AORMS-Works opening `.osp` files and copying the earlier settings folder once; AORMS Server
-accepting the earlier service value for one release.
+The only code that still carries earlier values (owner answer D-3, 2026-12-01):
+
+| Where | What it keeps | Until |
+|---|---|---|
+| AORMS Server `apps/server/src/compat.ts` | Answers `service: "myna-api"` next to `product: "aorms-server"` on `/health` and `/v1/mobile/connection` | the minimum supported AORMS-Mobile build reads `product` |
+| AORMS-Mobile | Application ID `com.holagundi.archiman` (store continuity); reads the earlier database, settings and keystore names once and moves them | permanent for the application ID; one release for the rest |
+| AORMS-Works | Opens `.osp` project files (imported to `.acly`); copies the earlier settings folders once; reads earlier app ids, block prefix and header variables in existing project files and drawings | permanent for reading old files |

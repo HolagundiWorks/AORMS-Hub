@@ -44,7 +44,8 @@ describe("health", () => {
       JSON.parse(readFileSync(new URL("../contracts/mobile-connection-v1.json", import.meta.url), "utf8")),
     );
     expect(response.json()).toEqual({
-      service: "aorms-server",
+      service: "myna-api",
+      product: "aorms-server",
       apiVersion: 1,
       minimumVersionCode: 8,
       authBasePath: "/api/auth",
@@ -81,7 +82,12 @@ describe("health", () => {
     });
     const r = await a.inject("/health");
     expect(r.statusCode).toBe(200);
-    expect(r.json()).toEqual({ status: "ok", service: "aorms-server", version: "9.9.9" });
+    expect(r.json()).toEqual({
+      status: "ok",
+      service: "myna-api",
+      product: "aorms-server",
+      version: "9.9.9",
+    });
   });
 
   it("is ready when the database answers and every migration is applied", async () => {
