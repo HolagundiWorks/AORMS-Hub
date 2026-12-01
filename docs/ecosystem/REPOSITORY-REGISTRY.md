@@ -12,18 +12,16 @@ Status: `AORMS-Identity` **approved** (D-1), not yet created; the others are ver
 | `AORMS-UI` | Design tokens for every platform, the WinUI library, brand art | `design-tokens/`, `Aorms.Ui/`, `brand/`, `tools/` | MIT (code); marks reserved | `claude/aorms-ui-tokens` (default branch `master`) |
 | `AORMS-AI` | Model training, evaluation, export, the local inference client contract | `src/aorms_ai/`, `configs/`, `tests/` | Apache-2.0 | `claude/aorms-ai-naming` |
 | `AORMS-Form` | 3D/BIM (a Blender 5.2.3 copy) | Blender tree | GPL (licence text to be fixed, Q-7) | — |
-| Outside the suite | `TOQ-CAD-KIT`, `PDF2MD`; three earlier product repositories to be archived by the owner ([LEGACY-NAMES](../LEGACY-NAMES.md) § 2) | | | |
+| Outside the suite | `TOQ-CAD-KIT`, `PDF2MD`; three earlier product repositories deleted on 2026-12-01, their history kept in AORMS-Hub and AORMS-Works ([LEGACY-NAMES](../LEGACY-NAMES.md) § 2) | | | |
 
 ## Dependencies between repositories
 
 Allowed direction only: applications depend on foundations (AORMS-UI tokens, AORMS-AI contracts, AORMS-Identity, AORMS Server APIs); no
 foundation depends on an application; no two applications depend on each other's source. See [DEPENDENCY-MAP](DEPENDENCY-MAP.md).
 
-## GitHub details (owner to set)
+## GitHub details
 
-This session cannot change repository settings (GitHub answered "Repository settings writes are not permitted through this proxy"). Set these
-under each repository's **About** settings. Three of the current descriptions still carry earlier names, and AORMS-Mobile's description
-("No cloud, no server") no longer holds.
+Set by the owner on 2026-12-01 (this session cannot change repository settings).
 
 | Repository | Description | Topics |
 |---|---|---|

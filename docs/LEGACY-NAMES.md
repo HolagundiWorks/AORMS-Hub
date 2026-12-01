@@ -33,7 +33,7 @@ readers listed in § 5. Current names: [ecosystem/BRANDING-STANDARDS.md](ecosyst
 | `HolagundiWorks/o-form` | `AORMS-Form` |
 | `HolagundiWorks/hcwCAD-KIT` | `TOQ-CAD-KIT` (outside the suite) |
 | `HolagundiWorks/hcw-markdown-tool` | `PDF2MD` (outside the suite) |
-| `HolagundiWorks/MynaHub`, `MynaCAD`, `MynaOPS` | to be archived by the owner |
+| `HolagundiWorks/MynaHub`, `MynaCAD`, `MynaOPS` | deleted by the owner on 2026-12-01; their full history is in AORMS-Hub `main` and AORMS-Works `main` |
 
 ## 3. Files and formats
 
