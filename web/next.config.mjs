@@ -2,7 +2,7 @@
  * AORMS Next.js config. See a removed design note (Git history).
  *
  * Plain .mjs, not .ts (2026-09-09 — was next.config.ts until this date; see
- * docs/hub/DEPLOY-HOSTINGER.md's Build & start section for the full
+ * the Git history of the removed Hostinger deployment guide for the full
  * incident). Next.js has to transform a TypeScript config file through SWC
  * before it can load it, and Hostinger's build host's glibc is too old for
  * @next/swc's native binary (`GLIBC_2.29' not found`) — its musl fallback

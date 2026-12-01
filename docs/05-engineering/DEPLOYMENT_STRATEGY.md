@@ -18,7 +18,7 @@ flowchart LR
 | Component | Packaging | Today |
 |---|---|---|
 | AORMS Server | OCI container; also a Neon Functions bundle (prepared in the desktop hub, publication deferred) | AORMS Server Dockerfile + Neon Functions adapter |
-| AORMS-Hub web | Next.js container (or static + server functions) | AORMS deploys to Hostinger (`WEB-DEPLOY-HOSTINGER.md`) |
+| AORMS-Hub web | Next.js container (or static + server functions) | Not deployed while the suite is in development (2026-12-01); hosting is decided before the first deployment |
 | Database | Neon project or any PostgreSQL 16+; migrations applied by a separate owner role; the runtime role is limited (the desktop hub BYON tooling) | the desktop hub `cloud/` setup/check/apply |
 | Object storage | Any S3-compatible service | the desktop hub private attachments |
 | Model endpoint | llama.cpp server or Ollama container; optional GPU | ESTI uses Ollama |

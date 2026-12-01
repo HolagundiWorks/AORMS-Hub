@@ -501,6 +501,10 @@ a sheet.
 
 ## 15. Change log
 
+- **2026-12-01 (no public pages)** — AORMS-Hub is in development (owner). The landing page, blog, ConnectDeX partners page,
+  privacy and terms pages, sitemap and social image are removed with `PublicShell`, `LandingHeader`, the landing boards and their
+  styles; `/` sends a signed-in user home and everyone else to sign-in, and `robots.txt` and the page metadata ask not to be
+  indexed. The entries below that describe those pages are history.
 - **2026-10-09 (landing: the AORMS-Works bridge)** — a new board, **06 Costing** (`id: costing`, aliases `works`, `bridge`,
   `estimation`, `estimates`), is added between Memory and System; System becomes 07 and Enter 08 (eight boards).
   Copy in `SPINE_COSTING` (`lib/marketing-spine.ts`): estimation and costing are done in AORMS-Works (open source,

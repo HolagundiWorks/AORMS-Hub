@@ -299,7 +299,6 @@ texts ship in `node_modules/<package>/LICENSE`). Generated from the production e
 - kysely
 - linebreak
 - loose-envify
-- marked
 - media-engine
 - motion
 - motion-dom

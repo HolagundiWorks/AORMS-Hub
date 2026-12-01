@@ -28,7 +28,7 @@ cd web && npm run typecheck && npm run lint && npm test
 cd apps/server && npm ci && npm test                 # AORMS Server (PGlite)
 ```
 
-Deployment of `web/`: [docs/hub/DEPLOY-HOSTINGER.md](docs/hub/DEPLOY-HOSTINGER.md). Database changes: a new numbered migration in
+Nothing is deployed: the suite is in development (2026-12-01). Database changes: a new numbered migration in
 `web/supabase/migrations/`, applied to the live project and verified there.
 
 ## Licence
