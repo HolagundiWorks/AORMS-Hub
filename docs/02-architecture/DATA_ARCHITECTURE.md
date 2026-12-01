@@ -62,4 +62,4 @@ erDiagram
 | AORMS Server demo database | AORMS Server | Already the target schema |
 | Desktop hub company files | AORMS Server | Importer built on `office-core` reading the file (Phase 4) |
 | AORMS-Mobile local Room modules | AORMS Server | Per module as it moves to the API (Phase 6) |
-| `.acly` / `.osp` | unchanged; `.osp` imported to `.acly` (implemented) | — |
+| `.acly` (and the earlier extension) | unchanged; files with the earlier extension imported to `.acly` (implemented) | — |

@@ -29,6 +29,6 @@ Status: **Proposed** · Use per organisation and per release. Nothing here has b
 
 ## Per release (Phase 9)
 
-- [ ] Upgrade from the previous version tested (Works: old `.acly`/`.osp`; Mobile: previous app ID)
+- [ ] Upgrade from the previous version tested (Works: older `.acly` files and the earlier extension; Mobile: previous app ID)
 - [ ] Platform-only checks done (Windows UI checklist, device checks)
 - [ ] Signed artefacts; release notes with verified/not verified
