@@ -39,7 +39,9 @@ export const AddVersionBody = z.object({
   storageKey: z.string().max(300).nullish(),
 });
 /** Desktop clients that can hold a session (AQC take-off, AAD CAD). One active session per user per app. */
-export const AQC_APPS = ["aqc", "aad"] as const;
+// Desktop apps with their own session (one per user per app). "hub" and "works" are the AORMS suite's desktop apps
+// (docs/suite/DECISIONS.md S8); "aqc" and "aad" stay valid for clients built before the suite (AORMS-Works replaces both).
+export const AQC_APPS = ["aqc", "aad", "hub", "works"] as const;
 export const SessionBody = z.object({ clientLabel: z.string().max(120).optional(), app: z.enum(AQC_APPS).default("aqc") });
 
 export const ROW_BATCH = 500;

@@ -1,5 +1,10 @@
 # AORMS — Architecture Operations & Resource Management System
 
+> **AORMS is a suite (2026-12-01):** **AORMS-Hub**, the office (this web app, the Windows desktop app in [`hub/`](hub/README.md) and
+> Android in `android/`), and **AORMS-Works**, drafting to estimate in one Windows app (`HolagundiWorks/MynaWorks`). One AORMS sign-in is
+> the licence for all of them. See [docs/suite/README.md](docs/suite/README.md); the plan is
+> [docs/suite/IMPLEMENTATION-PLAN.md](docs/suite/IMPLEMENTATION-PLAN.md). The paragraph below describes the web hub.
+
 **AORMS** is a **cloud-based, web-only office management system** for
 **architecture practices & consultancies** — clients, projects, proposals,
 invoices, team, finances, knowledge bank. It ships as a **single unified web

@@ -1,5 +1,12 @@
 # AORMS — Office Management System (agent instructions)
 
+> **AORMS is a suite (owner decision 2026-12-01).** Two products under one AORMS sign-in: **AORMS-Hub** (the office, on the web here
+> in `web/`, on Windows in `hub/` — imported from MynaHub — and on Android in `android/`) and **AORMS-Works** (drafting, take-off and
+> estimating in one Windows app, repository `HolagundiWorks/MynaWorks`). Read [docs/suite/README.md](docs/suite/README.md),
+> [DECISIONS.md](docs/suite/DECISIONS.md) and [IMPLEMENTATION-PLAN.md](docs/suite/IMPLEMENTATION-PLAN.md) first. Where this file says
+> "web-only", "no desktop apps", "no installers" or "no longer a suite", the suite decision supersedes it (S4). `hub/` has its own
+> licence (AGPL-3.0 or commercial) and its own `hub/CLAUDE.md`; never copy code between `hub/` and the proprietary folders (S6).
+
 **AORMS** (**Architecture Operations & Resource Management System**) is a
 **cloud-based office management system** for **architecture practices & consultancies** — web-only, single unified app, pure architectural consultancy (not engineering, not multi-discipline AEC).
 
@@ -223,7 +230,9 @@ VPS: [`docs/esti/VPS-INSTALL.md`](docs/esti/VPS-INSTALL.md) ·
 
 | Name | Role |
 | --- | --- |
-| **AORMS** | Office management system brand + cloud spine |
+| **AORMS** | The suite (2026-12-01) and its cloud spine |
+| **AORMS-Hub** | Suite product: the office on web (Office Hub, below), Windows (`hub/`) and Android (`android/`). Constant `AORMS_HUB` in `web/lib/marketing-content.ts` |
+| **AORMS-Works** | Suite product: Windows drafting → take-off → estimate (MynaWorks repo). Constant `AORMS_WORKS` |
 | **AORMS Office Hub** | Web-only SPA; clients, projects, proposals, invoices, team, finances, KB |
 | **ESTI** | Built-in AI agent for office automation + insights |
 | **`esti` / `aorms`** | Hub monorepo codename — never use `esti` in marketing copy |
@@ -237,7 +246,8 @@ VPS: [`docs/esti/VPS-INSTALL.md`](docs/esti/VPS-INSTALL.md) ·
 - ❌ `AORMS_PMC` / `APROC` — allied app removed
 - ❌ `AQC_ESTIMATION`, `AQC_BBS` constants — removed (AQC is connected via the Platform login, not a product constant; see the AQC plan)
 - ❌ `ADRAFT` / `AADT`, `SHILPIDB` — allied apps removed
-- ❌ `SUITE_*` constants — no longer a suite, single web app
+- ❌ `SUITE_*` constants — no longer a suite, single web app. **Superseded 2026-12-01:** AORMS is a suite again (AORMS-Hub,
+  AORMS-Works; docs/suite/). The old `SUITE_*` constants stay removed; the new names are `AORMS_HUB` and `AORMS_WORKS`.
 
 **Public surfaces:**
 
@@ -280,7 +290,7 @@ index only if Ask ESTI should see it (wiki is not a public marketing surface).
 | Do | Don't |
 | --- | --- |
 | Focus on office hub features (clients, projects, proposals, invoices, team, finances, KB) | Reference allied apps (AStudio, AConsulting, AProc, ADraft, ShilpiDB) |
-| Web-only, SPA-focused, Carbon Design System | Desktop apps, Windows installers, Tauri shell, launcher |
+| Web hub: Carbon Design System. Desktop: the two suite apps (AORMS-Hub `hub/`, AORMS-Works) and their installers (S4) | A launcher, a Tauri shell, a licence manager, or desktop apps other than the two suite apps |
 | ESTI AI agent for office automation + insights | Separate per-app logins (the desktop apps AAD and AQC share ONE AORMS sign-in — see AORMS-SUITE-SIGNIN.md); legacy suite architecture |
 | SSO + federated identity for office hub | Custom installer setup, license manager, local-first |
 | Update landing.tsx for office benefits; remove allied app CTAs | Mention architects, consultants, PMC services as separate products |

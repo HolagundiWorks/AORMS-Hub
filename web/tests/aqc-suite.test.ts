@@ -6,7 +6,11 @@ describe("suite sign-in contract (AAD + AQC)", () => {
   it("defaults a session to the aqc app and accepts aad", () => {
     expect(SessionBody.parse({}).app).toBe("aqc");
     expect(SessionBody.parse({ app: "aad", clientLabel: "AAD 0.5 · PC" }).app).toBe("aad");
-    expect(AQC_APPS).toEqual(["aqc", "aad"]);
+    expect(AQC_APPS).toEqual(["aqc", "aad", "hub", "works"]);
+  });
+  it("accepts the AORMS suite desktop apps (AORMS-Hub, AORMS-Works)", () => {
+    expect(SessionBody.parse({ app: "hub", clientLabel: "AORMS-Hub 2.0 · PC" }).app).toBe("hub");
+    expect(SessionBody.parse({ app: "works", clientLabel: "AORMS-Works 1.0 · PC" }).app).toBe("works");
   });
   it("refuses an unknown app", () => {
     expect(SessionBody.safeParse({ app: "other" }).success).toBe(false);

@@ -40,6 +40,21 @@ export const AORMS_PLATFORM = {
     "AORMS is an operating system for architecture practices, connecting projects, fees, revisions, billing, approvals, teams, and practice intelligence in one platform.",
 } as const;
 
+/**
+ * The AORMS suite's two products (owner decision 2026-12-01, docs/suite/README.md). Names only: no page uses them yet, and the
+ * landing copy is unchanged until plan task R3. AORMS-Hub is the office on every surface (this web hub, the Windows desktop app in
+ * hub/, Android); AORMS-Works is the Windows drafting-to-estimate app.
+ */
+export const AORMS_HUB = {
+  name: "AORMS-Hub",
+  summary: "The office: clients, projects, proposals, invoices, books and portals, on the web, Windows and Android.",
+} as const;
+
+export const AORMS_WORKS = {
+  name: "AORMS-Works",
+  summary: "Drafting, quantity take-off and estimating in one Windows window, on one project file.",
+} as const;
+
 export const ESTI = {
   name: "ESTI",
   expansion: "Embedded Studio Intelligence",

@@ -1,4 +1,9 @@
-# MynaHub
+# AORMS-Hub desktop (formerly MynaHub)
+
+> **2026-12-01:** MynaHub is now AORMS-Hub's Windows desktop app, part of the AORMS suite ([../docs/suite/README.md](../docs/suite/README.md)).
+> This folder keeps MynaHub's history and licence (AGPL-3.0 or commercial). The company API in `apps/api` and the Neon setup in `cloud/` are
+> frozen (DECISIONS.md S3): the AORMS cloud is the backend of record. The text below is MynaHub's and is updated as the plan proceeds; where
+> it says MynaHub, read AORMS-Hub. "MynaOps and MynaCAD" are now AORMS-Works.
 
 MynaHub is the office and company application in the Myna family. MynaHub and its Android companion, **MynaHub Mobile**, use the Ember identity. MynaHub has no AI or launcher. Existing identifiers such as O-Studio, OSAS, Adms and the AOSENC1 file marker remain for compatibility.
 

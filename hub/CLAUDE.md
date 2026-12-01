@@ -1,5 +1,10 @@
 # MynaHub (repo MynaHub): rules for coding agents
 
+> **2026-12-01: this folder is AORMS-Hub's Windows desktop app** (formerly MynaHub), inside the AORMS repository. Suite canon:
+> `../docs/suite/` (README, DECISIONS, IMPLEMENTATION-PLAN). The AORMS cloud is the backend of record; `apps/api` and `cloud/` are frozen
+> (S3). Licence: AGPL-3.0 or commercial, kept apart from the proprietary AORMS code (S6). User-visible name: **AORMS-Hub**; identifiers that
+> stored data depends on (DPAPI entropy, install folder, the `AOSENC1` marker, `.osas`) keep their old values.
+
 MynaHub ("the studio", exe `O-Studio.exe`) is the company hub of the Myna suite: company sign-in, users and roles, practice records, estimates, bills, approvals, the company database (`.osas`, SQLite via the Rust `office-core` engine) and the only cloud sync (Neon). Read [docs/SUITE.md](docs/SUITE.md) (canonical names, roles, architecture; implemented vs planned), [README.md](README.md) and [docs/packaging.md](docs/packaging.md) first.
 
 ## Invariants

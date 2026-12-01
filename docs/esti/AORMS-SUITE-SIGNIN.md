@@ -1,5 +1,9 @@
 # AORMS suite sign-in — one login for the portal, AAD and AQC
 
+> **2026-12-01 (AORMS suite, docs/suite/):** the desktop apps are now **AORMS-Hub** desktop (session app `hub`) and **AORMS-Works**
+> (session app `works`, replacing AQC and AAD in one window). `aqc` and `aad` stay valid. Migration `0113_suite_desktop_apps.sql` adds the
+> two values; it is written, **not applied** to `aorms-web`.
+
 **Status (2026-10-11):** server side built and live-verified against a local dev server (migrations `0111`, `0112`, new routes). The desktop clients are not built yet except AQC's `Aorms.Connect` library; nothing in the Windows apps uses this yet.
 
 **Decision (owner, 2026-10-11):** three products — the AORMS web portal, **AAD** (desktop 2D CAD, repo `HolagundiWorks/AADT`) and **AQC** (desktop take-off/estimation, repo `HolagundiWorks/AQC`) — are bundled by **one AORMS login**, not by one installer. The apps stay separate downloads; each works free and standalone (Community) when signed out. Signed in to a connected studio (Studio plan or higher, not expired) each pulls the project's data from the portal. **The AORMS login is the licence** — no keys, as for AQC.
