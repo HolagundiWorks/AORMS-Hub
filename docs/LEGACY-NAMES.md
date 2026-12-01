@@ -39,10 +39,10 @@ readers listed in § 5. Current names: [ecosystem/BRANDING-STANDARDS.md](ecosyst
 
 | Earlier | Current |
 |---|---|
-| `.osp` project file | `.acly` |
+| `.osp` project file | `.acly` (`.osp` still imported, § 5) |
 | `.osas` company file (marker `AOSENC1`) | retired with the desktop hub; importer planned |
-| `.aqcdb`, `.aqcbridge`, bridge format `hcw-aqc-bridge` | `.worksdb`, `.worksbridge`, `aorms-works-bridge` (in the paused AORMS-Works rename) |
-| `.archimansecure`, `archiman-backup`, `archiman-company` | `.aormssecure`, `aorms-backup`, `aorms-company` (in the paused AORMS-Mobile rename) |
+| `.aqcdb`, `.aqcbridge`, bridge format `hcw-aqc-bridge` | `.worksdb`, `.worksbridge`, `aorms-works-bridge` |
+| `.archimansecure` | `.aormssecure` |
 
 ## 4. Identifiers and stored values
 
@@ -52,7 +52,12 @@ readers listed in § 5. Current names: [ecosystem/BRANDING-STANDARDS.md](ecosyst
 | AORMS Server role `myna_runtime`, variables `MYNA_*`, bucket `mynahub-attachments` | `aorms_runtime`, `AORMS_*`, `aorms-attachments` | Code done. Existing database: `ALTER ROLE myna_runtime RENAME TO aorms_runtime;` and rename the variables in the host |
 | Wire value `service: "myna-api"` | `product: "aorms-server"` | Both sent for one release (§ 5) |
 | Android application ID `com.holagundi.archiman` | kept (D-3) | Kotlin package renamed to `com.holagundi.aorms.mobile`; the application ID stays for store continuity |
-| AORMS-Works crates `aad-*`, C ABI `aad_host_*`, `aad_host.dll`; .NET `BBSApp`, `AQC.CadImport`; app ids `mynaops`, `mynacad` in `.acly` leases; header variables `AADTEXTS/M/L`; block prefix `AADOPEN-`; settings folders `O-CoreOp`, `BOQCore`, `O-Studio`, `OSAS` | `aorms-*`, `aorms_host_*`, `aorms_host.dll`, `AormsWorks`, `AormsWorks.Takeoff`, `works`, `works-cad`, `AORMSTEXT*`, `AORMSOPEN-`, `AORMS-Works` | Paused (local stash), D-3 and D-4 |
+| AORMS-Mobile database `archiman.db`, DataStore `archiman_session`, Keystore aliases `mynahub_company_api_session`, `mynahub_cloud_session`, `archiman.recovery.aes.v1`, file markers `ARCHISEC`, `ARCHIREC1`, formats `archiman-backup`, `archiman-company`, item codes `ARCHI-STD-n`, signing variables `ARCHIMAN_*` | `aorms.db`, `aorms_session`, aliases kept, `AORMSSEC`, `AORMSREC1`, `aorms-backup`, `aorms-company`, `AORMS-STD-n`, `AORMS_MOBILE_*` | Done; database and DataStore moved once, aliases kept, earlier markers and formats still read (§ 5) |
+| AORMS-Works crates `aad-geom`, `aad-doc`, `aad-engine`, `aad-render`, `aad-vello`, `aad-io`, `aad-dxf`, `aad-dwg`, `aad-fonts`, `aad-color`, `aad-geodb`, `aad-param`, `aad-odp`, `aad-host`, `aad-auditor`, `aad-llm`, `aad-agent` | `aorms-geometry`, `-drawing`, `-cad`, `-render`, `-render-vello`, `-exchange`, `-dxf`, `-dwg`, `-text`, `-colour`, `-takeoff`, `-graph`, `-project-file`, `-cad-host`, `-auditor`, `-ai-runtime`, `-ai-tools` | Done |
+| `aad_host.dll`, C ABI `aad_host_*`, env `AAD_*` | `aorms_cad_host.dll`, `aorms_cad_host_*`, `AORMS_*` | Done |
+| .NET `BBSApp`, `BBSApp.Logic.Tests`, `AQC.CadImport` (namespace `Aqc.CadImport`), `O.Ui`; `AqcSqliteStore`, `.aqcdb`, `.aqcbridge`; `FalconCsvExport` | `AormsWorks`, `AormsWorks.Logic.Tests`, `AormsWorks.Takeoff`, `Aorms.Ui`; `WorksSqliteStore`, `.worksdb`, `.worksbridge`; `EstimateCsvExport` | Done |
+| Stored in `.acly` and drawings: app ids `mynaops`, `mynacad`; opening blocks `AADOPEN-*`; header variables `AADDISPUNITS`, `AADOBER`, `AADOBERW/H`, `AADPLOTSCALE`, `AADPAPERW/H`, `AADTEXTS/M/L`; revision sidecar `<drawing>.aadrev.json`; bridge format `hcw-aqc-bridge` | `works`, `works-cad`; `AORMSOPEN-*`; `AORMS…` variables; `<drawing>.aormsrev.json`; `aorms-works-bridge` | Done; earlier values still read (§ 5) |
+| Settings folders `O-CoreOp`, `BOQCore`; suite folder `O-Studio`, `OSAS` | `AORMS-Works`; `AORMS` | Done; the earlier settings folder copied once (§ 5) |
 | Accent palette names Ember, Midnight, Grove, Dusk | Orange, Mirage, Sea, Sand (accent files) | Done in AORMS-UI |
 
 ## 5. Compatibility readers
@@ -62,5 +67,5 @@ The only code that still carries earlier values (owner answer D-3, 2026-12-01):
 | Where | What it keeps | Until |
 |---|---|---|
 | AORMS Server `apps/server/src/compat.ts` | Answers `service: "myna-api"` next to `product: "aorms-server"` on `/health` and `/v1/mobile/connection` | the minimum supported AORMS-Mobile build reads `product` |
-| AORMS-Mobile | Application ID `com.holagundi.archiman` (store continuity); reads the earlier database, settings and keystore names once and moves them | permanent for the application ID; one release for the rest |
-| AORMS-Works | Opens `.osp` project files (imported to `.acly`); copies the earlier settings folders once; reads earlier app ids, block prefix and header variables in existing project files and drawings | permanent for reading old files |
+| AORMS-Mobile `compat/LegacyIds.kt` | Application ID `com.holagundi.archiman` (store continuity, permanent); moves the earlier database and DataStore once; keeps the Keystore aliases; reads `ARCHISEC`/`ARCHIREC1` files and the earlier backup and package formats; accepts the earlier server `service` value | Aliases and application ID permanent; the rest until no earlier data remains |
+| AORMS-Works: `engine/crates/odp/src/legacy.rs`, `Office.Shared/LegacyFiles.cs`, `LegacyProjectImport.cs`, `BridgeFile.LegacyFormat`, the drawing crate's `Header` | Imports `.osp` project files; reads the earlier app ids, opening blocks, header variables, revision sidecar and bridge format; copies the earlier settings folder once | Permanent for reading old files |

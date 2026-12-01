@@ -20,7 +20,7 @@ Status: **Proposed — nothing is merged, renamed, deleted or moved until approv
 |---|---|---|
 | `AORMS-Hub` | AORMS (this repository; renamed by the owner 2026-12-01) | AORMS Server, AORMS-Hub web, contracts, suite docs |
 | `AORMS-Works` | AORMS-Works (renamed 2026-12-01) | AORMS-Works; engine crates |
-| `AORMS-UI` | AORMS-UI (renamed 2026-12-01) | AORMS-UI: **all design tokens** (web, desktop, mobile) in `design-tokens/`, their generated themes, the WinUI library `O.Ui`, brand art (ADR-0006 amendment 2) |
+| `AORMS-UI` | (repository of the design system) | AORMS-UI: **all design tokens** (web, desktop, mobile) in `design-tokens/`, their generated themes, the WinUI library `Aorms.Ui`, brand art (ADR-0006 amendment 2) |
 | `AORMS-Mobile` | AORMS-Mobile (renamed 2026-12-01) | AORMS-Mobile |
 | `AORMS-AI` | AORMS-AI (renamed 2026-12-01) | Model training, evaluation, export; the tool-call contract tests |
 | Archived | AORMS-Works, the desktop hub (after its code is moved into `AORMS-Hub`), AORMS `android/` (after merge into Mobile) | Read-only history |

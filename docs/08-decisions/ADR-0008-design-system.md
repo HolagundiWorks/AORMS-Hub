@@ -4,7 +4,7 @@ Status: **Accepted 2026-12-01** (owner approved the plan with its recommendation
 
 ## Context
 
-Three design implementations exist: IBM Carbon + HCW tokens on the web, O.Ui on WinUI, Material 3 with Carbon colours on Android. The
+Three design implementations exist: IBM Carbon + HCW tokens on the web, Aorms.Ui on WinUI, Material 3 with Carbon colours on Android. The
 web accent Radiant Orange `#FF4F18` gives 3.29:1 with white text (fails WCAG AA for text); the desktop hub's Ember `#B83E16` gives 5.62:1
 (computed in the audit).
 

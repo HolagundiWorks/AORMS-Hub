@@ -10,7 +10,7 @@ flowchart TB
     T --> G2[XAML resource dictionaries<br/>AORMS-Works WinUI]
     T --> G3[Compose theme<br/>AORMS-Mobile]
     S[Component specifications<br/>anatomy, states, a11y, content] --> C1[Carbon React components]
-    S --> C2[O.Ui / WinUI controls]
+    S --> C2[Aorms.Ui / WinUI controls]
     S --> C3[Compose components]
 ```
 
@@ -18,7 +18,7 @@ flowchart TB
 
 | Topic | Web (AORMS) | Windows (AORMS-UI) | Android (AORMS-Mobile) | Consolidated direction |
 |---|---|---|---|---|
-| Base system | IBM Carbon | WinUI Fluent with O.Ui styles | Material 3 with Carbon colours | Carbon semantics; native controls |
+| Base system | IBM Carbon | WinUI Fluent with Aorms.Ui styles | Material 3 with Carbon colours | Carbon semantics; native controls |
 | Colour | Ink, rule, orange activity, Carbon white | Neutral palettes + four accents | Carbon colours | Ink/orange rule everywhere |
 | Type | Plex Sans/Mono | Apfel Grotezk, Mazius Display + system | Plex Sans | Plex Sans/Mono |
 | Corners, elevation | Square, flat, rules | WinUI defaults with card styles | Material defaults | Square and flat where the platform allows; native dialogs keep their shape |

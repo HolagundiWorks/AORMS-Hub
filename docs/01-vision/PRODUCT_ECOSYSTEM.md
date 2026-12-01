@@ -9,7 +9,7 @@ Status: **Proposed** · Part of the [AORMS Suite master plan](../README.md) · D
 | **AORMS-Hub** | Manage the practice and its projects; external portals | Web | AORMS `web/` (pages, portals) + the desktop hub (company API, office features) |
 | **AORMS-Works** | Produce drawings, quantities and estimates | Windows desktop | AORMS-Works + AORMS-Works, already combined on the AORMS-Works branch (`AORMS-Works/`) |
 | **AORMS-Mobile** | Connect the office and the construction site | Android | AORMS-Mobile; AORMS `android/` merged in |
-| **AORMS-UI** | Unify the user experience | Shared foundation | AORMS-UI (`O.Ui`), AORMS web tokens and Carbon theme, Mobile's Compose theme |
+| **AORMS-UI** | Unify the user experience | Shared foundation | AORMS-UI (`Aorms.Ui`), AORMS web tokens and Carbon theme, Mobile's Compose theme |
 | **AORMS-AI** | Enable intelligence and automation | Shared foundation | AORMS-AI (`AORMS-AI`), AORMS-Works `Office.Ai`, AORMS-Works `agent`/`llm`/`mcp`, the desktop hub `office-agent`, AORMS ESTI |
 | **AORMS Server** | Shared API, database, auth, storage and sync | Organisation-owned service | AORMS Server (now `apps/server`, including its `setup` command) |
 

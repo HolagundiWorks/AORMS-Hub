@@ -17,7 +17,7 @@ Linux; **never built or run on Windows**).
 | Estimation and costing, BOQ | AORMS-Works (estimate, quantities, purchase orders) | — |
 | Rate analysis | AORMS-Works (rate books, CPWD DSR catalogue in `Office.Shared`) | Firm rate-book library pulled from the Hub |
 | Material schedules, BBS | AORMS-Works native `bbs_engine` (C++) | — |
-| Drawing-linked estimation | Take-off rows link to drawing objects; reference estimate test (`BBSApp.Logic.Tests`) | — |
+| Drawing-linked estimation | Take-off rows link to drawing objects; reference estimate test (`AormsWorks.Logic.Tests`) | — |
 | Live quantity synchronisation | Partial: the estimate is marked stale when the drawing changed after the take-off (implemented) | Proposed: re-record on save, with preview |
 | Drawing and estimation revision management | `.acly` revisions, backups, Save as, history | Publish versions to the Hub (ADR-0007) |
 | AI-assisted drawing interpretation | AORMS-Works `agent` (validated tool calls), MCP server; local model hosts (Qwen3-1.7B, OLMo 3 7B) — bundled assistant disconnected | AORMS-AI local runtime + Works tools |

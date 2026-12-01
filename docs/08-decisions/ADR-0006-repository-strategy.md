@@ -30,7 +30,7 @@ code goes to `apps/` and `packages/` as planned.
 
 All UI tokens, for web, desktop and mobile, live in **AORMS-UI** (the AORMS-UI repository, to be renamed `AORMS-UI`), not in
 `AORMS-Hub/packages/ui-tokens` (moved to AORMS-UI). The token package moved there with its commit as `design-tokens/` (AORMS-UI branch `claude/aorms-ui-tokens`).
-AORMS-UI also keeps its WinUI implementation (`O.Ui`) instead of moving it into `AORMS-Works`. Each app repository copies a pinned version
+AORMS-UI also keeps its WinUI implementation (`Aorms.Ui`) instead of moving it into `AORMS-Works`. Each app repository copies a pinned version
 of the generated files (CSS for AORMS-Hub, XAML for AORMS-Works, Compose for AORMS-Mobile) and keeps no token values of its own.
 
 ## Consequences

@@ -21,7 +21,7 @@ flowchart LR
 | AORMS-Works | `aorms-platform` licences | indirect, through the licence gate | Removed by ADR-0013 |
 | AORMS-Mobile | AORMS Server `/v1/mobile/*`, Better Auth | HTTP API | Contract `apps/server/contracts/mobile-connection-v1.json` |
 | AORMS-Hub web | `aorms-web`, `aorms-platform` | Supabase clients | Two cookies kept apart (`sb-platform-auth-token`) |
-| AORMS-Works app | its own engine (`aad_host.dll`, `bbs_engine`) and its own `Aorms.Ui` copy | in-repository | No cross-repository build dependency |
+| AORMS-Works app | its own engine (`aorms_cad_host.dll`, `bbs_engine`) and its own `Aorms.Ui` copy | in-repository | No cross-repository build dependency |
 | AORMS-AI | none at run time | trains models consumed through a contract | |
 
 No circular dependency exists today. The coupling to remove is AORMS-Works → Hub licence data.

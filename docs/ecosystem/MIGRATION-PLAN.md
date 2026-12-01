@@ -30,14 +30,11 @@ today, the identity share of them) pass in the new repository; each application 
 
 | Repository | Change | Gate |
 |---|---|---|
-| AORMS-Works | Crates `aad-*` → `aorms-*` per [ENGINE-REGISTRY](ENGINE-REGISTRY.md); .NET `BBSApp` → `AormsWorks`, `AQC.CadImport` → `AormsWorks.Takeoff`, `O.Ui` → `Aorms.Ui`; C ABI `aad_host_*` → `aorms_host_*` | Rust workspace (baseline 1,547 passed, 4 ignored), `bbs_tests`, the three .NET suites (baseline 301/312 with 11 Windows-only failures, 17/17, 110/110), and the Windows build |
+| AORMS-Works | **Done 2026-12-01:** crates, .NET projects, C ABI and stored values renamed per [ENGINE-REGISTRY](ENGINE-REGISTRY.md), with the compatibility readers in [LEGACY-NAMES](../LEGACY-NAMES.md) § 5 | Rust 1,550 passed (baseline 1,547 + 3 new), `bbs_tests` 0 failures, .NET 19/19, 111/111, 301/312 with the baseline's 11 Windows-only failures; Windows build not run |
 | AORMS-Hub | Done for the AORMS-Works connection (`works_*`, migration 0113); apply 0113 to the live project with the file-move script | migration verified on the live project |
-| AORMS-Mobile | Package `com.holagundi.aorms.mobile`; application ID per D-3 | Gradle unit tests and an install on a device |
+| AORMS-Mobile | **Done 2026-12-01:** package `com.holagundi.aorms.mobile`; application ID kept (D-3); earlier stored values read through `compat/LegacyIds.kt` | Gradle unit tests; an install on a device not run |
 | AORMS-AI | Done (`aorms_ai`) | 28 passed, 5 skipped |
 | AORMS-UI | Done (`Aorms.Ui`) | token tests 14/14 |
-
-The paused AORMS-Works and AORMS-Mobile renames (local stashes) are re-applied under the answer to D-3, adding the compatibility readers it
-calls for.
 
 ## 5. Standardisation (Phase 4)
 

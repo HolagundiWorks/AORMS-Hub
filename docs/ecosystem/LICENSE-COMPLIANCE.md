@@ -9,7 +9,7 @@ removed software-licensing platform (ADR-0013). It is not legal advice.
 |---|---|---|
 | AORMS-Hub (`web/`, `apps/server/`, docs) | AGPL-3.0-or-later or commercial | Human Centric Works, Hospet |
 | AORMS-Works app (`app/`) | AGPL-3.0-or-later or commercial | Human Centric Works, Hospet |
-| AORMS-Works engine (`engine/`) and its `O.Ui` copy | MIT OR Apache-2.0 (engine); MIT (UI library) | Human Centric Works |
+| AORMS-Works engine (`engine/`) and its `Aorms.Ui` copy | MIT OR Apache-2.0 (engine); MIT (UI library) | Human Centric Works |
 | AORMS-UI | MIT (code); brand marks reserved (`brand/LICENSE.md`) | Human Centric Works |
 | AORMS-AI | Apache-2.0 | AORMS-AI contributors |
 | AORMS-Mobile | MIT | an individual (D-9) |

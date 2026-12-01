@@ -16,7 +16,7 @@ figures, identifiers in a monospaced face.
 | **AORMS-Hub** | The web ERP | "AORMS Hub", "Hub app", "AORMS-Hub" (old web name) in new text |
 | **AORMS-Works** | The Windows production app | "AORMS-Works", "AORMS-Works", "AORMS-Works" in user text |
 | **AORMS-Mobile** | The Android app | "AORMS-Mobile", "AORMS-Mobile" |
-| **AORMS-UI** | The design system | "AORMS-UI", "O.Ui" in user text (the code namespace may stay until renamed) |
+| **AORMS-UI** | The design system | "Aorms.Ui" in user text (it is the WinUI library's namespace) |
 | **AORMS-AI** | The intelligence layer | "AORMS-AI", "ESTI" for the suite layer (whether "ESTI" stays as the name of the Hub assistant is Q-13) |
 | **AORMS Server** | The organisation's backend | "Supabase", "Neon" in user text (they are implementation details) |
 

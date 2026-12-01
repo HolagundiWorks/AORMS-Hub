@@ -46,6 +46,10 @@ already frozen by an earlier decision; the copies should not both evolve.
 
 ## 5. Naming state
 
+> **Resolved later on 2026-12-01** (see [PROGRESS](../07-roadmap/PROGRESS.md)): both paused renames were completed under the owner's answer
+> D-3 with compatibility readers, and AORMS Server answers both the earlier `service` value and `product`, so the cross-branch break below
+> no longer exists. The table records the state at the audit.
+
 | Repository | State |
 |---|---|
 | AORMS-Hub | Old stack, frozen desktop hub and stale docs removed; old names renamed (branch `claude/aorms-suite-ui-tokens`, commit 882f529). Migration `0113_works_rename.sql` written and tested on PGlite, **not applied** to the live project |
