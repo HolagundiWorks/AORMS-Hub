@@ -1,0 +1,22 @@
+name: AORMS-UI tokens
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["packages/ui-tokens/**", ".github/workflows/ui-tokens.yml"]
+  pull_request:
+    paths: ["packages/ui-tokens/**", ".github/workflows/ui-tokens.yml"]
+
+jobs:
+  tokens:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/ui-tokens
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests (parity, contrast, sources, outputs, dist freshness)
+        run: npm test

@@ -1,6 +1,8 @@
 # Design tokens
 
-Status: **Proposed** · Source format: W3C Design Tokens (DTCG) JSON in `aorms/packages/ui-tokens` (proposed location, ADR-0006)
+Status: **Implemented 2026-12-01** in [`packages/ui-tokens`](../../packages/ui-tokens/README.md) (source `tokens/aorms.tokens.json`, W3C Design Tokens;
+generated CSS, XAML and Compose in `dist/`; 14 tests). Adopting it in each app is Phase 2's next step. Values below were checked against
+`@carbon/themes` 11.86.0 and `web/app/globals.scss`; the token file adds `activity-text` (`#c2310a`, the web's `--aorms-orange-text`).
 
 ## Tiers
 
