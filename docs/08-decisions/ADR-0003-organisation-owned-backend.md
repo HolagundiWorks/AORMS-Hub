@@ -1,6 +1,6 @@
 # ADR-0003: One organisation-owned backend: AORMS Server on PostgreSQL with self-managed auth
 
-Status: **Proposed — needs owner approval (Q-2)** · Date: 2026-12-01 · Index: [README.md](README.md)
+Status: **Accepted 2026-12-01** (owner approved the plan with its recommendations) · Date: 2026-12-01 · Index: [README.md](README.md)
 
 ## Context
 

@@ -1,6 +1,6 @@
 # ADR-0006: Repository strategy: hybrid
 
-Status: **Proposed** · Date: 2026-12-01 · Index: [README.md](README.md)
+Status: **Accepted 2026-12-01** (owner approved the plan with its recommendations) · Date: 2026-12-01 · Index: [README.md](README.md)
 
 ## Context
 
@@ -19,6 +19,12 @@ packages; the WinUI implementation of AORMS-UI moves into `aorms-works`. Details
 
 Single monorepo for everything (one place, but Windows and Android builds would slow every web change and mix licences); fully independent
 repositories (shared contracts and tokens would drift).
+
+## Amendment (2026-12-01, at the start of implementation)
+
+AORMS `web/` stays at `web/` instead of moving to `apps/hub-web` until its deploy (Hostinger Managed App Hosting builds from `web/`,
+`docs/esti/WEB-DEPLOY-HOSTINGER.md`) is changed in the same pass as the move; moving it first would break the next deploy of aorms.in. New
+code goes to `apps/` and `packages/` as planned.
 
 ## Consequences
 

@@ -1,5 +1,16 @@
 # AORMS — Office Management System (agent instructions)
 
+> **Stale-doc correction (2026-12-01): AORMS is now the AORMS Suite, and the "web-only, no desktop apps, no installers, no suite" rules
+> below are superseded.** The owner approved the suite master plan in [`docs/README.md`](docs/README.md) (decisions in
+> [`docs/08-decisions/`](docs/08-decisions/README.md), progress in [`docs/07-roadmap/PROGRESS.md`](docs/07-roadmap/PROGRESS.md)). In
+> short: three applications — **AORMS-Hub** (web ERP: this `web/` app), **AORMS-Works** (Windows: CAD, take-off, estimation; formerly
+> MynaCAD + MynaOps, the "AAD" and "AQC" below) and **AORMS-Mobile** (Android; formerly MynaHub Mobile) — on two foundations, **AORMS-UI**
+> (design system) and **AORMS-AI** (ESTI's runtime and the tool layer), all on one organisation-owned backend, **AORMS Server**
+> (TypeScript, Fastify, Drizzle, Better Auth, PostgreSQL/Neon; from MynaHub's company API), which replaces the hosted Supabase projects
+> module by module (ADR-0003). Licence: AGPL-3.0-or-later with Human Centric Works' commercial option (ADR-0012). Read the master plan
+> before architecture work; everything below is accurate as history and for `web/` as it runs today, but where it conflicts with the plan,
+> the plan wins.
+
 **AORMS** (**Architecture Operations & Resource Management System**) is a
 **cloud-based office management system** for **architecture practices & consultancies** — web-only, single unified app, pure architectural consultancy (not engineering, not multi-discipline AEC).
 

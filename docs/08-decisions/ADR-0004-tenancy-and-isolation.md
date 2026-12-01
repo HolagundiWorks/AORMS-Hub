@@ -1,6 +1,6 @@
 # ADR-0004: Tenancy: one organisation per database, organisation columns kept
 
-Status: **Proposed** · Date: 2026-12-01 · Index: [README.md](README.md)
+Status: **Accepted 2026-12-01** (owner approved the plan with its recommendations) · Date: 2026-12-01 · Index: [README.md](README.md)
 
 ## Context
 

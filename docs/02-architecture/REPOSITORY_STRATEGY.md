@@ -24,7 +24,7 @@ Status: **Proposed — nothing is merged, renamed, deleted or moved until approv
 | `aorms-ai` | osas-ai (rename) | Model training, evaluation, export; the tool-call contract tests |
 | Archived | MynaCAD, MynaOPS, MynaUI, MynaHub (after its code is moved into `aorms`), AORMS `android/` (after merge into Mobile) | Read-only history |
 
-### `aorms` (proposed)
+### `aorms` (proposed; `web/` keeps its path until the deploy moves with it, ADR-0006 amendment)
 
 ```
 aorms/

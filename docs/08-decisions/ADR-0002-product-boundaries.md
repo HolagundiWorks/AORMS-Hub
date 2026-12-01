@@ -1,6 +1,6 @@
 # ADR-0002: Product boundaries and data ownership
 
-Status: **Proposed** · Date: 2026-12-01 · Index: [README.md](README.md)
+Status: **Accepted 2026-12-01** (owner approved the plan with its recommendations) · Date: 2026-12-01 · Index: [README.md](README.md)
 
 ## Context
 

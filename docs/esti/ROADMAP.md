@@ -5649,6 +5649,16 @@ a real visitor sees).
 
 ---
 
+### 2026-12-01 — AORMS becomes the AORMS Suite (master plan approved)
+
+The owner asked to consolidate every architecture, estimation, office and site project into one ecosystem. A Phase 0 audit read every
+accessible repository and a master plan was written in `docs/` (`01-vision` … `08-decisions`), then approved by the owner with its
+recommendations. Products: AORMS-Hub (this web app), AORMS-Works (Windows; MynaCAD + MynaOps, which replace the "AAD" and "AQC" connected
+apps above), AORMS-Mobile (MynaHub Mobile). Foundations: AORMS-UI, AORMS-AI. Backend: AORMS Server, organisation-owned PostgreSQL with
+Better Auth, from MynaHub's company API; the hosted Supabase projects are replaced module by module, tenants migrated by export/import
+(ADR-0003). Licence: AGPL-3.0-or-later + commercial (ADR-0012). `CLAUDE.md` carries a stale-doc correction pointing at the plan. Progress:
+`docs/07-roadmap/PROGRESS.md`.
+
 ### 2026-10-11 — suite sign-in: AAD (CAD) + AQC under one AORMS login (server side)
 
 Owner decisions: separate apps with one shared sign-in; CAD take-off reaches AQC via the portal (local file stays as the offline path); AAD follows the AQC licence rule (login = licence). Built on the AQC connection: migration `0111` (sessions keyed `(account_id, client_app)`, so AAD and AQC don't replace each other; old `aqc_start_session(text)` kept as `aqc`), `0112` (version kind `cad_bridge`), `POST /api/aqc/v1/drawings` (CAD saves DXF/PDF to a project), `GET /files/version/{id}`, `…/versions?kind=`. Both migrations applied to the live project; 167 vitest; scripted live run against a local dev server (session isolation, permissions, DWG refusal). Storage upload not exercised locally. Spec: [AORMS-SUITE-SIGNIN.md](./AORMS-SUITE-SIGNIN.md). Not built: AAD network code (AADT repo), AQC `app`/`CadBridgeApi`/shared Credential Manager store, Windows verification (notably the refresh-token rotation race between two apps).

@@ -1,6 +1,6 @@
 # ADR-0012: Licensing: keep each part's licence until the owner decides
 
-Status: **Open — owner decision (Q-1, Q-3)** · Date: 2026-12-01 · Index: [README.md](README.md)
+Status: **Accepted 2026-12-01** (owner approved the plan with its recommendations) · Date: 2026-12-01 · Index: [README.md](README.md)
 
 ## Context
 

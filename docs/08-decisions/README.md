@@ -1,26 +1,28 @@
 # Decisions
 
-Every architectural decision is an ADR in this folder: context, decision, alternatives, consequences. **All are Proposed** until the owner
-approves the plan; an approved ADR changes only by a new ADR that supersedes it.
+Every architectural decision is an ADR in this folder: context, decision, alternatives, consequences. **All were accepted on 2026-12-01**: the owner approved the plan
+"with your recommendations". An accepted ADR changes only by a new ADR that supersedes it.
 
 | ADR | Decision | Status |
 |---|---|---|
-| [0001](ADR-0001-documentation-first-and-plan-location.md) | Documentation first; this plan lives in `AORMS/docs` | Proposed |
-| [0002](ADR-0002-product-boundaries.md) | Product boundaries and data ownership | Proposed |
-| [0003](ADR-0003-organisation-owned-backend.md) | One organisation-owned backend: AORMS Server (Fastify, Drizzle, Better Auth, PostgreSQL/Neon) | Proposed, **Q-2** |
-| [0004](ADR-0004-tenancy-and-isolation.md) | One organisation per database; organisation columns and RLS kept | Proposed |
-| [0005](ADR-0005-identity-and-permissions.md) | One identity (Better Auth), role templates, project scopes, portal roles | Proposed |
-| [0006](ADR-0006-repository-strategy.md) | Hybrid repository strategy | Proposed |
-| [0007](ADR-0007-works-sync.md) | AORMS-Works offline-first; explicit pull, versioned publish | Proposed |
-| [0008](ADR-0008-design-system.md) | One token source, native components; ink = structure, orange = activity | Proposed, **Q-6** |
-| [0009](ADR-0009-ai-architecture.md) | AI runtimes as services, tools owned by each app, RAG in the server | Proposed |
-| [0010](ADR-0010-naming-and-file-types.md) | Official names; `.acly` kept; `.osas` retired with the desktop hub | Proposed |
-| [0011](ADR-0011-mynahub-desktop.md) | MynaHub desktop retired after web parity | Proposed, **Q-4** |
-| [0012](ADR-0012-licensing.md) | Licences kept until decided; a proposal for one licence story | Open, **Q-1, Q-3** |
+| [0001](ADR-0001-documentation-first-and-plan-location.md) | Documentation first; this plan lives in `AORMS/docs` | Accepted |
+| [0002](ADR-0002-product-boundaries.md) | Product boundaries and data ownership | Accepted |
+| [0003](ADR-0003-organisation-owned-backend.md) | One organisation-owned backend: AORMS Server (Fastify, Drizzle, Better Auth, PostgreSQL/Neon) | Accepted |
+| [0004](ADR-0004-tenancy-and-isolation.md) | One organisation per database; organisation columns and RLS kept | Accepted |
+| [0005](ADR-0005-identity-and-permissions.md) | One identity (Better Auth), role templates, project scopes, portal roles | Accepted |
+| [0006](ADR-0006-repository-strategy.md) | Hybrid repository strategy | Accepted |
+| [0007](ADR-0007-works-sync.md) | AORMS-Works offline-first; explicit pull, versioned publish | Accepted |
+| [0008](ADR-0008-design-system.md) | One token source, native components; ink = structure, orange = activity | Accepted |
+| [0009](ADR-0009-ai-architecture.md) | AI runtimes as services, tools owned by each app, RAG in the server | Accepted |
+| [0010](ADR-0010-naming-and-file-types.md) | Official names; `.acly` kept; `.osas` retired with the desktop hub | Accepted |
+| [0011](ADR-0011-mynahub-desktop.md) | MynaHub desktop retired after web parity | Accepted |
+| [0012](ADR-0012-licensing.md) | Licences kept until decided; a proposal for one licence story | Accepted |
 
-## Questions that need the owner's answer
+## Questions and the owner's answers (2026-12-01)
 
-| # | Question | Why it matters | Recommendation in this plan |
+The owner approved the plan with its recommendations, so the recommendation column is the answer to each question.
+
+| # | Question | Why it matters | Answer (= recommendation) |
 |---|---|---|---|
 | Q-1 | One licence story: may AORMS `web/` (proprietary today) be relicensed AGPL-3.0-or-later + commercial, like MynaHub and MynaOps? | AORMS Server would combine AGPL MynaHub code with AORMS code | Yes (ADR-0012) |
 | Q-2 | Backend: AORMS Server on organisation-owned PostgreSQL with Better Auth, replacing the hosted Supabase projects? Are there **paying tenants or production data on aorms.in** that must be migrated, and on what timeline? | Largest change in the plan; decides Phase 4 | Yes, organisation-owned (ADR-0003); migrate tenants with an export/import |

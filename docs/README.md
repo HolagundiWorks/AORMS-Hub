@@ -1,7 +1,8 @@
 # AORMS Suite — master plan
 
-**Status: PROPOSED — for review. Nothing in this plan is implemented, renamed, restructured or migrated until the owner approves it**
-([08-decisions](08-decisions/README.md)). Prepared 2026-12-01 from a read of every accessible repository
+**Status: APPROVED 2026-12-01** — the owner approved the plan with its recommendations; every ADR is accepted and every question answered
+([08-decisions](08-decisions/README.md)). Implementation follows [07-roadmap](07-roadmap/IMPLEMENTATION_ROADMAP.md); its progress is recorded in
+[07-roadmap/PROGRESS.md](07-roadmap/PROGRESS.md). Prepared 2026-12-01 from a read of every accessible repository
 ([06-migration/EXISTING_SYSTEM_AUDIT.md](06-migration/EXISTING_SYSTEM_AUDIT.md)).
 
 AORMS Suite brings the practice's architecture, estimation, office and site software into one ecosystem: **three applications and two

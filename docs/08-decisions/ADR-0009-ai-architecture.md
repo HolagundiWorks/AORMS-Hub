@@ -1,6 +1,6 @@
 # ADR-0009: AORMS-AI: model runtimes as services, tools owned by each application
 
-Status: **Proposed** · Date: 2026-12-01 · Index: [README.md](README.md)
+Status: **Accepted 2026-12-01** (owner approved the plan with its recommendations) · Date: 2026-12-01 · Index: [README.md](README.md)
 
 ## Context
 

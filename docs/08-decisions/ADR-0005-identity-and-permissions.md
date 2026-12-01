@@ -1,6 +1,6 @@
 # ADR-0005: Identity and permissions: Better Auth sessions, role templates, project scopes
 
-Status: **Proposed** · Date: 2026-12-01 · Index: [README.md](README.md)
+Status: **Accepted 2026-12-01** (owner approved the plan with its recommendations) · Date: 2026-12-01 · Index: [README.md](README.md)
 
 ## Context
 
