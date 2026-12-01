@@ -280,7 +280,7 @@ export async function deleteTakeoffItem(itemId: string, projectId: string): Prom
 /**
  * Derive Plaster + Painting rows from a Masonry wall — the one piece of
  * AORMS-Works' real architecture take-off's own migration (0027) explicitly did
- * NOT port: `BBSApp/Services/DerivationEngine.cs`'s link-rule cascade
+ * NOT port: `AormsWorks/Services/DerivationEngine.cs`'s link-rule cascade
  * (Masonry → Plastering → Painting, chained by a configurable Area-basis
  * multiplier over an abstract per-trade quantity graph). That shape
  * doesn't map cleanly onto this repo's actual take-off model, which

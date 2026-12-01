@@ -3,7 +3,7 @@ import { z } from "zod";
 /**
  * Project take-off — IS 1200 wall measurement (masonry/plaster/painting)
  * with door/window opening deductions. Ported from AORMS-Works's
- * BBSApp/Services/{CivilBoqCalculator,MaterialsCalculator}.cs — the real
+ * AormsWorks/Services/{CivilBoqCalculator,MaterialsCalculator}.cs — the real
  * architecture (read in full this session, not just Model.h's structs) is
  * a flat per-category measured-item list with quantities *computed* from
  * dimension fields + a deduction rule, not a 3D building/room graph. See
@@ -69,7 +69,7 @@ export type OpeningFields = z.infer<typeof OpeningFields>;
 
 export type LinkedOpening = { widthMm: number; heightMm: number; nos: number; deductFromWall: boolean };
 
-// ── Constants (AORMS-Works' CivilYields defaults, BBSApp/Services/ProjectStore.cs) ──
+// ── Constants (AORMS-Works' CivilYields defaults, AormsWorks/Services/ProjectStore.cs) ──
 
 const MORTAR_DRY_FACTOR = 1.33;
 const CEMENT_BAG_KG = 50;

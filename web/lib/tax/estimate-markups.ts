@@ -1,6 +1,6 @@
 /**
  * Estimate markup cascade — port of AORMS-Works's
- * `BBSApp/Services/EstimateMarkups.cs` (`EstimateMarkupBreakdown.Compute()`),
+ * `AormsWorks/Services/EstimateMarkups.cs` (`EstimateMarkupBreakdown.Compute()`),
  * the reference repo this session was asked to match. Applies four
  * cascading percentage add-ons on an estimate's base total: Electrical %,
  * Plumbing % (both flat on the base), Escalation % (on base+Electrical+
