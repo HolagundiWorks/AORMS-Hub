@@ -1,6 +1,6 @@
 # Repository registry
 
-Status: **Proposed** for `AORMS-Identity` (does not exist yet); the others are verified. Owner of every repository: Human Centric Works
+Status: `AORMS-Identity` **approved** (D-1), not yet created; the others are verified. Owner of every repository: Human Centric Works
 (`HolagundiWorks` on GitHub). Default branch `main` unless stated.
 
 | Repository | Responsibility (and nothing else) | Contains | Licence | Working branch (2026-12-01) |
@@ -18,3 +18,17 @@ Status: **Proposed** for `AORMS-Identity` (does not exist yet); the others are v
 
 Allowed direction only: applications depend on foundations (AORMS-UI tokens, AORMS-AI contracts, AORMS-Identity, AORMS Server APIs); no
 foundation depends on an application; no two applications depend on each other's source. See [DEPENDENCY-MAP](DEPENDENCY-MAP.md).
+
+## GitHub details (owner to set)
+
+This session cannot change repository settings (GitHub answered "Repository settings writes are not permitted through this proxy"). Set these
+under each repository's **About** settings. Three of the current descriptions still carry earlier names, and AORMS-Mobile's description
+("No cloud, no server") no longer holds.
+
+| Repository | Description | Topics |
+|---|---|---|
+| `AORMS-Hub` | AORMS-Hub, the web application of the AORMS Suite (Architecture Operations & Resource Management System) with the ESTI assistant, plus AORMS Server and the suite plan. | aorms, architecture, construction |
+| `AORMS-Works` | AORMS-Works: the Windows application of the AORMS Suite for drafting, take-off and estimating, with its Rust drafting engine and the .acly project file. | aorms, architecture, construction |
+| `AORMS-UI` | AORMS-UI: the AORMS Suite design system. Design tokens for web, Windows and Android, the WinUI library Aorms.Ui and brand art. Code MIT; marks reserved. | aorms, design-system, design-tokens |
+| `AORMS-Mobile` | AORMS-Mobile: the Android application of the AORMS Suite for projects, site records, snags and the measurement book, connected to AORMS Server. | aorms, android, kotlin, jetpack-compose, architecture, construction |
+| `AORMS-AI` | AORMS-AI: the model layer of the AORMS Suite. Dataset preparation, LoRA training, evaluation and export of open models for local inference. | aorms, machine-learning, llm |
