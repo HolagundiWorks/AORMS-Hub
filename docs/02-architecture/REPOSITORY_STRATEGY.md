@@ -29,9 +29,8 @@ Status: **Proposed — nothing is merged, renamed, deleted or moved until approv
 ```
 aorms/
 ├── apps/
-│   ├── server/          AORMS Server (from MynaHub apps/api)
+│   ├── server/          AORMS Server (from MynaHub apps/api; its `setup` command provisions a database)
 │   ├── hub-web/         AORMS-Hub web (from AORMS web/)
-│   └── setup/           provisioning CLI (from MynaHub cloud/)
 ├── packages/
 │   ├── contracts/       zod schemas of the /v1 API; generated clients for TS, Kotlin, C#
 │   ├── ui-tokens/       AORMS-UI token source (DTCG JSON) and generators (CSS, XAML, Compose)

@@ -1,5 +1,8 @@
 # MynaHub
 
+> **Frozen (2026-12-01).** MynaHub's Windows desktop app, imported with its history into the AORMS repository. No new features: its
+> office features are ported to AORMS-Hub (web) on AORMS Server, then it is retired (ADR-0011). Its company API moved to `apps/server`.
+
 MynaHub is the office and company application in the Myna family. MynaHub and its Android companion, **MynaHub Mobile**, use the Ember identity. MynaHub has no AI or launcher. Existing identifiers such as O-Studio, OSAS, Adms and the AOSENC1 file marker remain for compatibility.
 
 See [current implementation](docs/current-implementation.md) and [branding](docs/BRANDING.md).

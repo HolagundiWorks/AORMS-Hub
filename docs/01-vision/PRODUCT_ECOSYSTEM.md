@@ -11,7 +11,7 @@ Status: **Proposed** · Part of the [AORMS Suite master plan](../README.md) · D
 | **AORMS-Mobile** | Connect the office and the construction site | Android | MynaHub Mobile (`ArchiMan`); AORMS `android/` merged in |
 | **AORMS-UI** | Unify the user experience | Shared foundation | MynaUI (`O.Ui`), AORMS web tokens and Carbon theme, Mobile's Compose theme |
 | **AORMS-AI** | Enable intelligence and automation | Shared foundation | Myna AI (`osas-ai`), MynaOps `Office.Ai`, MynaCAD `agent`/`llm`/`mcp`, MynaHub `office-agent`, AORMS ESTI |
-| **AORMS Server** | Shared API, database, auth, storage and sync | Organisation-owned service | MynaHub company API (`apps/api`) and `cloud/` tooling (ADR-0003) |
+| **AORMS Server** | Shared API, database, auth, storage and sync | Organisation-owned service | MynaHub company API (now `apps/server`, including its `setup` command) |
 
 ```mermaid
 flowchart TB

@@ -25,5 +25,5 @@ flowchart LR
 | AORMS-Works | Signed Windows installer (Inno Setup), per-user | MynaWorks `installer/` |
 | AORMS-Mobile | Signed APK/AAB; Play Store and direct download | ArchiMan `docs/store` |
 
-Setup path for an organisation (proposed): `aorms setup` (from MynaHub `cloud/`) creates the database roles, applies migrations, checks
+Setup path for an organisation: `npm run setup` in `apps/server` (MynaHub's BYON setup, implemented: `setup -- apply` / `check`) creates the database roles, applies migrations, checks
 grants, bootstraps the owner account (one-time token), and prints the URLs to give staff. HCW-managed hosting (Q-10) runs the same steps.

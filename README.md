@@ -1,5 +1,9 @@
 # AORMS — Architecture Operations & Resource Management System
 
+> **AORMS Suite (2026-12-01).** This repository holds AORMS-Hub (`web/`), AORMS Server (`apps/server/`, from MynaHub's company API) and,
+> frozen, MynaHub's desktop app (`legacy/hub-desktop/`). Master plan: [docs/README.md](docs/README.md); progress:
+> [docs/07-roadmap/PROGRESS.md](docs/07-roadmap/PROGRESS.md).
+
 **AORMS** is a **cloud-based, web-only office management system** for
 **architecture practices & consultancies** — clients, projects, proposals,
 invoices, team, finances, knowledge bank. It ships as a **single unified web
@@ -78,8 +82,8 @@ Canonical product and engineering docs: **[docs/esti/README.md](docs/esti/README
 
 ## License
 
-AORMS is original software owned by Holagundi Consulting Works. HCW chooses the
-license.
+AGPL-3.0-or-later, or a commercial licence from Human Centric Works (relicensed 2026-12-01; see [LICENSING.md](LICENSING.md) and
+[NOTICE](NOTICE)).
 
 ## Repository
 

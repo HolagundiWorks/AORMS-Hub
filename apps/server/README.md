@@ -1,5 +1,9 @@
 # Myna API
 
+> **AORMS Server (2026-12-01).** This is MynaHub's company API, moved here with its history as the shared backend of the AORMS Suite
+> (ADR-0003, `../../docs/02-architecture/SYSTEM_ARCHITECTURE.md`). Package `@aorms/server`; the wire identifier `service: "myna-api"`
+> stays until AORMS-Mobile (MynaHub Mobile) is updated in Phase 6. The text below is MynaHub's; paths `apps/api` now read `apps/server`.
+
 The company-owned backend of the Myna platform (see `docs/hub-platform-plan.md`). It sits in front of the company's own Neon PostgreSQL; MynaHub and MynaHub Mobile talk to it, never to the database. HolagundiWorks runs no part of it.
 
 **Status: authentication, project authorization, live Mobile projects/tasks and online project/task edits built.**

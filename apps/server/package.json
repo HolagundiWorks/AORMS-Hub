@@ -1,5 +1,5 @@
 {
-  "name": "myna-api",
+  "name": "@aorms/server",
   "version": "0.1.0",
   "private": true,
   "description": "Myna API: the company-owned backend (authentication, authorization, sync) in front of the company's Neon PostgreSQL.",

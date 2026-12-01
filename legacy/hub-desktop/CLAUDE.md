@@ -1,5 +1,8 @@
 # MynaHub (repo MynaHub): rules for coding agents
 
+> **Frozen (2026-12-01):** this is MynaHub's desktop app inside the AORMS repository (`legacy/hub-desktop/`). Make no feature changes here;
+> port features to AORMS-Hub instead (`../../docs/06-migration/CONSOLIDATION_PLAN.md`). The company API is now `../../apps/server`.
+
 MynaHub ("the studio", exe `O-Studio.exe`) is the company hub of the Myna suite: company sign-in, users and roles, practice records, estimates, bills, approvals, the company database (`.osas`, SQLite via the Rust `office-core` engine) and the only cloud sync (Neon). Read [docs/SUITE.md](docs/SUITE.md) (canonical names, roles, architecture; implemented vs planned), [README.md](README.md) and [docs/packaging.md](docs/packaging.md) first.
 
 ## Invariants
