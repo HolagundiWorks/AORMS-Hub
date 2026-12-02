@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import type { FastifyInstance } from "fastify";
 import { buildApp } from "../src/app.js";
+import { LEGACY_SERVICE_ID } from "../src/compat.js";
 import { loadConfig } from "../src/config.js";
 import type { DbHealth } from "../src/health.js";
 
@@ -44,7 +45,7 @@ describe("health", () => {
       JSON.parse(readFileSync(new URL("../contracts/mobile-connection-v1.json", import.meta.url), "utf8")),
     );
     expect(response.json()).toEqual({
-      service: "myna-api",
+      service: LEGACY_SERVICE_ID,
       product: "aorms-server",
       apiVersion: 1,
       minimumVersionCode: 8,
@@ -84,7 +85,7 @@ describe("health", () => {
     expect(r.statusCode).toBe(200);
     expect(r.json()).toEqual({
       status: "ok",
-      service: "myna-api",
+      service: LEGACY_SERVICE_ID,
       product: "aorms-server",
       version: "9.9.9",
     });

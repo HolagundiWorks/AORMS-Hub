@@ -7,7 +7,7 @@ inside AORMS-Hub. Master plan: [docs/README.md](docs/README.md); progress: [docs
 
 | Folder | What it is |
 |---|---|
-| [`web/`](web/) | AORMS-Hub: Next.js + IBM Carbon + Supabase, in development (not live) — office hub (`app/(app)`), platform portals Identity, ConnectDeX and SysDeX (`app/(platform)`), client, contractor and collaborator portals, and the AORMS-Works connection (`/api/works/v1`) |
+| [`web/`](web/) | AORMS-Hub: Next.js + IBM Carbon + Supabase, in development (not live) — the office app (`app/(app)`), platform portals Identity, ConnectDeX and SysDeX (`app/(platform)`), client, contractor and collaborator portals, and the AORMS-Works connection (`/api/works/v1`) |
 | [`apps/server/`](apps/server/README.md) | AORMS Server: Fastify, Drizzle, Better Auth, PostgreSQL (Neon) — the organisation-owned backend that replaces the Supabase projects module by module |
 | [`platform/supabase/`](platform/supabase/) | Migrations of the platform (identity and licensing) Supabase project |
 | [`docs/`](docs/README.md) | The suite plan, ADRs, and the current `web/` references in [`docs/hub/`](docs/hub/) |
