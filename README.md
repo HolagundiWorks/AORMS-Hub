@@ -1,9 +1,11 @@
 # AORMS-Hub
 
 The web application and the backend of the **AORMS Suite** (Architecture Operations & Resource Management System), by Human Centric Works.
-The suite is three applications — **AORMS-Hub** (this repository, web), **AORMS-Works** (Windows: drafting, take-off, estimating) and
-**AORMS-Mobile** (Android) — on two foundations, **AORMS-UI** (design tokens) and **AORMS-AI** (the model layer). **ESTI** is the assistant
+The suite includes **AORMS-Hub** (web), **AORMS-Works** (Windows drafting, take-off and estimating), **AORMS-Mobile** (Android), and
+**AORMS-Form** (3D modelling and BIM). Its shared foundations include **AORMS-UI** (design tokens) and **AORMS-AI** (the model layer). **ESTI** is the assistant
 inside AORMS-Hub. Master plan: [docs/README.md](docs/README.md); progress: [docs/07-roadmap/PROGRESS.md](docs/07-roadmap/PROGRESS.md).
+
+See the [AORMS Suite naming standards](docs/ecosystem/BRANDING-STANDARDS.md) for current product and service names.
 
 | Folder | What it is |
 |---|---|
