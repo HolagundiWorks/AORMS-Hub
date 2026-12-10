@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Status: **Proposed — implementation starts only after approval of this plan** · Milestones: [MILESTONES](MILESTONES.md) · Risks: [RISKS_AND_DEPENDENCIES](RISKS_AND_DEPENDENCIES.md)
+Status: **Approved 2026-12-01** ([approval record](../08-decisions/README.md)) · Milestones: [MILESTONES](MILESTONES.md) · Risks: [RISKS_AND_DEPENDENCIES](RISKS_AND_DEPENDENCIES.md)
 
 ## Sequence (revised after the audit)
 
