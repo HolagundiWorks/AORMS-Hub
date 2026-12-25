@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+// Generated AORMS-UI CSS, pinned to 443e68129f9e313065057254e38d41cb380e7631.
+import "./aorms-tokens.css";
 import "./globals.scss";
 import { PwaServiceWorker } from "../components/aorms/PwaServiceWorker";
 
@@ -24,7 +26,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" data-aorms-theme="light">
       <head>
         {/* Preload the one font weight nearly every element on first
             paint needs (body text renders at 400) — self-hosted

@@ -361,21 +361,18 @@ body {
 // (active nav, current tab, progress, selection), 1px rules not grey slabs,
 // tabular numerals in schedules.
 :root {
-  --aorms-orange: #ff4f18;
-  --aorms-orange-wash: rgba(255, 79, 24, 0.12);
-  // Orange as TEXT on light surfaces: #ff4f18 is only 3.3:1 on white (fails AA for
-  // small text); this darker shade is 5.6:1. Fills/rules/borders keep --aorms-orange.
-  --aorms-orange-text: #c2310a;
-  --aorms-ink: #161616;
-  --aorms-rule: #c6c6c6;
+  --aorms-orange: var(--aorms-activity);
+  --aorms-orange-wash: var(--aorms-activity-wash);
+  // Keep the legacy property names as aliases until all callers use the canonical names.
+  --aorms-orange-text: var(--aorms-activity-text);
   // Primary buttons are structure (ink), not activity (orange) and not stock
   // Carbon blue — "don't make every button orange".
-  --cds-button-primary: #161616;
-  --cds-button-primary-hover: #393939;
-  --cds-button-primary-active: #525252;
-  --cds-button-tertiary: #161616;
-  --cds-button-tertiary-hover: #161616;
-  --cds-button-tertiary-active: #393939;
+  --cds-button-primary: var(--aorms-ink);
+  --cds-button-primary-hover: var(--aorms-ink-hover);
+  --cds-button-primary-active: var(--aorms-ink-active);
+  --cds-button-tertiary: var(--aorms-ink);
+  --cds-button-tertiary-hover: var(--aorms-ink);
+  --cds-button-tertiary-active: var(--aorms-ink-hover);
 }
 
 // Orange = where you are: the active side-nav item, the selected tab, and
